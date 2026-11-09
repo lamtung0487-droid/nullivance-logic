@@ -1,0 +1,19 @@
+import Nullivance.RecognitionLassoDiscovery
+
+open Nullivance.Recognition
+
+#print axioms orbitReturn_state
+#print axioms discoverOrbitLasso_eq_scan
+#print axioms discoverOrbitLasso_some
+#print axioms discoverOrbitLasso_none
+#print axioms discoveredLasso_accepted
+#print axioms discoverOrbitLasso_complete_of_lasso
+#print axioms discoverOrbitLasso_exists_iff
+#print axioms discoverOrbitLasso_finite_complete
+#print axioms discoverOrbitLasso_cost_exact
+#print axioms discoverOrbitLasso_cost_bound
+#print axioms discoverAndScanContact_negative
+#print axioms discoverAndScanContact_finite_negative
+#print axioms discoveredLasso_boundary
+#print axioms lasso_discovery_regression
+#print axioms lasso_discovery_infinite_failure
