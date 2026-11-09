@@ -1,0 +1,16 @@
+import Nullivance.RecognitionStreamingEncoding
+
+open Nullivance.Recognition
+
+#print axioms streamEncoded_sample_value
+#print axioms streamEncodedScan_eq_counted
+#print axioms streamEncodedScan_exact
+#print axioms generator_scan_encoded
+#print axioms streamEncodedScan_observation
+#print axioms streamEncodedScan_clock_irrelevant
+#print axioms streamEncodedScan_bound
+#print axioms streamEncodedPipeline_result
+#print axioms streamEncodedPipeline_bound
+#print axioms streamEncodedPipeline_finite_negative
+#print axioms streamEncodedScan_regression
+#print axioms streamEncodedPipeline_regression
