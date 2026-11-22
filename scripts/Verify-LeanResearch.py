@@ -49,7 +49,10 @@ def inventory(root):
                for p in files}
     all_sources = files + sorted(lean.glob('*.lean'))
     for p in all_sources:
-        if re.search(r'\b(sorry|admit)\b', clean_lean(p.read_text(encoding='utf-8-sig'))):
+        code = clean_lean(p.read_text(encoding='utf-8-sig'))
+        if re.search(r'\baxioms?\b', re.sub(r'#print\s+axioms\b', '', code)):
+            raise ValueError(f'Project axiom declaration: {p}')
+        if re.search(r'\b(sorry|admit)\b', code):
             raise ValueError(f'Proof placeholder: {p}')
     modules['Nullivance'] = lean / 'Nullivance.lean'
     seen, pending = set(), ['Nullivance']
@@ -84,15 +87,35 @@ def hashes(root):
             for p in sorted(paths)}
 
 
+STANDARD = {'propext', 'Classical.choice', 'Quot.sound'}
+NATIVE = {'Nullivance.InfiniteFO.' + n + '._native.native_decide.ax_1_1'
+          for n in ('equalityTransitivityEqBool_theory_tautology',
+                    'equalityTransitivityViolation_theory_contradiction')}
+
+
+def checked_dependencies(body):
+    names = set()
+    for marker in re.finditer(r'depends on axioms:', body):
+        listed = re.match(r'\s*\[([^\[\]]*)\]', body[marker.end():])
+        if not listed:
+            raise RuntimeError('Malformed axiom report')
+        names.update(s.strip() for s in listed[1].split(',') if s.strip())
+    unknown = names - STANDARD - NATIVE
+    if unknown:
+        raise RuntimeError(f'Unapproved axiom dependencies: {sorted(unknown)}')
+    return sorted(names)
+
+
 def execute(args, cwd, log):
     result = subprocess.run(args, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     log.write_bytes(result.stdout)
     body = result.stdout.decode('utf-8', errors='replace')
     if result.returncode or re.search(r'\bsorryAx\b|declaration uses [\'\"]sorry', body):
         raise RuntimeError(f'Failed command {args}; exit={result.returncode}; see {log}')
+    deps = checked_dependencies(body)
     return dict(command=args, exit_code=result.returncode, log=log.name,
                 sha256=hashlib.sha256(result.stdout).hexdigest(),
-                native_dependency=('native_decide.ax_' in body or 'Lean.ofReduceBool' in body))
+                dependencies=deps, native_dependency=bool(NATIVE.intersection(deps)))
 
 
 def run(root, jobs=2):

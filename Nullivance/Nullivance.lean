@@ -200,3 +200,5 @@ import Nullivance.RecognitionTailDrain
 import Nullivance.ReplayGroundBoundary
 import Nullivance.RecognitionCompatibleSet
 import Nullivance.RecognitionCorrelatedFrame
+import Nullivance.RecognitionThresholdPatterns
+import Nullivance.RecognitionPatternChecker

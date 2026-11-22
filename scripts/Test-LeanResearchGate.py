@@ -54,6 +54,20 @@ class Controls(unittest.TestCase):
         self.put('Nullivance/A.lean', '-- changed\n')
         self.assertNotEqual(before, gate.hashes(self.root))
 
+    def test_project_axiom(self):
+        self.put('Nullivance/A.lean', 'axiom extra : True\n')
+        with self.assertRaisesRegex(ValueError, 'axiom declaration'):
+            gate.inventory(self.root)
+        self.put('Nullivance/A.lean', '-- axiom extra : True\n#print axioms Nat.add\n')
+        gate.inventory(self.root)
+
+    def test_mixed_native_report(self):
+        name = min(gate.NATIVE)
+        self.assertEqual(gate.checked_dependencies(f'depends on axioms: [{name}]'), [name])
+        for tail in [',\n Extra]', '._extra]', '']:
+            with self.assertRaises(RuntimeError):
+                gate.checked_dependencies(f'depends on axioms: [{name}{tail}')
+
     def test_bad_command_and_sorry_axiom_fail(self):
         for code in ['raise SystemExit(7)', 'print("depends on axioms: [sorryAx]")']:
             with self.assertRaises(RuntimeError):
