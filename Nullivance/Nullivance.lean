@@ -208,3 +208,4 @@ import Nullivance.RecognitionAlternativeBoxes
 import Nullivance.RecognitionIntervalAcceptance
 import Nullivance.RecognitionJointCheck
 import Nullivance.RecognitionJointAppendHistory
+import Nullivance.RecognitionJointRestore
