@@ -205,3 +205,4 @@ import Nullivance.RecognitionPatternChecker
 import Nullivance.RecognitionTableImport
 import Nullivance.RecognitionByteTable
 import Nullivance.RecognitionAlternativeBoxes
+import Nullivance.RecognitionIntervalAcceptance
