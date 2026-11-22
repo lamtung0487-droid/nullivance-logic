@@ -23,6 +23,10 @@ jobs:
           lake-package-directory: Nullivance
           build: true
           use-mathlib-cache: true
+      - name: Test research gate coverage and failure controls
+        run: python3 scripts/Test-LeanResearchGate.py
+      - name: Verify all current Lean research and validation entry points
+        run: python3 scripts/Verify-LeanResearch.py
       - name: Verify the complete research collection
         run: python3 scripts/Verify-ResearchPublication.py
       - uses: actions/upload-artifact@v7
@@ -31,6 +35,7 @@ jobs:
           name: nullivance-publication-checks
           if-no-files-found: warn
           path: |
+            output/lean-research/
             output/publication-dr0149/
             papers/npl-core/main.pdf
             papers/npl-finite-fo/main.pdf

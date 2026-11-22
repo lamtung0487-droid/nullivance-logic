@@ -39,6 +39,16 @@ declaration.
 
 The executable enforcement mechanism is `scripts/Verify-Release.ps1`.
 
+For the CURRENT Lean research tree (including post-publication modules), run
+`python scripts/Test-LeanResearchGate.py` and
+`python scripts/Verify-LeanResearch.py`. This requires every library module to
+be reachable from `Nullivance.lean`, then builds that root and runs every
+top-level Lean audit file. Each run writes a fresh source-bound receipt under
+`output/lean-research/`. Native-decision dependencies are reported, not silently
+classified as standard logical axioms. This gate does not rebuild papers or
+replace the publication/release gates; passing it alone does not promote a
+canonical item to `[VERIFIED]`. See DR-0188.
+
 ## Canonical document layout
 
 | File | Contents | Numbering prefix |

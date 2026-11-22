@@ -1,0 +1,7 @@
+import Nullivance.EqualityTheoryROBDD
+
+-- Separate the general proof from executable examples in canonical item 2.97.
+#print axioms Nullivance.InfiniteFO.analyzeRelationalEqualityROBDD_sound
+#print axioms Nullivance.InfiniteFO.equalityTransitivityEqBool_theory_tautology
+#print axioms Nullivance.InfiniteFO.equalityTransitivityBoundary_theory_repaired
+#print axioms Nullivance.InfiniteFO.equalityTransitivityViolation_theory_contradiction

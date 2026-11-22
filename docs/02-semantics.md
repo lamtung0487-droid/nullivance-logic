@@ -1857,7 +1857,7 @@ claim is made.
 > `InfiniteFO.equalityTransitivityBoundary_theory_repaired`,
 > `InfiniteFO.equalityTransitivityViolation_theory_contradiction`,
 > `InfiniteFO.quantifiedFormula_equalityTheoryROBDD_falls_back` — sorry-free. ·
-> *Axiom audit:* `[propext, Classical.choice, Quot.sound]`. ·
+> *Axiom audit:* the general soundness theorem uses `[propext, Classical.choice, Quot.sound]`. The executable transitivity examples also depend on generated `native_decide` axioms; in particular `equalityTransitivityBoundary_theory_repaired` depends on `InfiniteFO.equalityTransitivityEqBool_theory_tautology._native.native_decide.ax_1_1`. Do not attribute the three-axiom-only audit to every declaration in this block. ·
 > *Depends on:* Prop 2.94; Thm 2.96.
 
 **Definition 2.98 (Binder-aware equality syntax).** `[VERIFIED]`

@@ -65,6 +65,17 @@ the complete inventory.
 
 ## Reproduce and verify
 
+For all **current Lean research**, including modules after DR-0149, run:
+
+```text
+python scripts/Test-LeanResearchGate.py
+python scripts/Verify-LeanResearch.py
+```
+
+This separate gate checks root-import coverage and runs all current top-level
+Lean audits, with source hashes and exit codes in `output/lean-research/`.
+It does not update the archived DR0149-r3 collection or certify paper alignment.
+
 For DR0149-r3, use Python 3.11+, Git, `elan`, LaTeX (`pdflatex` and `bibtex`),
 and Poppler (`pdftotext`). See the [complete prerequisites and reproduction
 guide](papers/npl-research-2026/README.md). The Lean toolchain and Lake dependencies
