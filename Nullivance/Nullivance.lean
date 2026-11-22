@@ -198,3 +198,5 @@ import Nullivance.RecognitionStreamingEncoding
 import Nullivance.RecognitionSymbolicLasso
 import Nullivance.RecognitionTailDrain
 import Nullivance.ReplayGroundBoundary
+import Nullivance.RecognitionCompatibleSet
+import Nullivance.RecognitionCorrelatedFrame
