@@ -202,3 +202,4 @@ import Nullivance.RecognitionCompatibleSet
 import Nullivance.RecognitionCorrelatedFrame
 import Nullivance.RecognitionThresholdPatterns
 import Nullivance.RecognitionPatternChecker
+import Nullivance.RecognitionTableImport
