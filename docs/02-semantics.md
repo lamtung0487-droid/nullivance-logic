@@ -1936,7 +1936,7 @@ infinite domains is established separately below.
 > `InfiniteFO.qevalEqFinite_compile_correct`,
 > `InfiniteFO.singletonDomainSentence_true_on_unit`,
 > `InfiniteFO.singletonDomainSentence_false_on_bool` — sorry-free. ·
-> *Axiom audit:* `[propext, Classical.choice, Quot.sound]`. ·
+> *Axiom audit:* do not extend the structural audit to the cited executable examples: `singletonDomainSentence_false_on_bool`, `singletonDomainSentence_true_on_unit` depend on generated `native_decide` evidence (see the library trust inventory). ·
 > *Depends on:* Thm 2.90, 2.96, 2.98–2.100.
 
 **Definition 2.102 (Equality type and cardinality/capacity domains).** `[VERIFIED]`
@@ -1995,7 +1995,7 @@ false on a two-element domain, so domains below the rank cutoff can differ.
 > `InfiniteFO.singletonDomainSentence_quantifierRank`,
 > `InfiniteFO.singletonDomainSentence_true_on_unit`,
 > `InfiniteFO.singletonDomainSentence_false_on_bool` — sorry-free. ·
-> *Axiom audit:* `[propext, Classical.choice, Quot.sound]`. ·
+> *Axiom audit:* do not extend the structural audit to the cited executable examples: `singletonDomainSentence_false_on_bool`, `singletonDomainSentence_true_on_unit` depend on generated `native_decide` evidence (see the library trust inventory). ·
 > *Depends on:* Thm 2.101, 2.103.
 
 **Definition 2.105 (Binder-environment quantifier expansion).** `[VERIFIED]`
@@ -2104,7 +2104,7 @@ for a memoized shared orbit-state graph remains a separate complexity problem.
 > `InfiniteFO.decideQuantifiedEqualityOrbits_infinite_correct`,
 > `InfiniteFO.quantifiedEqualityOrbitTheoryCheck_infinite_sound`,
 > `InfiniteFO.atLeastThree_orbit_syntax_strictly_smaller` — sorry-free. ·
-> *Axiom audit:* `[propext, Classical.choice, Quot.sound]`. ·
+> *Axiom audit:* do not extend the structural audit to the cited executable examples: `atLeastThree_orbit_syntax_strictly_smaller` depends on generated `native_decide` evidence (see the library trust inventory). ·
 > *Depends on:* Thm 2.107, 2.109.
 
 **Definition 2.111 (Global equality-orbit cost recurrence).** `[VERIFIED]`
@@ -2120,7 +2120,7 @@ recurrence additionally counts the current node. Empty-root leaf values are
 > `InfiniteFO.equalityOrbitNodeCount`,
 > `InfiniteFO.equalityOrbitLeafCount_first_values`,
 > `InfiniteFO.equalityOrbitNodeCount_first_values` — sorry-free. ·
-> *Axiom audit:* `[propext, Classical.choice, Quot.sound]`. ·
+> *Axiom audit:* do not extend the structural audit to the cited executable examples: `equalityOrbitLeafCount_first_values`, `equalityOrbitNodeCount_first_values` depend on generated `native_decide` evidence (see the library trust inventory). ·
 > *Depends on:* Def 2.108; Thm 2.110.
 
 **Theorem 2.112 (Global factorial bounds).** `[VERIFIED]`
@@ -2154,7 +2154,7 @@ that invariant. This establishes the cache contract used by the recursive engine
 > `InfiniteFO.used_count_only_memo_key_is_unsound`,
 > `InfiniteFO.memoizedCanonicalOrbitExpansion`,
 > `InfiniteFO.memoizedCanonicalOrbitExpansion_correct` — sorry-free. ·
-> *Axiom audit:* `[propext, Classical.choice, Quot.sound]`. ·
+> *Axiom audit:* do not extend the structural audit to the cited executable examples: `used_count_only_memo_key_is_unsound` depends on generated `native_decide` evidence (see the library trust inventory). ·
 > *Depends on:* Def 2.108, 2.111; Thm 2.109.
 
 **Theorem 2.114 (End-to-end recursive memoized orbit expansion).** `[VERIFIED]`
@@ -2184,7 +2184,7 @@ sibling reuse; in all reported empty-table runs, misses equal stored states.
 > `InfiniteFO.decideQuantifiedEqualityMemoized_infinite_correct`,
 > `InfiniteFO.recursiveMemo_atLeastThree_stats`,
 > `InfiniteFO.recursiveMemo_repeatedSubformula_stats` — sorry-free. ·
-> *Axiom audit:* `[propext, Classical.choice, Quot.sound]`. ·
+> *Axiom audit:* do not extend the structural audit to the cited executable examples: `recursiveMemo_atLeastThree_stats`, `recursiveMemo_repeatedSubformula_stats` depend on generated `native_decide` evidence (see the library trust inventory). ·
 > *Depends on:* Thm 2.109, 2.113.
 
 **Theorem 2.115 (Verified hash memoization and quantitative unique-state cutoff).** `[VERIFIED]`
@@ -2225,7 +2225,7 @@ average-case machine-time theorem for the library hash implementation.
 > `InfiniteFO.expandQuantifiedEqualityOrbitsHashed_size_le_misses`,
 > `InfiniteFO.runQuantifiedEqualityOrbitHashed_unique_states_le_cutoff`,
 > `InfiniteFO.hashedMemo_atLeastThree_stats` — sorry-free. ·
-> *Axiom audit:* `[propext, Classical.choice, Quot.sound]`. ·
+> *Axiom audit:* do not extend the structural audit to the cited executable examples: `hashedMemo_atLeastThree_stats` depends on generated `native_decide` evidence (see the library trust inventory). ·
 > *Depends on:* Thm 2.103–2.104, 2.109, 2.112–2.114.
 
 **Theorem 2.116 (Exact state accounting and syntax–Bell–factorial envelope).** `[VERIFIED]`
@@ -2262,7 +2262,7 @@ Thus the concrete run lies below both independently verified closed envelopes.
 > `InfiniteFO.runQuantifiedEqualityOrbitHashed_unique_states_le_syntax_mul_bell`,
 > `InfiniteFO.runQuantifiedEqualityOrbitHashed_unique_states_le_syntax_mul_factorial`,
 > `InfiniteFO.hashedMemo_atLeastThree_closed_envelopes` — sorry-free. ·
-> *Axiom audit:* `[propext, Classical.choice, Quot.sound]`. ·
+> *Axiom audit:* do not extend the structural audit to the cited executable examples: `hashedMemo_atLeastThree_closed_envelopes` depends on generated `native_decide` evidence (see the library trust inventory). ·
 > *Depends on:* Def 2.111; Thm 2.112, 2.115.
 
 **Theorem 2.117 (Exact depth-sensitive Bell weight and memo-pruning accounting).** `[VERIFIED]`

@@ -73,21 +73,16 @@ and a weak-fairness condition for it remain outside the canonical calculus.
 
 **Remark 3.6 (Lean encoding note).** `[VERIFIED]`
 
-**2026-07-04 verification update.** The explicit finite proof-tree presentation is now
-formalized as Lean predicate `Nullivance.ProofTheory.TableauCloses`; the theorem
-`Nullivance.ProofTheory.tableauCloses_iff_closes` proves equivalence with `Closes`.
-This closes the proof-tree encoding point. The former general-fairness claim remains
-only as superseded historical wording. Deterministic reference search is verified by
-Definitions 3.78–3.79 and Theorem 4.34; progressing schedule independence is verified by
-Definition 3.80 and Theorem 4.33.
-
-The Lean mirror encodes "some tableau closes" directly as an inductive predicate `Closes B`
-(two closure axioms + sixteen rule constructors, branching rules taking two subproofs).
-This is equivalent to Definition 3.5 by induction on the tableau tree. ~~The equivalence is
-an implicit encoding gap until chapter 4's soundness/completeness are formalized against
-`Closes` itself (recorded in DR-0005).~~ **Gap discharged 2026-07-03:** chapter 4 is
-formalized against `Closes` directly (Thm 4.5, 4.13, 4.14, 4.16), so no `[VERIFIED]`
-result depends on this equivalence (DR-0005).
+The mathematical tree in Definition 3.5 is represented **at the level of
+derivability**. Both `Nullivance.ProofTheory.TableauCloses B` and `Closes B`
+are inductive propositions. Leaf constructors close a branch; one or two
+recursive premises represent the children. The two implications of
+`tableauCloses_iff_closes` translate derivations constructor by constructor.
+This verifies equivalence of the predicates, not an independently defined
+tree datatype, executable certificate exporter, or parser/checker round trip.
+Theorems 4.5, 4.13, 4.14 and 4.16 use `Closes` directly. Deterministic search
+and progressing schedules have their own results (3.78–3.80, 4.33–4.34);
+neither follows from the tree presentation alone.
 
 ## 3.B Secondary system: natural-deduction rules
 
@@ -2234,6 +2229,12 @@ coincides with the raw implementation semantics on well-formed inputs.
 For every admissible replay trace `T`,
 
 `Closes (ReplayTrace.groundBranch T) → QClosesExtCore (ReplayTrace.qBranch T)`.
+
+This is a ground-to-quantified implication, not a soundness theorem for a
+replay certificate interpreted on the ground projection. In particular,
+DR-0187's `FiniteFO.ReplayGroundBoundary.unrestricted_ground_soundness_refuted`
+exhibits an admissible trace with a `ReplayClosesCore` certificate but a
+satisfiable ground projection. It does not refute the implication above.
 
 *Proof.* First prove a satisfaction-transfer lemma. Let a finite FOUR model `M` satisfy
 `ReplayTrace.qBranch T`. Each trace-item case then satisfies its member of

@@ -83,7 +83,7 @@ Evidence classes:
 | 3.2 Branch; closure | `ProofTheory.Branch`, `satBranch`, `BranchClosed`, `BranchClosed.closes` | literal |
 | 3.3 Decomposition rules | sixteen constructors of `ProofTheory.Closes` | literal inductive encoding |
 | 3.4 Saturation | `Metatheory.Saturated` | literal sixteen-field mirror of every sign × connective row; `[VERIFIED]` |
-| 3.5 Tableau; derivability | `ProofTheory.TableauCloses`, `Closes`, `Derives`, `tableauCloses_iff_closes` | equivalent finite-tree/inductive representations; `[VERIFIED]` |
+| 3.5 Tableau; derivability | `ProofTheory.TableauCloses`, `Closes`, `Derives`, `tableauCloses_iff_closes` | equivalent inductive predicates in Prop; no exported tree datatype or external certificate checker is established by this equivalence; `[VERIFIED]` at the derivability level |
 | 3.11 ND calculus | `ProofTheory.ND` | literal |
 | 3.14 ⊕-De-Morgan extension | `ProofTheory.NDO` | literal |
 | 3.21 Finite quantified tableau | `FiniteFO.QSigned`, `QBranch`, `qinst`, `qinstAll`, `QCloses`, `QDerives`, `QConsequence4` | literal raw calculus |

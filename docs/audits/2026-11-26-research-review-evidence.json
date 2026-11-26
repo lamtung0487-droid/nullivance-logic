@@ -1,0 +1,65 @@
+{
+  "format": "nullivance-research-review-v1",
+  "official_parent": "7eb0fc9c08cedaa0dc367b4412c990624991cca7",
+  "verification_directory": "output/lean-research/20261126T161705Z-187f53ca",
+  "receipt_sha256": "e7368b7ebdb89eafb953a4ad664a0d10d5bed49b68215c7581ea4735708e4219",
+  "lean": "4.32.1",
+  "root_modules": 217,
+  "top_level_audits": 58,
+  "successful_commands": 60,
+  "stable_gate_inputs": 282,
+  "compiled_theorem_or_axiom_declarations": 9606,
+  "generated_native_axioms": 46,
+  "native_dependent_theorem_declarations": 47,
+  "native_pairs_including_self": 93,
+  "supplementary_checks": {
+    "gate-controls.log": {
+      "script": "scripts/Test-LeanResearchGate.py",
+      "script_sha256": "1366851c4da4fe76dd6f805e40887ed2639b3f44bdbc56af63a6facb47c5a0bf",
+      "log_sha256": "da5666c4d8d95102a494b9cf938b0c9764ffd0dd3c15e5da515c3808a8e3ac87",
+      "exit_code": 0
+    },
+    "packaging-controls.log": {
+      "script": "scripts/Test-ResearchPublicationEvidence.py",
+      "script_sha256": "9f4fda09e108f427893396379eb8f0868c56d247687004351a0e7bb156347211",
+      "log_sha256": "559a49ee7ea983f167306618f5e68a725fe3c595616a3d108d9582570720b132",
+      "exit_code": 0
+    },
+    "manuscript-refs.log": {
+      "script": "scripts/Verify-ManuscriptLeanRefs.ps1",
+      "script_sha256": "13636a3ce950d45902ac2ee5d5d5704e5e9d36e0e12e78f916b45eeb8cd68e5a",
+      "log_sha256": "c9f902efb4ee3f4f8ce81a21374cfb35a67e14860d52e78a00a42efe8cf9ad81",
+      "exit_code": 0
+    },
+    "Test-ObservationFile.log": {
+      "script": "scripts/Test-ObservationFile.py",
+      "script_sha256": "233c5e4efe3c734d431145531e168e2d9072716bfce7960e0b058452289bb89e",
+      "log_sha256": "0c73fd022aa5d9afc7827b1c51d6f7c749f3614f3cd74f2036555e8e2dd9b9cc",
+      "exit_code": 0
+    },
+    "Test-IntervalFile.log": {
+      "script": "scripts/Test-IntervalFile.py",
+      "script_sha256": "dc092f3b3f5acf687ff842fd2a5057a09ca776f78f4aa45c3ef573295958771a",
+      "log_sha256": "dae20a88df138c8114a464a5a4e9a3906db541937c419861030e3995eab83235",
+      "exit_code": 0
+    },
+    "Test-JointMeasurements.log": {
+      "script": "scripts/Test-JointMeasurements.py",
+      "script_sha256": "cf1258a319c246bb13449f837b91d94362f277c78f5813aee86a0e4d10388d15",
+      "log_sha256": "9b2bfea2a5b11cb331dfbb1581fd07edd2473efef209d5ddc0b8b228af5e240b",
+      "exit_code": 0
+    },
+    "Test-JointAppend.log": {
+      "script": "scripts/Test-JointAppend.py",
+      "script_sha256": "c5f1319a0026ce39d68fe65572dc2c01b84e3a4e950043b2b6f4af1ba22c94da",
+      "log_sha256": "197d369cbe78bc007c5ac5ab1410bbc4ac357f13f00a1afd5bb049229215a5d4",
+      "exit_code": 0
+    },
+    "Test-JointSnapshot.log": {
+      "script": "scripts/Test-JointSnapshot.py",
+      "script_sha256": "af66153cfaa8955c798dec636dbed3a62962b82ba4d6ce8eb54c9e8a742ea530",
+      "log_sha256": "8586224130635be7891c5f814540b162d2cbead724651cdf07b31311e30d2d98",
+      "exit_code": 0
+    }
+  }
+}

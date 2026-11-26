@@ -21,6 +21,7 @@ class Controls(unittest.TestCase):
         self.put('Nullivance/A.lean', '/- nested /- sorry -/ admit -/\n')
         self.put('ResearchValidation.lean', 'import Nullivance\n')
         self.put('RecognitionValidation.lean', 'import Nullivance\n')
+        self.put('LibraryTrustValidation.lean', 'import Nullivance\n')
 
     def put(self, name, body):
         (self.lean/name).write_text(body, encoding='utf-8')
@@ -53,6 +54,18 @@ class Controls(unittest.TestCase):
         before = gate.hashes(self.root)
         self.put('Nullivance/A.lean', '-- changed\n')
         self.assertNotEqual(before, gate.hashes(self.root))
+
+    def test_compiled_audit_cannot_disappear(self):
+        (self.lean/'LibraryTrustValidation.lean').unlink()
+        with self.assertRaisesRegex(ValueError, 'required audit'): gate.inventory(self.root)
+
+    def test_compiled_native_edges_fail_closed(self):
+        header = 'library theorems/axiom declarations checked: 2\n'
+        row = 'library-native: example allowed\n'
+        self.assertEqual(gate.library_report(header+row,'example allowed\n')['native_edges'], 1)
+        for invalid in (row, header, header+row+row, header+row.replace('example','other'),
+                        header+row.replace('allowed','new')):
+            with self.assertRaises(RuntimeError): gate.library_report(invalid, 'example allowed\n')
 
     def test_project_axiom(self):
         self.put('Nullivance/A.lean', 'axiom extra : True\n')

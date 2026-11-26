@@ -72,7 +72,8 @@ def inventory(root):
     if missing: raise ValueError('Outside default root imports: ' + ', '.join(missing))
     audits = sorted(p.name for p in lean.glob('*.lean')
                     if p.name not in {'Nullivance.lean', 'lakefile.lean'})
-    for required in ['ResearchValidation.lean', 'RecognitionValidation.lean']:
+    for required in ['ResearchValidation.lean', 'RecognitionValidation.lean',
+                     'LibraryTrustValidation.lean']:
         if required not in audits: raise ValueError(f'Missing required audit: {required}')
     return dict(modules=sorted(set(modules)-{'Nullivance'}), audits=audits)
 
@@ -82,7 +83,8 @@ def hashes(root):
     paths = set((lean / 'Nullivance').rglob('*.lean')) | set(lean.glob('*.lean'))
     paths.update(p for p in [lean/'lean-toolchain', lean/'lake-manifest.json',
                             lean/'lakefile.toml', root/'scripts/Verify-LeanResearch.py',
-                            root/'scripts/Test-LeanResearchGate.py'] if p.exists())
+                            root/'scripts/Test-LeanResearchGate.py',
+                            root/'scripts/LibraryNativeDependencies.txt'] if p.exists())
     return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in sorted(paths)}
 
@@ -106,6 +108,20 @@ def checked_dependencies(body):
     return sorted(names)
 
 
+def library_report(body, baseline):
+    """Exact consumer/dependency pairs, separate from the per-example print policy."""
+    totals = re.findall(r'^library theorems/axiom declarations checked: ([1-9][0-9]*)$', body, re.M)
+    if len(totals) != 1:
+        raise RuntimeError('Missing or ambiguous compiled library audit summary')
+    rows = [line.removeprefix('library-native: ') for line in body.splitlines()
+            if line.startswith('library-native: ')]
+    if len(rows) != len(set(rows)) or set(rows) != set(baseline.splitlines()):
+        raise RuntimeError('Compiled library native-dependency baseline differs; review raw log')
+    return dict(declarations_checked=int(totals[0]), native_edges=len(rows),
+                native_consumers=len({r.split()[0] for r in rows}),
+                native_axioms=sorted({r.split()[1] for r in rows}))
+
+
 def execute(args, cwd, log):
     result = subprocess.run(args, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     log.write_bytes(result.stdout)
@@ -113,9 +129,14 @@ def execute(args, cwd, log):
     if result.returncode or re.search(r'\bsorryAx\b|declaration uses [\'\"]sorry', body):
         raise RuntimeError(f'Failed command {args}; exit={result.returncode}; see {log}')
     deps = checked_dependencies(body)
-    return dict(command=args, exit_code=result.returncode, log=log.name,
+    entry = dict(command=args, exit_code=result.returncode, log=log.name,
                 sha256=hashlib.sha256(result.stdout).hexdigest(),
                 dependencies=deps, native_dependency=bool(NATIVE.intersection(deps)))
+    if log.name == 'LibraryTrustValidation.lean.log':
+        detail = library_report(body.replace('\r\n','\n'),
+                                (cwd.parent/'scripts/LibraryNativeDependencies.txt').read_text(encoding='utf-8'))
+        entry.update(library_trust=detail, native_dependency=bool(detail['native_edges']))
+    return entry
 
 
 def run(root, jobs=2):

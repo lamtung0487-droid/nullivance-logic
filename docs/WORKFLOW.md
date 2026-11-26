@@ -37,7 +37,11 @@ declaration.
 - Every core-definition change updates `docs/DOC_LEAN_MATRIX.md`.
 - `[VERIFIED]` requires a fresh proof-hole scan and successful `lake build`.
 
-The executable enforcement mechanism is `scripts/Verify-Release.ps1`.
+Release checks are version-specific. Use `scripts/Verify-Release.ps1` on the
+archived **0.7.1** software checkout: it intentionally requires version 0.7.1
+in CITATION.cff. For the **DR0149-r3** collection, use the pinned source and
+instructions in `publications/DR0149-r3/README.md`. Do not relabel current
+metadata or use skip flags to make a different release gate pass.
 
 For the CURRENT Lean research tree (including post-publication modules), run
 `python scripts/Test-LeanResearchGate.py` and
@@ -45,9 +49,19 @@ For the CURRENT Lean research tree (including post-publication modules), run
 be reachable from `Nullivance.lean`, then builds that root and runs every
 top-level Lean audit file. Each run writes a fresh source-bound receipt under
 `output/lean-research/`. Native-decision dependencies are reported, not silently
-classified as standard logical axioms. This gate does not rebuild papers or
+classified as standard logical axioms. The required LibraryTrustValidation audit
+also inspects the imported library's theorem and axiom declarations by owning
+module, with transitive dependencies from Lean. The library-native baseline is
+a record of exact observed consumer/dependency pairs, **not** an expansion of
+the two historical exceptions for ordinary printed-dependency audits. Changes
+to either the baseline or the gate require independent review of the raw log.
+This gate does not rebuild papers or
 replace the publication/release gates; passing it alone does not promote a
 canonical item to `[VERIFIED]`. See DR-0188.
+
+For the cross-project assessment, corrections to the interpretation of the
+tableau/replay results, and prioritized proof obligations after DR-0196, see
+[the November research review](audits/2026-11-26-research-review-and-roadmap-vi.md).
 
 ## Canonical document layout
 
