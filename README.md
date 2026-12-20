@@ -1,13 +1,32 @@
 # Nullivance Logic (NPL)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18309848.svg)](https://doi.org/10.5281/zenodo.18309848)
+[![Public archive through DR-0149](https://zenodo.org/badge/DOI/10.5281/zenodo.24058589.svg)](https://doi.org/10.5281/zenodo.24058589)
 
 Nullivance is a research programme in mathematical logic with a Lean 4
 formalization. The repository contains a propositional two-channel logic, a
 finite-domain quantified extension, canonical mathematical documentation, and
 two foundational manuscripts and a subsequent research synthesis.
 
-## Research collection DR0149-r3 (9 November 2026)
+## DR-0197 · Exact threshold certificates and measurement histories
+
+[alphaXiv article](https://www.alphaxiv.org/abs/2612.nullivance-logic-threshold-certificates) ·
+[Read the v2 PDF](publications/DR0197-v2/Nullivance-DR0197-v2.pdf) ·
+[Download verified sources (ZIP)](https://github.com/lamtung0487-droid/nullivance-logic/archive/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c.zip) ·
+[Proof guide and logs](publications/DR0197-v2/README.md)
+
+When can we discard correlations without changing a threshold decision?
+For a fixed threshold and finite vocabulary, two attainable **bit patterns**
+characterize agreement on all universal signed formula tests. The real
+corners need not occur. For repeated observations of one state, a separate
+checker intersects intervals or identifies conflicting source rows. A
+summary sufficient for restarting need not identify the input history.
+
+The [Lean project](Nullivance/) and [research decisions](docs/decisions/)
+through DR-0197 are public. The checked source revision is
+[`0fc2734`](https://github.com/lamtung0487-droid/nullivance-logic/tree/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c).
+The Zenodo DOI below refers to the earlier collection, not this extension.
+
+## Public Zenodo collection DR0149-r3 (9 November 2026)
 
 Read the [three-part collection](RESEARCH_SNAPSHOT_DR0149.md):
 [Part I — overview and recognition](papers/npl-research-2026/main.pdf),
@@ -21,8 +40,7 @@ The [Vietnamese explanation](papers/npl-research-2026/TOM_TAT_VI.md),
 This consistently labeled collection covers DR-0001–DR-0149. It does not claim
 unrestricted infinite-domain completeness or empirical cognition. Earlier online
 records remain historical; current companion PDFs are revised collection editions,
-not unchanged v0.7.1 copies. The version-family DOI above must be resolved to the
-DR0149-r3 record for citation of this particular collection:
+not unchanged v0.7.1 copies. For this particular collection cite:
 [10.5281/zenodo.24058589](https://doi.org/10.5281/zenodo.24058589).
 The [publication manifest and verification evidence](publications/DR0149-r3/README.md)
 identify the exact archived PDFs and source bytes.

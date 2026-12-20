@@ -1,21 +1,19 @@
 cff-version: 1.2.0
 message: >-
-  If you use this formal development, cite the software release and the
-  manuscript relevant to your result.
-title: "Nullivance Logic: Foundations, Quantified Reasoning, and Certified Recognition"
+  Cite this source revision and the linked alphaXiv preprint for DR-0197.
+  The separate public Zenodo record 10.5281/zenodo.24058589 covers DR0149-r3.
+title: "Nullivance Logic: Lean 4 formalization through DR-0197"
 type: software
 authors:
   - family-names: Trinh
     given-names: Tung Lam
     email: lamtung0481@gmail.com
-version: DR0149-r3
-date-released: 2026-11-09
+version: DR0197
+commit: "0fc2734159f0e3219fc9e3179788e9a2ab45ea1c"
+date-released: 2026-12-20
 license: CC-BY-4.0
 repository-code: "https://github.com/lamtung0487-droid/nullivance-logic"
-url: "https://doi.org/10.5281/zenodo.18309848"
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.18309848"
+url: "https://www.alphaxiv.org/abs/2612.nullivance-logic-threshold-certificates"
 keywords:
   - nullivance logic
   - paraconsistent logic
@@ -23,7 +21,6 @@ keywords:
   - analytic tableaux
   - Lean 4
 abstract: >-
-  A three-part research collection with Lean 4 sources through DR-0149:
-  an overview and scoped recognition theory, propositional foundations,
-  and finite-domain quantified logic. The DOI identifies the version family;
-  select the DR0149-r3 record when citing this collection specifically.
+  Two-channel logic, finite-domain reasoning and certified recognition,
+  including threshold patterns, interval measurements, restart and
+  source-history comparisons in Lean 4.

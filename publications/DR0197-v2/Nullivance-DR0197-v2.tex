@@ -1,0 +1,595 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,fancyhdr}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{18344A}
+\definecolor{accent}{HTML}{086963}
+\usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent]{hyperref}
+\hypersetup{pdftitle={Nullivance Logic: Exact Threshold Certificates and the Limits of Measurement Summaries},pdfauthor={Trinh Tung Lam},pdfsubject={Research extension through DR-0197 v2; AI Track preprint}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{ink}NULLIVANCE LOGIC\quad / \quad CERTIFIED RECOGNITION}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}DR-0197 \quad / \quad v2}
+\fancyfoot[L]{\sffamily\footnotesize Trinh Tung Lam\quad / \quad AI Track preprint}
+\fancyfoot[R]{\sffamily\footnotesize\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.065}\selectfont
+\raggedbottom
+\newcommand{\secx}[1]{\section*{\color{ink}\sffamily #1}}
+\newcommand{\subx}[1]{\par\medskip{\color{accent}\sffamily\bfseries #1}\par}
+\newcommand{\nm}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sq}{\hfill\(\square\)}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\id}[1]{\textsf{\color{accent}#1}}
+\begin{document}
+{\LARGE\bfseries\sffamily\color{ink}Nullivance Logic: Exact Threshold Certificates and the Limits of Measurement Summaries\par}
+\medskip
+{\large Trinh Tung Lam}\par
+{\sffamily\small Research extension through DR-0197 \quad / \quad Version 2 \quad / \quad December 2026}
+\subx{Abstract}
+When may correlated observations be replaced by independent coordinate bounds
+without changing any certified answer? We study finite propositional formulas on
+two evidence channels with swap negation, lattice conjunction and disjunction,
+and consensus. For any fixed threshold and finite atom vocabulary, a nonempty
+set inside a box agrees with that box on every universal signed test exactly
+when it realizes the two endpoint bit patterns. The real corners themselves
+need not be possible states. We relate the order-theoretic criterion to
+Egli--Milner equivalence and give explicit separating formulas. A Lean 4
+development connects this criterion to finite tables and interval files.
+For repeated measurements of one state, a different contract gives either an
+exact intersection or a two-row conflict with source offsets. We distinguish
+restarting from a verified summary from recovering its history, and give
+prefix-sensitive comparison costs. The contribution claimed is a specific
+combination of proofs, executable witnesses and source-level contracts, not
+priority for four-valued logic, monotonicity or interval intersection.
+The Lean 4 source, validation scripts and verification logs are public.
+
+\subx{1 \quad The question depends on what a row means}
+Consider two possible readings $(1,0)$ and $(0,1)$ of one atom, with threshold
+$1/2$. Every reading supports $p\lor\neg p$, yet their enclosing square admits
+$(0,0)$, which does not. The box loses a conclusion. If the same points are
+instead hard measurements of \emph{one} fixed state, their intersection is empty.
+It would be a mistake to treat this as knowledge of every formula. These are
+two different semantics for identical data, not two competing numerical methods.
+
+\subx{Public artifacts and version scope}
+\textbf{DR-0197 code:} \url{https://github.com/lamtung0487-droid/nullivance-logic}\\
+\href{https://github.com/lamtung0487-droid/nullivance-logic/tree/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c}{Pinned Lean sources}
+\quad\textbar\quad \href{https://github.com/lamtung0487-droid/nullivance-logic/archive/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c.zip}{Source ZIP}
+\quad\textbar\quad \href{https://github.com/lamtung0487-droid/nullivance-logic/tree/main/publications/DR0197-v2}{Reproduction guide and evidence}
+\quad\textbar\quad \href{https://github.com/lamtung0487-droid/nullivance-logic/blob/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c/Nullivance/Nullivance/RecognitionThresholdPatterns.lean}{Main proof}
+
+\textbf{Public predecessor:} the \href{https://doi.org/10.5281/zenodo.24058589}{Zenodo collection DR0149-r3}
+[1] contains three papers, earlier Lean sources and verification evidence.
+It is open access. Its DOI identifies that collection, not this extension.
+The present revision makes the later proof sources accessible and clarifies
+reproduction; it changes no mathematical claims. DR numbers label project
+records, not independent discoveries. See Sections 8--9 for scope and AI use.
+
+\newpage
+\secx{2 \quad From evidence to signed assertions}
+Let $A$ be a finite vocabulary. A valuation assigns each atom a pair
+$(t,f)\in[0,1]^2$ of support for and against. No relation such as $t+f=1$
+is imposed unless stated as an observation constraint. For $v(p)=(t,f)$,
+$v(q)=(u,w)$, recursively evaluate
+\[
+\begin{array}{ll}
+ \neg p=(f,t),&p\land q=(\min(t,u),\max(f,w)),\\
+ p\lor q=(\max(t,u),\min(f,w)),&
+ p\oplus q=(\min(t,u),\min(f,w)).
+\end{array}
+\]
+Here $\oplus$ is the project notation for the \emph{meet} in the information
+order, often written $\otimes$ elsewhere. It is not knowledge join. The
+information order compares both coordinates upwards. Negation preserves
+that order, even though it interchanges the roles of the channels.
+
+For a fixed real $\tau$ (ordinarily $0<\tau\leq1$), put $h(x)=[x\geq\tau]$.
+The signs $T^+,T^-,F^+,F^-$ test $t\geq\tau,t<\tau,f\geq\tau,f<\tau$,
+respectively. In particular $T^-$ is not $F^+$. Projecting both channels
+gives four patterns: neither, support only, opposition only, or both.
+This recovers the familiar Belnap--Dunn fragment [2,3].
+It does not encode probabilities or identify logically conflicting evidence
+with a malformed input.
+
+\subx{Projection and proof theory}
+Both output coordinates of every finite formula are terms in the literal
+coordinates using only min and max: swap merely exchanges the two terms.
+A monotone map of chains preserves binary min and max. Structural induction
+therefore commutes threshold projection with evaluation. This is a special
+case of elementary lattice reasoning; compare [4]. No implication,
+arithmetic connective or truth constant is being silently added.
+Two-dimensional fuzzy calculi and constrained tableaux predate this
+development [5,6].
+
+In particular, a threshold test on an isolated channel is not the same
+as choosing one designated filter for all assertions. This distinction
+matters when transferring comparisons from [6].
+
+The project proves soundness and completeness of its propositional closure
+calculus and separately verifies progressing search. The equivalence between
+\nm{TableauCloses} and \nm{Closes} translates inductive propositions, not
+a serialized tree with a checked parser. The semantic reduction and size
+bounds for the complexity argument do not make the entire coNP-completeness
+classification a kernel-checked theorem.
+
+\subx{Non-vacuous certification}
+For a set $C$ and signed assertion $s\varphi$, define
+\[
+ C\Vdash s\varphi \quad\Longleftrightarrow\quad C\ne\varnothing
+ \ \text{and}\ \forall v\in C,\ s\varphi\ \text{holds at}\ v .
+\]
+A failed certificate on a nonempty set means a counterexample is possible,
+not that the actual state violates the assertion. Sound application to the
+actual state requires it to lie in $C$.
+
+\newpage
+\secx{3 \quad Two realizable patterns are necessary and sufficient}
+Let $\B=[L,U]$ be a nonempty coordinate box, and
+$\varnothing\ne C\subseteq\B$. Write $\beta(v)$ for the $2|A|$ bits obtained
+by applying $h$ to every literal coordinate in $A$. Set
+$\ell=\beta(L)$, $u=\beta(U)$ and $S=\beta(C)$. Coordinates not in $A$ are
+irrelevant. The box need not be least; $C$ need not be finite or closed.
+
+\subx{Proposition 1 \quad Fixed-threshold exactness (DR-0190)}
+For all formulas over $A$ and all four signs, $C\Vdash s\varphi$ iff
+$\B\Vdash s\varphi$, pointwise, exactly when
+\[
+                         \ell\in S \quad\text{and}\quad u\in S.
+\]
+The two witnesses may differ and may depend on the threshold.
+
+\textit{Proof.} Each projected output is a monotone Boolean function of the
+literal bits by Section 2. Positive signs on the box are decided at $L$,
+negative signs at $U$. A match for the corresponding vector transfers
+the test at that endpoint to a member of $C$. Thus if all members pass, the
+box passes. The converse follows from inclusion.
+
+For necessity use one literal $a_i$ per coordinate: the atom for truth,
+its swap negation for falsity. If $\ell$ is missing, each member of $S$
+has a 1 somewhere that $\ell$ has a 0, since $S\subseteq[\ell,u]$.
+Consequently
+\[
+                 T^+\left(\bigvee_{i:\ell_i=0}a_i\right)
+\]
+is forced on $C$ but fails at $L$. Dually, if $u$ is missing, each member
+lacks some 1 of $u$. The assertion
+\[
+                 T^-\left(\bigwedge_{i:u_i=1}a_i\right)
+\]
+is forced on $C$ but fails at $U$. The corresponding index set cannot be
+empty in a failure case: if it were, containment and nonemptiness would
+supply a match. No nullary connective is required. \sq
+
+\subx{Which stronger claim fails?}
+Take two valuations constant across atoms, $(0,1)$ and $(1/4,3/4)$.
+Their tight box has neither numerical corner as a member of this pair.
+At any one threshold, at most one of the two coordinates varies in bit
+value, since the two ranges of variation are disjoint. Both endpoint
+patterns therefore occur at every threshold. Requiring actual corner states
+would reject an exact abstraction. Conversely the crossing pair in Section 1
+misses both patterns. These are static observations, not a theorem about the
+time evolution of a latent system.
+
+\newpage
+\secx{4 \quad The order-theoretic overlap and its limits}
+The following comparison is a paper argument, not an additional Lean
+theorem attributed to the DR-0197 snapshot. It is important for assessing
+what Proposition 1 contributes.
+
+\subx{Egli--Milner equivalence}
+For nonempty subsets $X,Y$ of a poset, write $X\preceq_{\rm EM}Y$ if
+each $x\in X$ lies below some $y\in Y$ and each $y\in Y$ lies above
+some $x\in X$. Equivalence in both directions identifies sets with the
+same order-convex closure [7, Eq.~(4.4) and the discussion following it].
+In our finite cube let $I=[\ell,u]$. Since $S\subseteq I$,
+\[
+ S\preceq_{\rm EM}I \iff \ell\in S,\qquad
+ I\preceq_{\rm EM}S \iff u\in S .
+\]
+Indeed the only possible witness below $\ell$ is $\ell$ itself; once
+present it works below every member of $I$. Use $u$ dually. Equivalently,
+$\uparrow S\cap\downarrow S=I$ exactly when both bit vectors are realized.
+Each bit vector of $I$ is realized somewhere in the box: independently
+choose a lower or upper coordinate with the desired bit.
+
+Thus the abstract two-extrema condition is not a new order principle.
+The specific bridge is that this small syntax already expresses a separating
+test for either missing endpoint, using only one sign and a finite collection
+of literals. The implementation has to produce evidence for that test or
+two original rows, not merely decide an order relation.
+
+\subx{Limits and changes of quantifier}
+\textbf{Restricted questions.} For the crossing pair at $1/2$, testing only
+the four signs of the single atom gives identical universal answers on the
+pair and its box: none of the four is forced. Their disagreement requires
+a compound formula. Necessity in Proposition 1 concerns the entire specified
+language, not an arbitrary list of queries.
+
+\textbf{Infinitely many atoms.} Let truth bits have arbitrary finite support
+over countably many atoms, with falsity bits fixed at zero. Compare with the
+full truth cube at $\tau=1/2$ using values zero and one. Every finite set of
+coordinates realizes both patterns, so every finite formula has the same
+certification on the set and the box. No single member realizes the infinite
+all-ones truth vector. Exchanging the quantifiers over vocabularies and
+witnesses would make the proposed global necessity false.
+
+\textbf{Varying the cut.} A related distinction in DR-0189 concerns a
+fixed scalar observable $g$ on nonempty $C$. Agreement of all universal
+tests $g\geq\tau$ with $l\geq\tau$ simply says $l=\inf g(C)$. But for a
+given upper bound $b$, agreement of all tests $g<\tau$ with $b<\tau$
+requires $b$ to be attained: put $\tau=b$. On $(0,1/2)$ the infimum works
+for every lower cut and the supremum fails the strict upper cut at $1/2$.
+
+These observations separate formula-level exactness from equality of state
+sets, and fixed-support certification from uniform reconstruction.
+
+\newpage
+\secx{5 \quad From observations to answers}
+\subx{What a state reveals}
+For hidden states $s$, an observation $o(s)$ and property $P$, the existence
+of a decoder $D$ satisfying $D(o(s))\leftrightarrow P(s)$ is equivalent to
+\[
+         o(s)=o(t)\quad\Longrightarrow\quad (P(s)\leftrightarrow P(t)).
+\]
+Necessity is substitution. For sufficiency let $D(y)$ assert the existence
+of a state with observation $y$ and property $P$. This mathematical decoder
+need not be computable. Functional dependence, topological knowability and
+statistical verifiability are distinct notions [8,9]. In particular this
+factorization does not supply an error bound or a terminating procedure.
+
+In the project's optional generative model a channel has intensity $\alpha$
+and a vector $\Theta$, with effective value $\alpha\Phi(\Theta)$. A state
+has two such channels. Call a channel \emph{quasivant} when $\alpha=0$ but
+its structure is not neutral. At zero intensity, choosing both structures
+non-neutral versus both neutral gives identical observed $(0,0)$ but opposite
+answers to whether both channels are quasivant. DR-0027 proves this for every
+admitted frame. It does not show that a different probe must also fail.
+Even repeated readings preserve the ambiguity only under suitable hypotheses,
+for example deterministic dynamics preserving observational equality.
+
+\subx{Finite evidence, contact and time}
+For fixed finite formulas, min, max and swap are continuous. Converging
+sign-appropriate box endpoints eventually certify a strict margin. At equality,
+contact matters: at threshold $1/2$, the interval $[1/2,3/4]$ already
+certifies $T^+p$, whereas $[1/2-\epsilon,1/2+\epsilon]$ never does for
+$0<\epsilon\leq1/2$. Convergence alone supplies no uniform stopping time.
+
+In DR-0149, contact means equality of the observed lower intensity endpoint
+with the requested threshold. Its link to scalar recognition assumes a state
+fitting every observation and a positive threshold equal to the true maximum
+intensity. Suppose the Boolean contact predicate has a positive period
+$P\leq B$. Checking indices $0,\ldots,B-1$ suffices: any later hit has
+an earlier representative modulo $P$. Without a supplied bound, $N$ initial
+misses fit both permanent absence and a periodic first hit at $N$ of period
+$N+1$. DR-0150--0152 transfer checked loops through a proved mark-preserving
+relation, not through a guessed cycle. DR-0153--0186 address stream encodings,
+admission checks, checkpoints, work and retention policies; they do not
+deduce the observation contract from samples. A counted live list node is
+not a measurement of physical memory.
+
+\newpage
+\secx{6 \quad Certificates from imported data}
+\subx{Alternatives: use a union}
+For a nonempty table of $R$ rows of $n$ rational pairs, check widths and
+ranges; take minima and maxima per channel. Each bound encloses every row,
+and every enclosing box must contain these extrema coordinatewise, so the
+box is least. Neither corner need occur in the table. Prepare the coordinates
+low at the lower corner and those high at the upper corner. Scan for the
+first row satisfying each respective list. Failure gives the corresponding
+formula in Section 3, with lower failure preferred. A rejected input is not
+a separating formula.
+
+Let $K$ be the sum of the two list lengths, $0\le K\le4n$. The full-scan
+pattern checker charges $4n+RK$ channel tests. For the rational import
+routine the combined count, including width checks, scalar reads, rational
+comparisons and logical output, is
+\[
+                      R+6nR+12n+2RK+W .
+\]
+Here $W=3$ for two indices and tag, or $2+$ the formula node count for a
+separator with sign and tag. This tariff is for valid nonempty inputs;
+rational bit lengths and traversal overhead are not charged.
+
+For interval rows the alternatives form a union of boxes. Testing each
+row's two endpoints suffices by monotonicity. A lower match on either
+endpoint yields a match on that row's lower endpoint by sandwiching;
+dually for upper matches. This explains why a flattened endpoint index
+can be translated back to an original row. DR-0192--0193 additionally check
+the byte representation, including exact length and the original cell offsets.
+
+\subx{Repeated measurements: use an intersection}
+Fix $d=2n$ channels of a single state, with hard closed bounds and no
+additional coupling. For coordinate $c$ retain $L_c=\max_i l_{ic}$ and
+$U_c=\min_j u_{jc}$, with the earliest ties. If all $L_c\le U_c$, the output
+product is exactly the common domain. Otherwise the first failing coordinate
+and its two source rows suffice: a single valid row cannot give $L_c>U_c$.
+This is the elementary box intersection property, not a new Helly theorem
+(cf. [10]). For instance, once the domain is constrained by $x+y\leq1$,
+the bounds $x\geq0.6$ and $y\geq0.6$ are inconsistent together although
+neither coordinate interval is inverted.
+
+For the two-plane file with three header bytes $(R,n,q)$ and hundredths
+codes, the lower and upper addresses are $3+di+c$ and $3+d(R+j)+c$.
+Require $q\le100$, exact length $3+2dR$ and valid bounds. The joint check
+does not use $q$ to decide feasibility. The two readers must be selected
+explicitly: format alone does not determine the meaning of a row.
+
+\newpage
+\secx{7 \quad Summary equivalence is not history identity}
+\subx{Continuing the computation}
+A packet contains $d$ lower bytes then $d$ upper bytes. Reject malformed
+attempts without advancing the accepted-row count. An accepted packet
+updates each extremum only on strict improvement after initialization.
+Inductively this agrees with rebuilding on accepted packets, including ties.
+A previously reported contradiction remains a contradiction under append,
+even if the selected pair changes. A batch file with one-byte dimensions
+requires $R,n<256$; the abstract packet-history argument has no such cap.
+
+Under DR-0195's logical tariff the first accepted update costs $1+7d+W$
+and each later accepted update $1+9d+W$, where reporting a feasible box
+costs $W=1+2d$ words and conflict costs $W=9$. Checking an untrusted
+snapshot against $R$ independently retained valid packets costs, on success,
+\[
+ R(1+6d)+2d\max(R-1,0)+2B+1
+\]
+for canonical wire length $B$. This includes replay, encoding and comparison.
+A successful restore gives the same subsequent model results as uninterrupted
+execution. It is not a sublinear archive check or a crash-consistency proof.
+Database provenance [11,12] and distributed recovery [13] address broader
+models; these local proofs track particular occurrences, not causal histories.
+
+\subx{A collision even with compatible observations}
+At width one, let the first packet be $(40,0,60,100)$ and the second
+either $(30,0,80,100)$ or $(35,0,80,100)$. Both histories are feasible.
+The tight bounds and their source indices come from the first packet.
+Lengths, states and serialized snapshots agree but the second packets differ.
+The observation criterion of Section 5 rules out general history decoding.
+An injective serializer of \emph{states} need not be injective on histories.
+
+\subx{Comparing with an independent original}
+DR-0197 compares ordered packet arrays, preserving row boundaries. It
+accepts exactly equal histories; otherwise all preceding rows match and,
+in a paired row, all bytes before the returned offset match. Let
+$P=\sum(|r|+2)$ over completed matching rows. Equality or a missing/extra
+whole row costs $P+1$. A differing byte or row-end at zero-based offset
+$j$ costs $P+j+2$. A paired probe is one unit. End differs from byte zero.
+For two matching four-byte rows then a first-byte change, the cost is 14.
+The CLI reads all files before comparison. Two identically corrupted copies
+can pass: byte equality is not authentication, validity or proof of custody.
+
+\newpage
+\secx{8 \quad Verification record and limits}
+\subx{The proof boundary}
+The finite-domain development uses a repaired extensional closure calculus.
+Do not convert an arbitrary replay closure into a ground certificate. In the
+reviewer-supplied DR-0187 example, a negative truth test on a folded
+conjunction projects to $T^-(a\land b)$ on the ground branch, but the other
+reading includes $T^-a$ and $T^-b$ separately. With $T^+a$ also present,
+the latter closes, while $a=(1,0), b=(0,0)$ satisfies the ground reading.
+This does not refute completeness of the repaired quantified calculus.
+
+For an infinite domain, let an existential truth coordinate range over
+$[0,1)$ at threshold 1. Its supremum passes while every individual bit fails.
+The Lean development proves this counterexample and conditional projection
+under recursive extrema assumptions. Free quantification with dual domains
+[14] has a different contract. No unrestricted infinite completeness or
+general cognition claim is made.
+
+\subx{Where the claims are checked}
+{\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.67\linewidth}@{}}
+\toprule
+Claim & Lean declaration(s), abbreviated namespace\\\midrule
+Observation loss & \nm{recognizable_iff_fiber_constant},\newline \nm{every_frame_silent_ambiguity}\\
+Endpoint characterization & \nm{ThresholdPatterns.exact_iff_patterns}\\
+Constructed answer & \nm{PatternChecker.run_valid}, \nm{run_exact_iff}, \nm{run_cost}\\
+Least box and import & \nm{TableHull.least}, \nm{TableImport.execute_spec}, \nm{total_ok}\\
+Repeated measures & \nm{JointMeasurements.run_spec}, \nm{JointAppend.current_eq}, \nm{live_clash}\\
+Restart & \nm{JointSnapshot.restore_iff}, \nm{restore_resume}, \nm{resume_evidence}\\
+History comparison & \nm{ArchiveHistory.feasible_collision}, \nm{no_decoder}, \nm{history_spec}, \nm{accepted_iff}\\
+\bottomrule
+\end{tabular}\par}
+The public source snapshot \nm{0fc2734159f0e3219fc9e3179788e9a2ab45ea1c}
+used Lean 4.32.1. The recorded run covers 218 library modules and 60
+top-level checks (62 successful commands including version and build).
+The 285 input hashes and 62 log hashes were rechecked for this manuscript;
+this was not a fresh rebuild. The library inventory includes 46 generated
+native-decision axioms, not 46 new domain postulates. The named central
+threshold and archive audit reports use only subsets of \nm{propext},
+\nm{Classical.choice} and \nm{Quot.sound}. A library check is not peer review.
+
+\textbf{Availability.} The \href{https://github.com/lamtung0487-droid/nullivance-logic/tree/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c/Nullivance/Nullivance}{library},
+\href{https://github.com/lamtung0487-droid/nullivance-logic/tree/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c/Nullivance}{audit entry points} and
+\href{https://github.com/lamtung0487-droid/nullivance-logic/tree/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c/docs/decisions}{research records} are public.
+The source ZIP on page 1 is pinned to the checked code, not to the moving
+default branch. The later publication folder supplies the audit logs, this
+paper and Appendix A as a separate script. Dependencies are pinned, not
+vendored. This is distinct from the older Zenodo archive.
+
+\newpage
+\secx{9 \quad What is, and is not, being claimed}
+\subx{Method of comparison}
+Six topical searches through alphaXiv covered four-valued tableaux,
+thresholded bilattices, mathematical dependence, monotone queries, abstract
+domains and recovery. We followed selected full-text passages and primary
+sources beyond the ranked results, notably the paragraph after Eq.~(4.4)
+of [7]. The search included the project and manuscript titles for duplicate
+screening. Failure to find a title is not evidence of priority. This is a
+targeted comparison, not a systematic review or an independent replication.
+
+\subx{Prior work against the main claims}
+\textbf{Semantics.} FOUR, swap negation and information meet are inherited
+[2,3]. The term argument behind threshold projection is elementary [4].
+The two-dimensional calculi of [5,6] have richer operations or families of
+consequence relations. They preclude broad priority claims for reasoning on
+the square. Their results cannot simply be imported into our smaller syntax
+as a theorem about lossless boxes. The free quantifiers of [14] likewise
+answer a different question. Kato [15] gives another machine-checked use
+of FOUR in Lean 4, for graph-based conflict resolution. Greco et al.\
+[16] prove cut elimination and conservativity for a bilattice display
+calculus with conflation. These are stronger proof-theoretic guarantees
+in that calculus; we do not claim them for our replay relation.
+
+\textbf{Information.} No priority is claimed for determination by observations
+or verification from finite data [8,9]. The two-endpoint result is a
+specialization of established order structure, with a syntax-specific
+separation proof. For repeated bounds the two-row certificate follows from
+coordinate extrema. Existing provenance frameworks handle substantially
+richer queries [11,12]; asynchronous snapshots address distributed systems
+[13]. The local procedure does not subsume them.
+
+\textbf{What remains to evaluate.} The checkable contribution is the chain
+from a quantified statement over all formulas of a fixed vocabulary to
+returned input occurrences or a signed separator, together with a distinct
+verified intersection and restart contract. We did not establish that this
+combination is historically first. In particular we make no priority claim
+for the finite enumeration below, nor for comparing byte strings. A useful
+next test would decide endpoint-pattern realization on a correlated domain
+given by explicit constraints, without assuming an enumerated table.
+
+\subx{Authorship and tool use}
+Trinh Tung Lam directed the project and selected its research questions.
+OpenAI assistance through Codex was substantial in the underlying proof
+development. For this extension, AI performed the literature retrieval,
+comparison, finite enumeration and manuscript drafting. The search used
+alphaXiv and primary sources. Lean checked specified formal declarations,
+not this prose, the literature assessment or the independent Python program.
+This preprint does not imply peer review or institutional endorsement.
+
+\newpage
+\secx{Appendix A \quad An independent finite check}
+For two atoms encode a threshold state by four bits. Each Boolean function
+is represented by the mask of states on which it is true. Closing the four
+coordinate projections under intersection and union enumerates exactly the
+truth functions of the literal min/max language. Each is expressible, and
+swap permits access to both channels. The falsity functions range over
+the same family. Thus all four signs are tested by checking universal one
+and universal zero for every mask. This procedure does not implement
+the endpoint criterion as its oracle.
+
+{\small\begin{verbatim}
+# Exhaustive independent check on two atoms; Python 3, no dependencies.
+V = range(16)
+def mask(xs):
+    return sum(1 << x for x in xs)
+F = {mask(x for x in V if x >> i & 1) for i in range(4)}
+while True:
+    G = F | {a & b for a in F for b in F} | {a | b for a in F for b in F}
+    if G == F: break
+    F = G
+def signature(s):
+    return tuple((s & f == s, s & f == 0) for f in sorted(F))
+seen = {}
+exact = 0
+for s in range(1, 1 << 16):
+    lo, hi = 15, 0
+    for x in V:
+        if s >> x & 1:
+            lo &= x
+            hi |= x
+    if (lo, hi) not in seen:
+        box = mask(x for x in V if x & lo == lo and x | hi == hi)
+        seen[lo, hi] = signature(box)
+    same = signature(s) == seen[lo, hi]
+    assert same == bool(s >> lo & s >> hi & 1)
+    exact += same
+print(len(F), len(seen), exact, 65535 - exact)
+\end{verbatim}}
+\textbf{Result (Python 3, assertions enabled):} \nm{166 81 17040 48495}.
+We obtain 166 nonconstant monotone functions. The 65,535 nonempty
+sets have 81 distinct hulls. Exactly 17,040 sets agree with their own hull and 48,495 do not. No
+mismatch was found with the two-pattern prediction. The denominators count
+sets, not experimental samples, and give no estimate of real-world frequency.
+
+An independent count checks the success total. For a hull with $k>0$
+varying bits, both extrema are mandatory and any subset of its $2^k-2$
+other vectors may be present. With 16 singleton hulls this yields
+\[
+     16+\sum_{k=1}^4 \binom{4}{k}2^{4-k}\,2^{2^k-2}=17{,}040.
+\]
+This finite calculation neither proves the general theorem nor exercises
+the Lean file parsers. For the latter, the DR-0197 run separately reports
+ten real-file comparisons, including an empty extra row and different row
+boundaries with the same concatenated bytes.
+
+\newpage
+\secx{References and version record}
+{\small
+\newcommand{\refx}[2]{\par\noindent\hangindent=2.1em\hangafter=1\makebox[2.1em][l]{\textbf{[#1]}}#2\par}
+\refx{1}{T. T. Lam. \emph{Nullivance Logic: Foundations, Quantified Reasoning, and Certified Recognition}. Research collection DR0149-r3, 2026. \href{https://doi.org/10.5281/zenodo.24058589}{doi:10.5281/zenodo.24058589}.}
+\refx{2}{N. D. Belnap, Jr. A useful four-valued logic. \emph{Modern Uses of Multiple-Valued Logic}, 1977, pp. 5--37. \href{https://doi.org/10.1007/978-94-010-1161-7_2}{doi:10.1007/978-94-010-1161-7\_2}.}
+\refx{3}{U. Rivieccio. An algebraic study of bilattice-based logics. \ar{1010.2552}.}
+\refx{4}{M. Couceiro and J.-L. Marichal. Polynomial functions over bounded distributive lattices. \ar{0901.4888}.}
+\refx{5}{M. B\'ilkov\'a, S. Frittella and D. Kozhemiachenko. Constraint tableaux for two-dimensional fuzzy logics. \ar{2105.07217}.}
+\refx{6}{S. Frittella and D. Kozhemiachenko. Filter-induced entailment relations in paraconsistent G\"odel logics. \ar{2405.18262}.}
+\refx{7}{A. Balan, A. Kurz and J. Velebil. Positive fragments of coalgebraic logics. \emph{Logical Methods in Computer Science} 11(3:18), 2015. \href{https://lmcs.episciences.org/1594/pdf\#page=20}{Published text, p.~20}, \ar{1402.5922}.}
+\refx{8}{A. Baltag and J. van Benthem. Knowability as continuity: a topological account of informational dependence. \ar{2401.06962}.}
+\refx{9}{K. Genin and K. T. Kelly. The topology of statistical verifiability. TARK 2017, pp. 236--250. \ar{1707.09378}.}
+\refx{10}{I. B\'ar\'any, F. Fodor, A. Mart\'inez-P\'erez, L. Montejano, D. Oliveros and A. P\'or. A fractional Helly theorem for boxes. \ar{1410.0467}.}
+\refx{11}{J. Cheney, A. Ahmed and U. A. Acar. Provenance as dependency analysis. \ar{0708.2173}.}
+\refx{12}{Y. Amsterdamer, D. Deutch and V. Tannen. Provenance for aggregate queries. \ar{1101.1110}.}
+\refx{13}{P. Carbone, G. F\'ora, S. Ewen, S. Haridi and K. Tzoumas. Lightweight asynchronous snapshots for distributed dataflows. \ar{1506.08603}.}
+\refx{14}{L. B\v{e}hounek, M. Da\v{n}kov\'a and A. Dvo\v{r}\'ak. Free quantification in four-valued and fuzzy bilattice-valued logics. \ar{2306.13079}.}
+\refx{15}{Y. Kato. A four-valued graph model for conflict resolution: core framework and a machine-checked formalization in Lean 4. \ar{2609.11174}.}
+\refx{16}{G. Greco, F. Liang, A. Palmigiano and U. Rivieccio. Bilattice logic properly displayed. \ar{1709.02167}.}
+}
+\subx{Reproduction identifiers}
+Public project: \url{https://github.com/lamtung0487-droid/nullivance-logic}\\
+Original verification: 7 December 2026. Receipt SHA-256:\\
+{\footnotesize\ttfamily e72ea0f8ff3baf6d8e54d217afaa184e5cfcef42c5e65119f1ca03d23157981f}\\
+Use Python 3.11+, Git and elan. From the extracted DR-0197 root run:
+\begin{verbatim}
+python -B scripts/Test-LeanResearchGate.py
+python -B scripts/Verify-LeanResearch.py --jobs 5
+python -B scripts/Test-ArchiveHistory.py
+\end{verbatim}
+
+\newpage
+\secx{Appendix B \quad Reproduce the formal checks}
+\subx{1 \quad Select the correct artifact}
+Download the \href{https://github.com/lamtung0487-droid/nullivance-logic/archive/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c.zip}{DR-0197 source ZIP}
+or use the following commands. The directory named \nm{Nullivance}
+contains the Lake project; the Python gate is invoked one level above it.
+Keep the checked-in manifest and toolchain unchanged.
+{\small\begin{verbatim}
+git clone https://github.com/lamtung0487-droid/nullivance-logic
+cd nullivance-logic
+git checkout --detach 0fc2734159f0e3219fc9e3179788e9a2ab45ea1c
+cd Nullivance
+lake exe cache get
+lake build
+lake env lean ResearchValidation.lean
+lake env lean RecognitionValidation.lean
+lake env lean ThresholdPatternValidation.lean
+lake env lean ArchiveHistoryValidation.lean
+cd ..
+\end{verbatim}}
+The cache fetch is optional; it requires network access. The focused commands
+are a quick route to the main claims, not the complete suite. For the full
+run use the three commands on page 11. A successful gate writes a fresh
+receipt under \nm{output/lean-research/}. Only the source inputs should be
+expected to hash identically across environments. Timestamps, build messages
+and log digests can differ.
+
+\subx{2 \quad Inspect the witnesses}
+The \href{https://github.com/lamtung0487-droid/nullivance-logic/blob/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c/Nullivance/ThresholdPatternValidation.lean}{threshold audit}
+exercises both witness and separator behavior. The
+\href{https://github.com/lamtung0487-droid/nullivance-logic/blob/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c/Nullivance/ArchiveHistoryValidation.lean}{history audit}
+distinguishes absent rows and bytes. On two four-byte matching packets
+followed by a change from 60 to 50 in the next packet's first byte,
+the file test should report row 2, offset 0 and comparison cost 14.
+For the independent Boolean check, run \nm{python check_patterns.py}
+in the \href{https://github.com/lamtung0487-droid/nullivance-logic/tree/main/publications/DR0197-v2}{publication folder};
+the expected output is \nm{166 81 17040 48495}.
+
+\subx{3 \quad Cite the correct version}
+Cite the \href{https://www.alphaxiv.org/abs/2612.nullivance-logic-threshold-certificates}{alphaXiv preprint}
+and the checked source commit for this extension. Cite the
+\href{https://zenodo.org/records/24058589}{public Zenodo record} for the
+earlier foundations. A rerun establishes the stated checks for a checkout;
+it does not by itself establish physical validity or research priority.
+\end{document}
