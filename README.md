@@ -1,6 +1,6 @@
 # Nullivance Logic (NPL)
 
-[![DR-0201: R3 and Paper V](https://zenodo.org/badge/DOI/10.5281/zenodo.25647540.svg)](https://doi.org/10.5281/zenodo.25647540)
+[![DR-0201: R3 (EN/VI) and Paper V](https://zenodo.org/badge/DOI/10.5281/zenodo.25649569.svg)](https://doi.org/10.5281/zenodo.25649569)
 
 Nullivance is a research programme in mathematical logic with a Lean 4
 formalization. The repository contains a propositional two-channel logic, a
@@ -9,7 +9,8 @@ manuscripts on foundations, threshold certificates and active recognition.
 
 ## Foundations R3 and Paper V · DR-0201
 
-[Zenodo archive](https://doi.org/10.5281/zenodo.25647540) ·
+[Zenodo: R3 in English and Vietnamese, Paper V and sources](https://doi.org/10.5281/zenodo.25649569) ·
+[Original R3 (VI) and V archive](https://doi.org/10.5281/zenodo.25647540) ·
 [R3 in English on alphaXiv](https://www.alphaxiv.org/abs/2612.nullivance-foundationsv2) ·
 [Paper V on alphaXiv](https://www.alphaxiv.org/abs/2612.nullivance-state-changing-measurements)
 
