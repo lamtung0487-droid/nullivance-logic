@@ -1,0 +1,12 @@
+'Nullivance.Recognition.ReferenceImport.validation_preserved' depends on axioms: [propext]
+'Nullivance.Recognition.ReferenceImport.matched_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.ReferenceImport.invalid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.ReferenceImport.mismatch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.ReferenceImport.source_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.ReferenceImport.comparisons_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.ReferenceImport.matched_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.ReferenceImport.zero_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.ReferenceImport.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.ReferenceImport.matched_not_authentication' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

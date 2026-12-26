@@ -1,0 +1,187 @@
+Nullivance.Recognition.Destructive.Cross.orbit_shift (L : Law) (x : ℝ) (n : ℕ) : orbit L (L.f x) n = orbit L x (n + 1)
+'Nullivance.Recognition.Destructive.Cross.orbit_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.orbit_mono (L : Law) (n : ℕ) : Monotone fun x => orbit L x n
+'Nullivance.Recognition.Destructive.Cross.orbit_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.orbit_zero (L : Law) (n : ℕ) : orbit L 0 n = 0
+'Nullivance.Recognition.Destructive.Cross.orbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.Law.nn (L : Law) {x : ℝ} (hx : 0 ≤ x) : 0 ≤ L.f x
+'Nullivance.Recognition.Destructive.Cross.Law.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.dist_pulse (u : Link) (a : Nullivance.Recognition.Destructive.Alpha.Side) :
+  Nullivance.Recognition.Destructive.Cross.dist (pulse u a) = u.dev.f (Nullivance.Recognition.Destructive.Cross.dist a)
+'Nullivance.Recognition.Destructive.Cross.dist_pulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.wait_ok (r : Nullivance.Recognition.Destructive.Alpha.Setting) (u : Link)
+  {q : Nullivance.Recognition.Destructive.Alpha.Test} {judge : ℝ → Bool} {p : Prop} (spare n : ℕ)
+  (s : Nullivance.Recognition.Destructive.Alpha.State)
+  (h :
+    ∀ (z : ℝ),
+      |z -
+              Nullivance.Recognition.Destructive.Alpha.signal
+                { pos := Nullivance.Recognition.Destructive.Alpha.spent, neg := (pulse u)^[n] s.neg } q| ≤
+          r.ε →
+        (judge z = true ↔ p))
+  (hq : q ≠ Nullivance.Recognition.Destructive.Alpha.Test.tag) :
+  Nullivance.Recognition.Destructive.Correct (device r u) (waitRead q judge spare n) s p
+'Nullivance.Recognition.Destructive.Cross.wait_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.pulses (u : Link) (n : ℕ) (a : Nullivance.Recognition.Destructive.Alpha.Side) :
+  ((pulse u)^[n] a).α = orbit u.amp a.α n ∧
+    Nullivance.Recognition.Destructive.Cross.dist ((pulse u)^[n] a) =
+      orbit u.dev (Nullivance.Recognition.Destructive.Cross.dist a) n
+'Nullivance.Recognition.Destructive.Cross.pulses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.arm_ok (r : Nullivance.Recognition.Destructive.Alpha.Setting) (u : Link)
+  {q : Nullivance.Recognition.Destructive.Alpha.Test} {judge : ℝ → Bool} {p : Prop} {k n : ℕ} (hk : n + 1 ≤ k)
+  (s : Nullivance.Recognition.Destructive.Alpha.State)
+  (h :
+    ∀ (z : ℝ),
+      |z -
+              Nullivance.Recognition.Destructive.Alpha.signal
+                { pos := Nullivance.Recognition.Destructive.Alpha.spent, neg := (pulse u)^[n + 1] s.neg } q| ≤
+          r.ε →
+        (judge z = true ↔ p))
+  (hq : q ≠ Nullivance.Recognition.Destructive.Alpha.Test.tag) :
+  Nullivance.Recognition.Destructive.Correct (device r u) (arm q judge k n hk)
+    (step u s Nullivance.Recognition.Destructive.Alpha.Test.tag) p
+'Nullivance.Recognition.Destructive.Cross.arm_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.plan_ok (r : Nullivance.Recognition.Destructive.Alpha.Setting) (u : Link)
+  (k n m : ℕ) (hn : n + 1 ≤ k) (hm : m + 1 ≤ k) (a : Hit r u.amp n) (b : Hit r u.dev m) : Good r u (plan r k n m hn hm)
+'Nullivance.Recognition.Destructive.Cross.plan_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.advance (r : Nullivance.Recognition.Destructive.Alpha.Setting) (u : Link)
+  {k : ℕ} {t : ℝ → Nullivance.Recognition.Destructive.Policy Nullivance.Recognition.Destructive.Alpha.Test ℝ k}
+  {c a b : Nullivance.Recognition.Destructive.Alpha.Side}
+  (h :
+    Pair r u (Nullivance.Recognition.Destructive.Policy.ask Nullivance.Recognition.Destructive.Alpha.Test.tag t) c a
+      b) :
+  Pair r u (t (Nullivance.Recognition.Destructive.Alpha.θ c)) Nullivance.Recognition.Destructive.Alpha.spent (pulse u a)
+    (pulse u b)
+'Nullivance.Recognition.Destructive.Cross.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.terminal (r : Nullivance.Recognition.Destructive.Alpha.Setting) (u : Link)
+  {k : ℕ} {t : ℝ → Nullivance.Recognition.Destructive.Policy Nullivance.Recognition.Destructive.Alpha.Test ℝ k}
+  {c a b : Nullivance.Recognition.Destructive.Alpha.Side} {q : Nullivance.Recognition.Destructive.Alpha.Test}
+  (h : Pair r u (Nullivance.Recognition.Destructive.Policy.ask q t) c a b)
+  (hq : q ≠ Nullivance.Recognition.Destructive.Alpha.Test.tag) :
+  2 * r.ε <
+    |Nullivance.Recognition.Destructive.Alpha.signal { pos := c, neg := a } q -
+        Nullivance.Recognition.Destructive.Alpha.signal { pos := c, neg := b } q|
+'Nullivance.Recognition.Destructive.Cross.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.necessary (r : Nullivance.Recognition.Destructive.Alpha.Setting) (u : Link)
+  {k : ℕ} {t : Nullivance.Recognition.Destructive.Policy Nullivance.Recognition.Destructive.Alpha.Test ℝ k}
+  {c a b : Nullivance.Recognition.Destructive.Alpha.Side} (h : Pair r u t c a b) :
+  ∃ n,
+    n + 1 ≤ k ∧
+      (2 * r.ε < |((pulse u)^[n] a).α - ((pulse u)^[n] b).α| ∨
+        2 * r.ε <
+          |Nullivance.Recognition.Destructive.Alpha.θ ((pulse u)^[n] a) -
+              Nullivance.Recognition.Destructive.Alpha.θ ((pulse u)^[n] b)|)
+'Nullivance.Recognition.Destructive.Cross.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.pairs (r : Nullivance.Recognition.Destructive.Alpha.Setting) (u : Link) {k : ℕ}
+  {t : Nullivance.Recognition.Destructive.Policy Nullivance.Recognition.Destructive.Alpha.Test ℝ k} (h : Good r u t) :
+  Pair r u t Nullivance.Recognition.Destructive.Alpha.leftTag Nullivance.Recognition.Destructive.Alpha.leftTag
+      (weak r) ∧
+    Pair r u t Nullivance.Recognition.Destructive.Alpha.rightTag (Nullivance.Recognition.Destructive.Alpha.edge r)
+      Nullivance.Recognition.Destructive.Alpha.spent
+'Nullivance.Recognition.Destructive.Cross.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.must_tag (r : Nullivance.Recognition.Destructive.Alpha.Setting) (u : Link)
+  {k : ℕ} {q : Nullivance.Recognition.Destructive.Alpha.Test}
+  {t : ℝ → Nullivance.Recognition.Destructive.Policy Nullivance.Recognition.Destructive.Alpha.Test ℝ k}
+  (h : Good r u (Nullivance.Recognition.Destructive.Policy.ask q t)) :
+  q = Nullivance.Recognition.Destructive.Alpha.Test.tag
+'Nullivance.Recognition.Destructive.Cross.must_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.sameθ (u : Link) {a b : Nullivance.Recognition.Destructive.Alpha.Side}
+  (h : Nullivance.Recognition.Destructive.Alpha.θ a = Nullivance.Recognition.Destructive.Alpha.θ b) (n : ℕ) :
+  Nullivance.Recognition.Destructive.Alpha.θ ((pulse u)^[n] a) =
+    Nullivance.Recognition.Destructive.Alpha.θ ((pulse u)^[n] b)
+'Nullivance.Recognition.Destructive.Cross.sameθ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.gaps (r : Nullivance.Recognition.Destructive.Alpha.Setting) (u : Link)
+  (n : ℕ) :
+  (|((pulse u)^[n] Nullivance.Recognition.Destructive.Alpha.leftTag).α - ((pulse u)^[n] (weak r)).α| =
+        orbit u.amp r.δ n ∧
+      Nullivance.Recognition.Destructive.Alpha.θ ((pulse u)^[n] Nullivance.Recognition.Destructive.Alpha.leftTag) =
+        Nullivance.Recognition.Destructive.Alpha.θ ((pulse u)^[n] (weak r))) ∧
+    ((pulse u)^[n] (Nullivance.Recognition.Destructive.Alpha.edge r)).α =
+        ((pulse u)^[n] Nullivance.Recognition.Destructive.Alpha.spent).α ∧
+      |Nullivance.Recognition.Destructive.Alpha.θ ((pulse u)^[n] (Nullivance.Recognition.Destructive.Alpha.edge r)) -
+            Nullivance.Recognition.Destructive.Alpha.θ ((pulse u)^[n] Nullivance.Recognition.Destructive.Alpha.spent)| =
+        orbit u.dev r.δ n
+'Nullivance.Recognition.Destructive.Cross.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.exact_budget (r : Nullivance.Recognition.Destructive.Alpha.Setting) (u : Link)
+  (k : ℕ) :
+  Nullivance.Recognition.Destructive.Win (device r u) Nullivance.Recognition.Destructive.Alpha.Q
+      (Nullivance.Recognition.Destructive.start (prior r)) k ↔
+    Reach r u.amp k ∧ Reach r u.dev k
+'Nullivance.Recognition.Destructive.Cross.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.fixed_obstruction (r : Nullivance.Recognition.Destructive.Alpha.Setting)
+  (u : Link) {k : ℕ} {l : List Nullivance.Recognition.Destructive.Alpha.Test}
+  {t : Nullivance.Recognition.Destructive.Policy Nullivance.Recognition.Destructive.Alpha.Test ℝ k}
+  {c a b : Nullivance.Recognition.Destructive.Alpha.Side} (g : Nullivance.Recognition.Destructive.Follows l t)
+  (h : Pair r u t c a b) :
+  (Nullivance.Recognition.Destructive.Alpha.θ a = Nullivance.Recognition.Destructive.Alpha.θ b →
+      Nullivance.Recognition.Destructive.Alpha.firstTest l = some Nullivance.Recognition.Destructive.Alpha.Test.power) ∧
+    (a.α = b.α →
+      Nullivance.Recognition.Destructive.Alpha.firstTest l = some Nullivance.Recognition.Destructive.Alpha.Test.shape)
+'Nullivance.Recognition.Destructive.Cross.fixed_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.no_fixed (r : Nullivance.Recognition.Destructive.Alpha.Setting) (u : Link)
+  {k : ℕ} {l : List Nullivance.Recognition.Destructive.Alpha.Test}
+  {t : Nullivance.Recognition.Destructive.Policy Nullivance.Recognition.Destructive.Alpha.Test ℝ k}
+  (g : Nullivance.Recognition.Destructive.Follows l t) : ¬Good r u t
+'Nullivance.Recognition.Destructive.Cross.no_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.barrier_iff (r : Nullivance.Recognition.Destructive.Alpha.Setting) (L : Law) :
+  Barrier r L ↔ ∀ (n : ℕ), ¬Hit r L n
+'Nullivance.Recognition.Destructive.Cross.barrier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.permanent (r : Nullivance.Recognition.Destructive.Alpha.Setting) (u : Link) :
+  (∀ (k : ℕ),
+      Nullivance.Recognition.Destructive.Lose (device r u) Nullivance.Recognition.Destructive.Alpha.Q
+        (Nullivance.Recognition.Destructive.start (prior r)) k) ↔
+    Barrier r u.amp ∨ Barrier r u.dev
+'Nullivance.Recognition.Destructive.Cross.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.noiseless (r : Nullivance.Recognition.Destructive.Alpha.Setting) (u : Link)
+  (h : r.ε = 0) :
+  (∃ k,
+      Nullivance.Recognition.Destructive.Win (device r u) Nullivance.Recognition.Destructive.Alpha.Q
+        (Nullivance.Recognition.Destructive.start (prior r)) k) ↔
+    0 < u.amp.f r.δ ∧ 0 < u.dev.f r.δ
+'Nullivance.Recognition.Destructive.Cross.noiseless' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.collapse (r : Nullivance.Recognition.Destructive.Alpha.Setting) (u : Link) :
+  (pulse u Nullivance.Recognition.Destructive.Alpha.leftTag = pulse u (weak r) ↔ u.amp.f r.δ = 0) ∧
+    (pulse u (Nullivance.Recognition.Destructive.Alpha.edge r) =
+        pulse u Nullivance.Recognition.Destructive.Alpha.spent ↔
+      u.dev.f r.δ = 0)
+'Nullivance.Recognition.Destructive.Cross.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.minimum (r : Nullivance.Recognition.Destructive.Alpha.Setting) (u : Link)
+  {i j : ℕ} (a : First r u.amp i) (b : First r u.dev j) (k : ℕ) :
+  Nullivance.Recognition.Destructive.Win (device r u) Nullivance.Recognition.Destructive.Alpha.Q
+      (Nullivance.Recognition.Destructive.start (prior r)) k ↔
+    max i j + 2 ≤ k
+'Nullivance.Recognition.Destructive.Cross.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.tiny_range (n : ℕ) : 0 < tiny n ∧ tiny n ≤ 1 / 4
+'Nullivance.Recognition.Destructive.Cross.tiny_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.delay (n : ℕ) : First (family n) boost n
+'Nullivance.Recognition.Destructive.Cross.delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.arbitrary_budget (n k : ℕ) :
+  Nullivance.Recognition.Destructive.Win (device (family n) { amp := boost, dev := boost })
+      Nullivance.Recognition.Destructive.Alpha.Q (Nullivance.Recognition.Destructive.start (prior (family n))) k ↔
+    n + 2 ≤ k
+'Nullivance.Recognition.Destructive.Cross.arbitrary_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.open_only :
+  Barrier (family 1) jump ∧ ¬∃ b ≤ 2 * (family 1).ε, jump.f (family 1).δ ≤ b ∧ jump.f b ≤ b
+'Nullivance.Recognition.Destructive.Cross.open_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.scan_spec {f : ℚ → ℚ} {L : Law} (hf : Models f L) (ε : ℚ) (k : ℕ) (x : ℚ) :
+  Spec (fun n => 2 * ↑ε < orbit L (↑x) (n + 1)) k (scan f ε k x)
+'Nullivance.Recognition.Destructive.Cross.scan_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.search_spec (r : Nullivance.Recognition.Destructive.Alpha.Setting) (u : Link)
+  {f g : ℚ → ℚ} {δ ε : ℚ} (hf : Models f u.amp) (hg : Models g u.dev) (hd : ↑δ = r.δ) (he : ↑ε = r.ε) (k : ℕ) :
+  match search f g δ ε k with
+  | none =>
+    Nullivance.Recognition.Destructive.Lose (device r u) Nullivance.Recognition.Destructive.Alpha.Q
+      (Nullivance.Recognition.Destructive.start (prior r)) k
+  | some (i, j) =>
+    max i j + 2 ≤ k ∧
+      First r u.amp i ∧
+        First r u.dev j ∧
+          ∀ (b : ℕ),
+            Nullivance.Recognition.Destructive.Win (device r u) Nullivance.Recognition.Destructive.Alpha.Q
+                (Nullivance.Recognition.Destructive.start (prior r)) b ↔
+              max i j + 2 ≤ b
+'Nullivance.Recognition.Destructive.Cross.search_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.twice_models : Models twice boost
+'Nullivance.Recognition.Destructive.Cross.twice_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+some (4, 4)
+some (4, 2)

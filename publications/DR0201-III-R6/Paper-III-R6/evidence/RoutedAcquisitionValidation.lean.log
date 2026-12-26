@@ -1,0 +1,21 @@
+'Nullivance.Recognition.RoutedAcquisition.attach_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.RoutedAcquisition.drain_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.RoutedAcquisition.old_byte' depends on axioms: [propext]
+'Nullivance.Recognition.RoutedAcquisition.scan_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.RoutedAcquisition.scan_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.RoutedAcquisition.scan_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.RoutedAcquisition.scan_made' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.RoutedAcquisition.scan_work_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.RoutedAcquisition.check_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.RoutedAcquisition.checked_payload_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.RoutedAcquisition.check_made' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.RoutedAcquisition.check_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.RoutedAcquisition.run_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.RoutedAcquisition.run_work_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.RoutedAcquisition.restored_source_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.RoutedAcquisition.run_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.RoutedAcquisition.resume' depends on axioms: [propext, Classical.choice, Quot.sound]

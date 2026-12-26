@@ -1,0 +1,7 @@
+'Nullivance.Recognition.AcquisitionWorkDelta.loop_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AcquisitionWorkDelta.check_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AcquisitionWorkDelta.check_work_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AcquisitionWorkDelta.verified_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AcquisitionWorkDelta.no_export_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AcquisitionWorkDelta.run_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AcquisitionWorkDelta.run_work_le' depends on axioms: [propext, Classical.choice, Quot.sound]

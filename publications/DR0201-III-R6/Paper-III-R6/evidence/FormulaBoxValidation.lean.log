@@ -1,0 +1,18 @@
+'Nullivance.Recognition.FormulaBox.eval_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.FormulaBox.lower_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.FormulaBox.upper_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.FormulaBox.fits_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.FormulaBox.certifies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.FormulaBox.failed_endpoint_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.FormulaBox.certificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.FormulaBox.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.FormulaBox.eval_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.FormulaBox.eval_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.FormulaBox.eventually_certifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.FiniteFO.ReplayGroundBoundary.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.FiniteFO.ReplayGroundBoundary.replay_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.FiniteFO.ReplayGroundBoundary.ground_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.FiniteFO.ReplayGroundBoundary.ground_not_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.FiniteFO.ReplayGroundBoundary.unrestricted_ground_soundness_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,1959 @@
+'Nullivance.Recognition.sharedBoxExport_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sharedBoxExport_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sharedBoxExport_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sharedResultExport_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sharedResultExport_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sharedResultExport_index_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.shared_export_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sharedCountedJoint_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sharedCountedJoint_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.shared_pipeline_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+(40, 1, 6)
+'Nullivance.Recognition.indexedIntervalCounted_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.indexedIntervalCounted_cost' depends on axioms: [propext]
+'Nullivance.Recognition.indexedIntervalCounted_bound' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.extractIndexedRefutationCounted_erasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.extractIndexedRefutationCounted_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.extractIndexedRefutationCounted_index_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.resultIndexedRefutationCounted_erasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.resultIndexedRefutationCounted_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.resultIndexedRefutationCounted_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.indexed_refutation_cost_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.countedJointCertificates_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.countedJointCertificates_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.countedJointCertificates_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.counted_joint_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+(44, 1, 1)
+'Nullivance.Recognition.checkSearchCursorCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedContinueCounted_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedContinueCounted_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchEndpointCounted_total_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedContinueCounted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedContinueCounted_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedContinueCounted_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.validation_cost_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+(24, 1)
+'Nullivance.Recognition.checked_certificates_exactly_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.jointCertificates_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.jointCertificates_empty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedJointCertificates_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedJointCertificates_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.joint_certificates_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+some (false, true)
+'Nullivance.Recognition.checkedRefutation_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedRefutation_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedRefutation_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedRefutation_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedContinueRefutation_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedContinueRefutation_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checked_certificates_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checked_refutation_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+some (some [0])
+'Nullivance.Recognition.checkedContinue_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedAffirmation_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedAffirmation_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedAffirmation_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedAffirmation_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedAffirmation_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedContinueAffirmation_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedContinueAffirmation_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checked_affirmation_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+some (some [0], 10, 6)
+'Nullivance.Recognition.checkSearchCursor_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedContinue_accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedContinue_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedContinue_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedContinue_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedContinue_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedContinue_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedContinue_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checked_cursor_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+some (some 1)
+'Nullivance.Recognition.checkSourcedInterval_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkSourcedBox_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.authenticateBox_accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.authenticateBox_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.exportAuthenticatedAffirmation_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedAffirmationExport_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedAffirmationExport_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.authenticated_box_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.authentication_not_full_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+some (some [0, 1, 2, 3])
+'Nullivance.Recognition.indexMemCounted_eq' depends on axioms: [propext]
+'Nullivance.Recognition.indexDedupCounted_eq' depends on axioms: [propext]
+'Nullivance.Recognition.pickAffirmationCached_provenance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractIndexedAffirmationCached_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractIndexedAffirmationCached_erasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.resultIndexedAffirmation_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultIndexedAffirmation_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultIndexedAffirmation_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultIndexedAffirmation_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultIndexedAffirmation_resume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.indexed_affirmation_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.indexed_affirmation_forgery' depends on axioms: [propext, Classical.choice, Quot.sound]
+(10, 6)
+'Nullivance.Recognition.cachedAffirmationGuard_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.pickAffirmationCached_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.cachedAffirmationSources_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractBoxAffirmationCached_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractBoxAffirmationCached_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractBoxAffirmationCached_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultAffirmationCached_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultAffirmationCached_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchCachedAffirmationOrderTotal_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.resultAffirmationCached_resume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.cached_affirmation_cost_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.cached_affirmation_timeout_resume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.cached_affirmation_wrong_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+(10, 6)
+'Nullivance.Recognition.sourceMemCounted_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.sourceDedupCounted_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sourceDedupCounted_cost' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.sourcePairBudget_le_six' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.affirmationPickCounted_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affirmationPickCounted_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affirmationSourcesCounted_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affirmationSourcesCounted_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractBoxAffirmationCounted_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractBoxAffirmationCounted_order_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.extractBoxAffirmationCounted_equality_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.resultAffirmationCounted_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultAffirmationCounted_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchAffirmationOrderTotal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultAffirmationCounted_resume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affirmation_cost_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affirmation_cost_timeout_resume' depends on axioms: [propext, Classical.choice, Quot.sound]
+(12, 6)
+'Nullivance.Recognition.extractBoxAffirmation_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractBoxAffirmation_cursor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultAffirmation_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultAffirmation_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultAffirmation_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultAffirmation_resume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.cursor_affirmation_timeout_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.cursor_affirmation_refuted_invalid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultAffirmation_zero_fuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.cursor_affirmation_unmatched_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.upperSource_provenance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.lowerSource_provenance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.upperSource_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.lowerSource_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affirmationSources_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affirmationSources_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.mem_affirmationSources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affirmationSources_provenance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affirmationSources_fit_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affirmationSources_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractSourcedAffirmation_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractSourcedAffirmation_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affirmation_certificate_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.four_source_affirmation_export' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.four_source_proper_sublists_undetermined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+some [1, 0]
+'Nullivance.Recognition.separated_marker_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.prefix_marker_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.reciprocal_affirmation_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affirmed_search_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.reciprocal_affirmation_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affirmation_budget_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affirmation_strict_margin_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.reciprocal_without_clamps_timeout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.reciprocalMarginIndex_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.reciprocal_schedule_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.reciprocal_schedule_export' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.reciprocal_schedule_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.reciprocal_schedule_order_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.reciprocal_margin_budget_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.reciprocal_zero_not_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+[4, 6, 10, 22]
+'Nullivance.Recognition.positive_margin_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.positive_margin_prefix_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.certificate_budget_of_refuted_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.positive_margin_search_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.positive_margin_export_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.margin_factor_two_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.authenticated_sources_eq_iff' depends on axioms: [propext]
+'Nullivance.Recognition.indexedIntervalCertificate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractIndexedBoxRefutation_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.indexedResultRefutation_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.indexedResultRefutation_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.indexedResultRefutation_resume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.indexed_dedup_forgery_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.refutingCoordinateCounted_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.refutingCoordinateCounted_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sourceEqualityCounted_spec' depends on axioms: [propext]
+'Nullivance.Recognition.intervalCertificateCounted_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.intervalCertificateCounted_cost' depends on axioms: [propext]
+'Nullivance.Recognition.intervalCertificateCounted_cost_le' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.extractBoxRefutationCounted_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractBoxRefutationCounted_order_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.extractBoxRefutationCounted_equality_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.resultRefutationCounted_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultRefutationCounted_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchExportOrderTotal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultRefutationCounted_resume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.export_cost_boundary_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.export_cost_empty_invalid_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractBoxRefutation_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractBoxRefutation_cursor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runEndpointSearch_cursor_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultRefutation_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultRefutation_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultRefutation_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resultRefutation_resume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.cursor_refutation_timeout_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.cursor_refutation_affirmed_invalid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.refutingCoordinate_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.refutingCoordinate_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.coordinateRefutes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractSourcedRefutation_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractSourcedRefutation_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sourced_refutation_pair_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sourced_refutation_invalid_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.sourced_refutation_boundary_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+some [((1 / 10, (0, 0), 3 / 5, 0), 1), ((1 / 10, (0, 0), 2 / 5, 0), 0)]
+'Nullivance.Recognition.classifyEndpoints_of_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyEndpoints_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyEndpoints_of_cursor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.endpoint_classifier_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.endpoint_unbounded_box_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.endpointLeCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.endpointLtCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.endpointConsistencyCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.endpointAffirmationCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.endpointRefutationCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyEndpointsCounted_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyEndpointsCounted_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.endpoint_counted_invalid_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.endpoint_counted_undetermined_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.endpoint_counted_affirmed_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.endpoint_counted_refuted_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchEndpointCounted_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchEndpointCounted_classifier_comparisons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.runEndpointSearch_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runEndpointSearch_found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runEndpointSearch_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runEndpointSearch_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runEndpointSearch_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runEndpointSearch_total_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchEndpointCounted_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.endpoint_search_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+((none, 5, 40, 80, 120), (some 5, 6, 40, 96, 136), true)
+(none, 1000, 1000, 8000, 16000, 24000)
+'Nullivance.Recognition.interval_nonneutral_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.box_not_refuting_quasivant_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boxRefuting_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boxRefuting_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyHistory_refuted_iff_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.summarizeProbes_lower_ge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.summarizeProbes_lower_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boxRefuting_iff_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyHistory_refuted_iff_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.prefix_event_iff' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.exists_prefix_event_iff' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.exists_prefix_pair_events_iff' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.exists_prefix_refutation_events_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finite_refutation_iff_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.eventual_refutation_iff_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.refuted_stream_limit_only_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.neutral_limit_has_no_refutation_event' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.stream_neutral_clamps_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.refutationEvents_small_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finite_refutation_small_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.refutation_boundary_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.refutation_certificate_two_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Nullivance.Recognition.ProbeVerdict.affirmed,
+ Nullivance.Recognition.ProbeVerdict.undetermined,
+ Nullivance.Recognition.ProbeVerdict.invalid,
+ Nullivance.Recognition.ProbeVerdict.refuted]
+'Nullivance.Recognition.classifySummary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.probePrefix_succ_append' depends on axioms: [propext]
+'Nullivance.Recognition.sourced_prefix_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.initialSearchCursor_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.advanceSearchCursor_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sourcedHasCertificate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchIncremental_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchIncremental_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchIncremental_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchIncremental_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchIncremental_next_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchIncremental_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runIncrementalSearch_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runIncrementalSearch_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runIncrementalSearch_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runIncrementalSearch_provenance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runIncrementalSearch_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchIncremental_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runIncrementalSearch_cost_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runIncrementalSearch_timeout_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.incremental_limiting_zero_timeout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.incremental_search_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.incremental_edge_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+((none, 5, 5, 40), (some 5, 5, 6, 40), true)
+(none, 1000, 1000, 8000)
+'Nullivance.Recognition.firstPassing_minimal' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.firstPassingCounted_result' depends on axioms: [propext]
+'Nullivance.Recognition.firstPassingCounted_cost' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.firstPassingCounted_cost_le' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.searchCertificate_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchCertificateCounted_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchCertificateCounted_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.counted_search_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.firstPassing_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.firstPassing_sound' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.searchCertificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchCertificate_timeout_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchCertificate_eventual_success_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.certificate_search_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.prefix_affirmed_persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.prefix_refuted_persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.eventual_refutation_iff_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.feasible_prefixes_cannot_disagree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.contradictory_extension_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.replacedCoordinates_inUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.replaceStateCoordinate_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.replaceStateCoordinate_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.replaceStateCoordinate_readoutFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.replaceStateCoordinate_streamFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stream_coordinate_exclusion_has_observation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.coordinate_exclusion_observation_forces_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.stream_coordinate_exclusion_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stream_coordinate_exclusion_iff_observation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.stream_coordinate_exclusion_iff_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.summarizeProbes_upper_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.prefix_upper_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.prefix_exists_of_stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.prefixForces_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finite_prefix_forcing_and' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finite_coordinate_zero_iff_clamp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stream_forced_zero_upper_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stream_zero_clamp_iff_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.quasivant_iff_scalar_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyHistory_refuted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finite_affirmation_iff_intensity_clamps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.eventual_affirmation_iff_intensity_clamps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.finite_affirmation_iff_attained_zero_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.stream_nonzero_iff_positive_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stream_nonzero_intensity_finitely_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.shrinking_zero_has_no_clamp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.positive_quarter_stream_forces_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.positive_quarter_finite_stopping_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.exact_zero_finite_affirmation_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+(Nullivance.Recognition.ProbeVerdict.undetermined, Nullivance.Recognition.ProbeVerdict.refuted)
+Nullivance.Recognition.ProbeVerdict.affirmed
+'Nullivance.Recognition.mem_sourcedIntervalCertificate' depends on axioms: [propext]
+'Nullivance.Recognition.sourcedIntervalCertificate_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sourcedIntervalCertificate_nodup' depends on axioms: [propext]
+'Nullivance.Recognition.sourcedIntervalCertificate_provenance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.sourcedIntervalCertificate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sourcedIntervalCertificate_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.crossedCoordinate_some' depends on axioms: [propext]
+'Nullivance.Recognition.crossedCoordinate_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractSourcedConflict_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractSourcedConflict_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractSourcedConflict_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractSourcedConflict_presence_eq_baseline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.extractSourcedConflict_invalid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractSourcedConflict_certificate_invalid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.extractSourcedConflict_certificate_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.extractSourcedConflict_certificate_nodup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.sourced_conflict_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sourced_conflict_sharp_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sourced_conflict_initial_endpoint_singletons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.sourced_conflict_negative_allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sourced_conflict_delayed_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sourced_conflict_touching_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+[false, false, true, false, true, false]
+some [((0, (1, 0), 0, 1), 1), ((0, (0, 0), 0, 1), 0)]
+some [((-1, (0, 0), 0, 1), 0)]
+(80000, none)
+'Nullivance.Recognition.updateSourcedIntervalCounted_comparisons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.updateSourcedBoxCounted_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.updateSourcedBox_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.updateSourcedInterval_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.updateSourcedBox_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.initialSourcedBox_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.updateSourcedInterval_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.updateSourcedBox_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.initialSourcedBox_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanSourced_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanSourced_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanSourced_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.summarizeProbes_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanSourced_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runSourcedHistory_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runSourcedHistory_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runSourcedHistory_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runSourcedHistory_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runSourcedHistory_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+[0, 8, 16, 16, 8, 16]
+'Nullivance.Recognition.historyFeasible_iff_pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.mem_conflictCandidates' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.conflictCandidates_length' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.scanConflicts_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanConflicts_checks_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanConflicts_none_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractConflict_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractConflict_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractConflict_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractConflict_invalid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractConflict_certificate_invalid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.conflictChecks_le_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.conflictChecks_eq_square_of_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extractConflict_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.conflict_extraction_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.conflict_extraction_sharp_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.conflict_extraction_negative_allowance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[(false, 0), (false, 1), (true, 2), (false, 4), (true, 1), (false, 4)]
+some ((0, (0, 0), 0, 1), 0, (1, 0), 0, 1)
+some ((-1, (0, 0), 0, 1), -1, (0, 0), 0, 1)
+'Nullivance.Recognition.streamLower_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.streamUpper_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stream_cross_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.streamLower_bddAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.streamSupCoordinate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.streamSupCoordinate_inUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.streamSupState_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.streamSupState_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stream_exists_iff_all_prefixes_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.stream_infeasible_iff_finite_infeasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.classifyHistory_invalid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stream_infeasible_iff_finite_invalid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stream_cross_bounds_of_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stream_exists_iff_pairwise_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stream_infeasible_iff_two_observation_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.two_observation_bound_is_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+(true, true, Nullivance.Recognition.ProbeVerdict.invalid)
+'Nullivance.Recognition.prefixFits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.streamFits_iff_all_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.prefix_forcing_implies_stream_forcing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.shrinkingAllowance_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.shrinkingAllowance_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.shrinkingAllowance_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.shrinkingAllowance_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.error_below_all_shrinking_allowances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.shrinkingStream_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sliceState_quasivant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sliceState_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.zeroSliceState_quasivant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.zeroSliceState_streamFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.zero_center_stream_forces_quasivance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.shrinkingAllowance_inUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.delayedIntensityState_not_quasivant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.delayedIntensityState_prefixFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyHistory_undetermined_of_witnesses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.zero_center_every_prefix_undetermined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.infinite_affirmation_without_finite_affirmation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.neutralSliceState_not_quasivant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.neutralSliceState_streamFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.neutral_center_stream_refutes_quasivance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.delayedStructure_inUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.delayedStructureState_quasivant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.delayedStructureState_prefixFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.neutral_center_every_prefix_undetermined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.infinite_refutation_without_finite_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.no_unconditional_finite_affirmation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.no_unconditional_finite_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.zero_center_no_sound_finite_verdict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.neutral_center_no_sound_finite_verdict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[(Nullivance.Recognition.ProbeVerdict.undetermined, Nullivance.Recognition.ProbeVerdict.undetermined),
+ (Nullivance.Recognition.ProbeVerdict.undetermined, Nullivance.Recognition.ProbeVerdict.undetermined),
+ (Nullivance.Recognition.ProbeVerdict.undetermined, Nullivance.Recognition.ProbeVerdict.undetermined),
+ (Nullivance.Recognition.ProbeVerdict.undetermined, Nullivance.Recognition.ProbeVerdict.undetermined),
+ (Nullivance.Recognition.ProbeVerdict.undetermined, Nullivance.Recognition.ProbeVerdict.undetermined)]
+'Nullivance.Recognition.boxWitnessCandidates_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.mem_boxWitnessCandidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boxWitnessCandidates_represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boxPointState_quasivant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.exportHistoryWitness_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.exportHistoryWitness_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.exportHistoryWitness_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.exportHistoryWitness_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyHistory_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyHistory_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.history_undetermined_unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.exportHistoryWitness_singleton_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.classifyHistory_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.exportHistoryWitness_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyHistory_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.exportHistoryWitness_duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyHistory_affirmed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.joint_neutrality_refutation_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.history_classification_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.empty_history_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Nullivance.Recognition.ProbeVerdict.undetermined,
+ Nullivance.Recognition.ProbeVerdict.affirmed,
+ Nullivance.Recognition.ProbeVerdict.invalid,
+ Nullivance.Recognition.ProbeVerdict.affirmed,
+ Nullivance.Recognition.ProbeVerdict.invalid,
+ Nullivance.Recognition.ProbeVerdict.refuted,
+ Nullivance.Recognition.ProbeVerdict.affirmed,
+ Nullivance.Recognition.ProbeVerdict.refuted]
+(Nullivance.Recognition.ProbeVerdict.undetermined,
+ Nullivance.Recognition.ProbeVerdict.undetermined,
+ Nullivance.Recognition.ProbeVerdict.refuted)
+(some ((0, 0), 0, 0), some ((0, 0), 0, 1 / 2))
+(none, some ((0, 0), 1 / 2, 0))
+'Nullivance.Recognition.boxPointState_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boxPointState_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.box_coordinate_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.box_all_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.box_all_nonneutral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boxAffirmative_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.historyAffirmative_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.history_not_affirmed_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stateCoordinates_inUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.readout_iff_coordinate_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.in_initialProbeBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.in_narrowProbeBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.summarizeProbes_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.summarizeProbes_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.inProbeBox_implies_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.lowerCornerState_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.lowerCornerState_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.historyFeasible_iff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.narrowProbeBox_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.narrowProbeBox_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.summarizeProbes_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.historyFits_of_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.historyFeasible_of_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.history_inconsistency_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.historyForces_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.historyForces_no_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.inconsistent_history_forces_nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.recorded_classification_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boxAffirmative_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.historyAffirmative_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.two_ambiguous_observations_force_quasivance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.history_feasibility_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.individually_valid_but_jointly_inconsistent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[true, true, false, true, false, true]
+(Nullivance.Recognition.ProbeVerdict.undetermined, Nullivance.Recognition.ProbeVerdict.undetermined, true)
+[{ lower := 0, upper := 0 },
+ { lower := 0, upper := 0 },
+ { lower := 0, upper := (1 : Rat)/100 },
+ { lower := (99 : Rat)/100, upper := 1 }]
+'Nullivance.Recognition.ratScalarCompatible_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.rational_interval_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scalarCandidates_represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.witnessCandidates_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.mem_witnessCandidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.witnessCandidates_represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.coordinatesState_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.coordinatesState_quasivant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.exportWitness_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.exportWitness_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.exportWitness_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.exportWitness_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.exportWitness_both_iff_undetermined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.exportWitness_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.witness_export_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+[(some ((0, 0), 0, 1), none), (some ((0, 0), 0, 99 / 100), some ((0, 1 / 100), 0, 99 / 100)),
+  (none, some ((49 / 100, 0), 0, 99 / 100)), (some ((0, 0), 0, 99 / 100), none), (none, none), (none, none),
+  (none, some ((0, 0), 1 / 2, 1)), (some ((0, 0), 49 / 100, 49 / 100), some ((0, 0), 49 / 100, 1 / 2))]
+'Nullivance.Recognition.scalarCompatible_iff_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scalarCompatible_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.interval_endpoints_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.all_compatible_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.all_compatible_nonneutral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.all_compatible_neutral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.exists_quasivant_readout_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.all_quasivant_readout_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.validReadout_iff_exists_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affirmativeCertificate_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.negativeCertificate_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyProbe_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.undetermined_is_unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.readout_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.compatible_readout_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.upper_certificate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.separated_readout_nonneutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affirmativeCertificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.negativeCertificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyProbe_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyProbe_invalid_excludes_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.ambiguous_readout_forces_abstention' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Nullivance.Recognition.ProbeVerdict.affirmed,
+ Nullivance.Recognition.ProbeVerdict.undetermined,
+ Nullivance.Recognition.ProbeVerdict.refuted,
+ Nullivance.Recognition.ProbeVerdict.affirmed,
+ Nullivance.Recognition.ProbeVerdict.invalid,
+ Nullivance.Recognition.ProbeVerdict.invalid,
+ Nullivance.Recognition.ProbeVerdict.refuted]
+'Nullivance.Recognition.robustRecognizable_iff_overlap_constant' does not depend on any axioms
+'Nullivance.Recognition.positive_noise_precludes_exact_quasivance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.noisy_zero_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.noisy_nonneutral_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.decodeNoisyProbe_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.margin_quasivance_robustly_recognizable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.decodeNoisyProbeRat_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.decodeNoisyProbeRat_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.zero_boundary_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+[true, true, false, false, false]
+'Nullivance.Recognition.intensityProbe_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scalar_half_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.structureProbe_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.channelProbeSignature_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.activeProbeSignature_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.activeProbe_recognizes_every_property' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.decodeProbeQuasivance_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.passive_impossible_active_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sequential_neutralization_erases_structure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.thresholdedProbes_not_recognize_quasivance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.recognizable_iff_fiber_constant' depends on axioms: [propext]
+'Nullivance.Recognition.recognizable_of_postprocess' does not depend on any axioms
+'Nullivance.Recognition.recognizable_tests_iff_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.observationStable_iff_next_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stable_history_no_recognition' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.every_frame_silent_ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.quasivance_not_recognizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.quasivance_not_recognizable_after_processing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.quasivance_stable_history_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.toy_hidden_not_initially_recognizable' depends on axioms: [propext]
+'Nullivance.Recognition.toy_hidden_recognizable_after_interaction' does not depend on any axioms
+'Nullivance.Recognition.toy_step_not_observation_stable' does not depend on any axioms
+'Nullivance.Recognition.known_factive' does not depend on any axioms
+'Nullivance.Recognition.known_no_contradiction' does not depend on any axioms
+'Nullivance.Recognition.known_with_extra_observation' does not depend on any axioms
+'Nullivance.Recognition.recognizable_iff_known_complete' depends on axioms: [propext]
+'Nullivance.Recognition.indexedProbeEqCost_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.sourceEqCost_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.sourceEqCost_bounds' depends on axioms: [propext]
+'Nullivance.Recognition.intervalEqCost_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.intervalEqCost_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boxEqCost_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.boxEqCost_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkSearchCursorFieldCounted_erasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.checkSearchCursorFieldCounted_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.cursor_field_cost_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.fieldCountedJoint_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.fieldCountedJoint_old_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.fieldCountedJoint_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.field_joint_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.indexedProbeShortEq_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.indexedProbeShortEq_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.indexedProbeShortEq_first_mismatch' depends on axioms: [propext]
+'Nullivance.Recognition.indexedProbeShortEq_matching_record' depends on axioms: [propext]
+'Nullivance.Recognition.sourceShortEqCost_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.sourceShortEqCost_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sourceShortEqCost_first_mismatch' depends on axioms: [propext]
+'Nullivance.Recognition.sourceShortEqCost_refines_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sourceShortEqCost_first_mismatch_saves' depends on axioms: [propext]
+'Nullivance.Recognition.intervalShortEqCost_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.intervalShortEqCost_refines_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boxShortEqCost_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.boxShortEqCost_refines_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkSearchCursorShortCounted_erasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.checkSearchCursorShortCounted_refines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.shortCountedJoint_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.shortCountedJoint_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.shortCountedJoint_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.short_box_mismatch_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.indexedProbeShortEq_self' depends on axioms: [propext]
+'Nullivance.Recognition.sourceShortEqCost_self' depends on axioms: [propext]
+'Nullivance.Recognition.intervalShortEqCost_self' depends on axioms: [propext]
+'Nullivance.Recognition.boxShortEqCost_self' depends on axioms: [propext]
+'Nullivance.Recognition.boxShortEqCost_eq_of_success' depends on axioms: [propext]
+'Nullivance.Recognition.accepted_cursor_no_short_savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.accepted_pipeline_no_short_savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.short_saving_requires_rejection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.rejected_cursor_short_saving_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.boxWithLower_injective' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.finite_digest_not_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finite_digest_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.oneProbeSummary_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.oneProbeSummary_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finite_digest_reachable_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.oneProbeStream_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finite_digest_only_cursor_check_unsound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.feasibleProbeValue_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.feasibleProbeValue_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.feasibleOneSummary_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.feasibleOneSummary_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.feasibleOneProbe_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finite_digest_feasible_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.feasibleProbeStream_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finite_digest_feasible_cursor_check_unsound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.finite_digest_fitting_state_cursor_check_unsound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.trustedSearch_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.trustedJoint_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.trustedJoint_checked_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.trustedJoint_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.trustedNext_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.trusted_resume_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importTrusted_isSome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importTrustedCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importTrusted_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importTrusted_accepted_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finite_digest_cannot_justify_import' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.trusted_import_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stepTrustedSession_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stepTrustedSession_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.foldlTrusted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runTrustedSchedule_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runTrustedSchedule_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runTrustedSchedule_with_final_export_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.foldlTrusted_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runTrustedSchedule_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.trusted_session_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importTrustedSessionCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importTrustedSessionCounted_isSome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importTrustedSessionCounted_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.foldlTrusted_from_cursor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importedSchedule_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importedSchedule_accepted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importedSchedule_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importedSchedule_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importedSchedule_with_final_export_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.importedSchedule_checked_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importedSchedule_one_time_cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importedSchedule_validation_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importedSchedule_accepted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importedSchedule_accepted_certificates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.imported_session_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.imported_nonzero_cursor_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.saveActiveCursor_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.saveActiveCursor_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.saveActiveCursor_accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.saveActiveCursor_restores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.restoredSession_starts_unfound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.terminal_cursor_cannot_restore_success' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.terminal_cursor_imports_but_loses_success' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.restoredSession_resets_nonzero_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stepTrustedSession_observation_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.foldlTrusted_observation_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.sharedResultExport_observation_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.restoredActive_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.restoredActive_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkpoint_active_terminal_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.encodeNatBytes_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.decodeNatBytes_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.decodeCursorBytes_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.decodeCursorBytes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.decodeCursorBytes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.decodeCursorBytes_noncanonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.encodeCursorBytes_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.malformed_zero_padding_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.saveActiveBytes_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.restoreActiveBytesCounted_of_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.restoreActiveBytesCounted_noncanonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.encodedCursor_restore_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.encodedCursor_restore_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.encoded_forged_cursor_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.saveActiveBytes_restores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.restoredActiveBytes_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.restoredActiveBytes_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.restoredActiveBytes_abstract_cost_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.encoded_forged_cursor_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.wrapCheckpointBytes_size' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.unwrapCheckpointBytes_wrap' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.unwrapCheckpointBytes_over_limit' depends on axioms: [propext]
+'Nullivance.Recognition.unwrapCheckpointBytes_wrong_version' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.decodeCursorEnvelope_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.decodeCursorEnvelope_over_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.saveActiveEnvelope_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.restoreActiveEnvelopeCounted_over_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.restoreActiveEnvelopeCounted_wrong_version' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.restoreActiveEnvelopeCounted_noncanonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.restoreActiveEnvelopeCounted_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.saveActiveEnvelope_restores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.restoredActiveEnvelope_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.restoredActiveEnvelope_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.restoredActiveEnvelope_abstract_cost_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.decodeNatBytesCounted_spec' depends on axioms: [propext]
+'Nullivance.Recognition.decodeNatBytes_lt_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.decodeNatBytesCounted_cost' depends on axioms: [propext]
+'Nullivance.Recognition.decodeNatBytesCounted_value_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.unwrapCheckpointBytes_size' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.unwrapCheckpointBytes_length_le' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.unwrapCheckpointBytes_counted_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.decode_nat_cost_regression' does not depend on any axioms
+'Nullivance.Recognition.historyForces_iff_exists_known' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.known_historyMembership_iff_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyHistory_affirmed_iff_exists_known' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.classifyHistory_refuted_iff_exists_known' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.infeasible_known_true_not_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.undetermined_no_history_knowledge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.truthSupport_known_of_adequate' does not depend on any axioms
+'Nullivance.Recognition.falseSupport_known_not_of_adequate' does not depend on any axioms
+'Nullivance.Recognition.bothSupport_no_unconditional_knowledge' does not depend on any axioms
+'Nullivance.Recognition.truthSupport_alone_not_known' does not depend on any axioms
+'Nullivance.Recognition.adequate_truth_without_stability_not_known' depends on axioms: [propext]
+'Nullivance.Recognition.history_truthSupport_forces_of_adequate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.processed_init_truth_sound_incomplete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.processed_init_truth_complete_unsound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.processed_init_false_sound_incomplete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.processed_init_false_complete_unsound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.no_exact_processed_init_four_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.init_intensity_not_recognizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.fullPolarSliceState_init_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.init_structure_not_recognizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.two_probe_design_strictly_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.positiveThresholdFloor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.positiveThresholdFloor_le_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finite_positive_thresholds_not_recognizable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.zero_iff_no_shrinking_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.infiniteThreshold_pos_intensity_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.infiniteThreshold_both_intensities_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.infiniteThreshold_recognizes_both_intensities_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.positive_intensity_eventually_detected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.aboveNeutralThreshold_in_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.neutral_iff_half_and_no_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.positiveStructureNeutral_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.negativeStructureNeutral_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.decodeCountableQuasivance_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.countableThreshold_recognizes_quasivance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.zero_iff_margin_bit_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.nonneutral_iff_margin_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finiteMargin_thresholds_in_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.decodeFiniteMarginQuasivance_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finiteMargin_recognizes_quasivance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finiteIntensityRefuted_iff' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.finiteIntensityRefuted_zero' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.finiteIntensityRefuted_mono' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.finiteIntensityRefuted_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.negative_intensity_eventually_detected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.finiteIntensityRefuted_eventually_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.positive_intensity_can_evade_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.zero_intensities_never_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.intensity_monitor_abstention_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.finiteNonneutralBit_iff' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.finiteNonneutralBit_zero' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.finiteNonneutralBit_mono' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.finiteNonneutralBit_eventually_iff' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.nonneutral_iff_finite_structure_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.positiveStructure_finite_eventually_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.negativeStructure_finite_eventually_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.positiveStructure_finite_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.negativeStructure_finite_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.positiveStructure_neutral_never_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.negativeStructure_neutral_never_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.upper_structure_can_evade_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.quasivant_prefix_has_nonquasivant_match' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.quasivant_no_finite_prefix_affirmation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.countable_prefix_not_recognizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.nearZero_structure_neutral_upper_agree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.silent_neutral_prefix_has_quasivant_match' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.silent_neutral_no_finite_prefix_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.finite_prefix_two_sided_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.liftNeutral_inUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.liftNeutral_nonneutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.liftNeutral_threshold_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.zero_intensity_prefix_has_quasivant_match' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.zero_intensity_no_finite_prefix_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.finiteIntensityRefuted_forces_nonquasivance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.finite_prefix_forces_nonquasivance_iff_positive_intensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.half_intensity_bit_forces_nonquasivance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.half_silent_zero_intensity_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.zero_prefix_forces_nonquasivance_iff_half_intensity_bit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.zero_prefix_nearZero_monitor_incomplete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.fullPrefixIntensityRefuted_iff' depends on axioms: [propext]
+'Nullivance.Recognition.intensity_silent_at_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.quasivant_prefix_intensity_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.silent_full_prefix_has_zero_intensity_match' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.full_prefix_refutation_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.full_prefix_refutation_zero_iff_half_intensity_bit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.intensity_silent_at_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.full_prefix_silent_iff_extended_nearZero_silent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.full_prefix_refutation_iff_extended_monitor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.full_prefix_refutation_eq_extended_monitor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.full_prefix_forces_iff_extended_monitor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.full_prefix_forces_iff_nearZero_monitor_of_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.nearZero_intensity_bit_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finiteIntensityRefuted_succ_eq_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.full_prefix_refutation_eq_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.full_prefix_forces_iff_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.endpointIntensityRefuted_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.endpoint_small_prefix_eq_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.endpoint_index_regression' does not depend on any axioms
+'Nullivance.Recognition.arbitrary_endpoint_compression_counterexample' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.nonmonotoneThresholdData_not_realizable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.lastThresholdPairCounted_spec' depends on axioms: [propext]
+'Nullivance.Recognition.lastThresholdPair_range_succ' depends on axioms: [propext]
+'Nullivance.Recognition.selectedPrefixPairCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.listPrefixIntensityRefutedCounted_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.listPrefixIntensityRefuted_eq_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.listPrefixIntensityRefuted_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.listPrefixIntensityRefuted_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.listPrefixIntensityRefutedCounted_generated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.arbitrary_list_prefix_counterexample' depends on axioms: [propext]
+'Nullivance.Recognition.nonmonotonePrefixData_not_realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.list_prefix_cost_regression' does not depend on any axioms
+'Nullivance.Recognition.feedThresholdEndpoint_spec' does not depend on any axioms
+'Nullivance.Recognition.feedThresholdEndpoint_append' does not depend on any axioms
+'Nullivance.Recognition.thresholdCachePair_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.thresholdCacheRefuted_eq_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.thresholdCacheRefuted_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.advanceThresholdEndpoint_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.thresholdCacheRefuted_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.advanceThresholdEndpointCounted_spec' does not depend on any axioms
+'Nullivance.Recognition.readThresholdEndpointCounted_spec' does not depend on any axioms
+'Nullivance.Recognition.updateReadThresholdEndpointCounted_spec' depends on axioms: [propext]
+'Nullivance.Recognition.feedThresholdEndpointCounted_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.scanReadThresholdEndpointCounted_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.scanReadThresholdEndpointCounted_generated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.updateReadThresholdEndpointCounted_generated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.forged_threshold_cache_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.forged_threshold_cache_not_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.arbitrary_cache_verdict_can_disappear' does not depend on any axioms
+'Nullivance.Recognition.incremental_update_boundary_regression' does not depend on any axioms
+'Nullivance.Recognition.incremental_scan_cost_regression' does not depend on any axioms
+'Nullivance.Recognition.incremental_chunk_regression' does not depend on any axioms
+'Nullivance.Recognition.thresholdPairEq_spec' depends on axioms: [propext]
+'Nullivance.Recognition.thresholdStageEq_spec' depends on axioms: [propext]
+'Nullivance.Recognition.thresholdCacheEq_spec' depends on axioms: [propext]
+'Nullivance.Recognition.checkThresholdCache_spec' depends on axioms: [propext]
+'Nullivance.Recognition.checkThresholdCache_rebuilt' depends on axioms: [propext]
+'Nullivance.Recognition.checkedThresholdCache_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedThresholdCache_resume' depends on axioms: [propext]
+'Nullivance.Recognition.checkedThresholdCache_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.thresholdPairEqCounted_spec' does not depend on any axioms
+'Nullivance.Recognition.thresholdStageEqCounted_spec' depends on axioms: [propext]
+'Nullivance.Recognition.thresholdCacheEqCounted_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.checkThresholdCacheCounted_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.checkThresholdCacheCounted_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkThresholdCacheCounted_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkThresholdCache_rejects_forged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checked_cache_history_collision' depends on axioms: [propext]
+'Nullivance.Recognition.checked_cache_nonrealizable_counterexample' depends on axioms: [propext]
+'Nullivance.Recognition.checkThresholdCache_boundary_regression' depends on axioms: [propext]
+'Nullivance.Recognition.checkThresholdCache_cost_regression' depends on axioms: [propext]
+'Nullivance.Recognition.importThresholdCache_isSome' depends on axioms: [propext]
+'Nullivance.Recognition.importThresholdCache_none' depends on axioms: [propext]
+'Nullivance.Recognition.importThresholdCache_output' depends on axioms: [propext]
+'Nullivance.Recognition.verifiedThresholdCache_matches' depends on axioms: [propext]
+'Nullivance.Recognition.resumeVerifiedThresholdCache_erasure' does not depend on any axioms
+'Nullivance.Recognition.readVerifiedThresholdCache_eq_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.readVerifiedThresholdCache_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importThresholdCacheCounted_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.importThresholdCacheCounted_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importThresholdCacheCounted_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.advanceVerifiedThresholdCacheCounted_spec' depends on axioms: [propext]
+'Nullivance.Recognition.updateReadVerifiedThresholdCacheCounted_spec' depends on axioms: [propext]
+'Nullivance.Recognition.importThresholdCache_forged_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.verifiedThresholdCache_forged_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.threshold_import_cost_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.threshold_import_rejection_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.threshold_import_update_regression' depends on axioms: [propext]
+'Nullivance.Recognition.threshold_import_nonrealizable_regression' depends on axioms: [propext]
+'Nullivance.Recognition.runThresholdTrace_final' depends on axioms: [propext]
+'Nullivance.Recognition.runThresholdTrace_length' depends on axioms: [propext]
+'Nullivance.Recognition.runThresholdTrace_nth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runThresholdTrace_append' depends on axioms: [propext]
+'Nullivance.Recognition.runVerifiedThresholdTrace_nth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runVerifiedThresholdTrace_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runVerifiedThresholdTrace_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runThresholdTraceCounted_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.runVerifiedThresholdTraceCounted_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.importRunThresholdTrace_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.importRunThresholdTrace_isSome' depends on axioms: [propext]
+'Nullivance.Recognition.importRunThresholdTraceCounted_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.importRunThresholdTraceCounted_rejected' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.importRunThresholdTraceCounted_accepted_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.importRunThresholdTraceCounted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.threshold_trace_regression' does not depend on any axioms
+'Nullivance.Recognition.threshold_import_run_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.threshold_import_run_empty_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.threshold_import_run_rejected_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.thresholdFirstTrue_none' depends on axioms: [propext]
+'Nullivance.Recognition.thresholdFirstTrue_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stopThresholdPrefix_index' depends on axioms: [propext]
+'Nullivance.Recognition.stopThresholdPrefix_first_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stopThresholdPrefix_exhausted' depends on axioms: [propext]
+'Nullivance.Recognition.stopThresholdPrefix_cache' depends on axioms: [propext]
+'Nullivance.Recognition.stopVerifiedThresholdPrefix_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.fullThresholdRefutation_persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stopVerifiedThresholdPrefix_persistent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.stopVerifiedThresholdPrefix_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stopThresholdPrefixCounted_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.stopThresholdPrefixCounted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.threshold_stop_boundary_regression' does not depend on any axioms
+'Nullivance.Recognition.threshold_stop_not_always_cheaper' does not depend on any axioms
+'Nullivance.Recognition.stopThresholdPrefix_append' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.resumeThresholdStop_exhausted' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.resumeThresholdStop_found' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.thresholdChunkLengthCounted_spec' depends on axioms: [propext]
+'Nullivance.Recognition.resumeThresholdStopCounted_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.stopVerifiedThresholdPrefixCounted_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.verifiedThresholdStop_ext' does not depend on any axioms
+'Nullivance.Recognition.exhaustedThresholdResume_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.importStopThresholdPrefix_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.importStopThresholdPrefix_isSome' depends on axioms: [propext]
+'Nullivance.Recognition.importStopThresholdPrefixCounted_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.importStopThresholdPrefixCounted_rejected' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.importStopThresholdPrefixCounted_accepted_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.importStopThresholdPrefixCounted_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.threshold_stop_resume_regression' does not depend on any axioms
+'Nullivance.Recognition.threshold_stop_saved_hit_regression' does not depend on any axioms
+'Nullivance.Recognition.threshold_import_stop_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.measureThresholdStop_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.measureThresholdStop_exhausted' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.measureThresholdStop_cost' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.measureThresholdChunks_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.measureThresholdChunks_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.measureThresholdChunks_consumed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.measureThresholdChunks_input_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.measureThresholdChunks_exhausted_cost' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.certifiedThresholdChunks' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.consumedThresholdEndpoint' depends on axioms: [propext]
+'Nullivance.Recognition.certifiedThresholdChunks_erasure' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.consumedThresholdEndpoint_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.certifiedThresholdConsumption_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.measured_chunks_boundary_regression' does not depend on any axioms
+'Nullivance.Recognition.measured_empty_chunks_cost' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.measured_chunks_not_uniformly_cheaper' does not depend on any axioms
+'Nullivance.Recognition.measured_firing_empty_regression' does not depend on any axioms
+'Nullivance.Recognition.importThresholdChunks_erasure' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.importThresholdChunks_isSome' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.importThresholdChunks_output' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.importThresholdChunks_initial' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.importThresholdChunks_reference' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.importedThresholdChunksEndpoint' depends on axioms: [propext]
+'Nullivance.Recognition.importedThresholdChunksEndpoint_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.importedThresholdChunks_cache' depends on axioms: [propext]
+'Nullivance.Recognition.importedThresholdChunks_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importThresholdChunksCounted_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.importThresholdChunksCounted_rejected' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.importThresholdChunksCounted_accepted_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.importThresholdChunksCounted_output_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.importThresholdChunksCounted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importThresholdChunksCounted_consumed_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.importThresholdChunksCounted_exhausted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.imported_chunks_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.imported_chunks_stage_cost_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.stopIndexEqCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stopCheckpointEq_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.stopCheckpointEqCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stopCheckpointEqCounted_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkStopCheckpoint_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.checkStopCheckpoint_fields' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.checkStopCheckpoint_reject_metadata' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.checkStopCheckpointCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkStopCheckpointCounted_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importStopCheckpoint_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importStopCheckpoint_isSome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importStopCheckpoint_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importStopCheckpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedStopCheckpoint_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkpoint_wrong_count_regression' depends on axioms: [propext]
+'Nullivance.Recognition.checkpoint_later_hit_regression' depends on axioms: [propext]
+'Nullivance.Recognition.stop_checkpoint_cost_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.continueThresholdCertificate_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.continueCertifiedThreshold' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.continueCertifiedThreshold_erasure' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.continueThresholdCertificate_cost' depends on axioms: [propext]
+'Nullivance.Recognition.continueThresholdCertificate_found' depends on axioms: [propext]
+'Nullivance.Recognition.continueThresholdCertificate_exhausted' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.continueThresholdCertificate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.continueThresholdCertificate_ignore_old_cost' depends on axioms: [propext]
+'Nullivance.Recognition.continueCertifiedThreshold_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importContinueThresholdCheckpoint_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.importContinueThresholdCheckpoint_rejected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.importContinueThresholdCheckpoint_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.importContinueThresholdCheckpoint_found_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.importContinueThresholdCheckpoint_erasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.continue_checkpoint_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.import_continue_checkpoint_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.continue_checkpoint_empty_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.thresholdCallsData_flatten' depends on axioms: [propext]
+'Nullivance.Recognition.runThresholdCalls' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.thresholdNearZero_take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.thresholdObservationBudget_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.certifyThresholdInterval_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.certifyThresholdInterval_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.certifyThresholdInterval_unknown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.certifyThresholdInterval_unknown_witnesses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.certifyHistoryThreshold_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.certifyHistoryThreshold_above_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.certifyHistoryThreshold_below_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.certifyHistoryThreshold_unknown_states' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.certifyHistoryThreshold_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boundedError_threshold_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boundedError_budget_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boundedError_budget_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.certifyThresholdIntervalCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.threshold_interval_boundary_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.threshold_error_boundary_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.threshold_history_inconsistent_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.intensityCertificateStatus_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.intensityCertificateStatus_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.intensityCertificateStatus_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanPartialThresholds_found' depends on axioms: [propext]
+'Nullivance.Recognition.scanPartialThresholds_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.advancePartialThreshold_isFound' depends on axioms: [propext]
+'Nullivance.Recognition.scanPartialThresholds_complete' depends on axioms: [propext]
+'Nullivance.Recognition.scanPartialThresholds_exhausted' depends on axioms: [propext]
+'Nullivance.Recognition.searchHistoryThresholds_found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchHistoryThresholds_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchHistoryThresholds_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boundedError_partial_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boundedError_partial_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanPartialThresholdsCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.partial_threshold_scan_regression' does not depend on any axioms
+'Nullivance.Recognition.partial_threshold_history_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.partial_threshold_invalid_history_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.lazyThresholdScan_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.lazyHistoryThresholds_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.lazyHistoryThresholds_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.lazyThresholdScanCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.lazyThresholdScanCounted_found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.certifyHistoryThreshold_above_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.intensityCertificateStatus_above_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.searchHistoryThresholds_first_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.lazyHistoryThresholds_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.refineLazyThresholdSearch_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.refineLazyThresholdSearch_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.refineLazyThresholdSearch_invalid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.refineLazyThresholdSearch_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.lazy_refinement_revisit_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.lazy_refinement_inconsistent_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.lazy_threshold_cost_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.summaryIntensity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.summaryIntensityCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanSummaryThresholds_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanSummaryThresholdsCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.searchSourcedThresholdsCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.materializedThresholdSearch_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.ThresholdSummary.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanSourced_fst_counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.extendThresholdSummary_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.continueSummaryThresholds_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.continueSummaryThresholds_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.shared_threshold_replay_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.shared_threshold_invalid_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.makeLengthThresholdCache_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.updateLengthThresholdCache_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.updateLengthThresholdCache_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stepLengthThresholds_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stepLengthThresholds_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runSummaryThresholdSession_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.startSummaryThresholdSession_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runSummaryThresholdSession_provenance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.stepLengthThresholds_empty_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runSummaryThresholdSession_empty_calls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.summary_session_refinement_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.summary_session_forged_length_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.certifyHistoryThreshold_below_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.certifyHistoryThreshold_below_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.intensityCertificateStatus_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.intensityCertificateStatus_resolved_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.makeThresholdRequestCache_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.refreshThresholdRequest_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.refreshThresholdRequests_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.refreshedRequests_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.requestStatusesCounted_spec' depends on axioms: [propext]
+'Nullivance.Recognition.selectiveThresholdSearch_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.selectiveThresholdSearch_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.selectiveThresholdSearch_cache' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.selective_refresh_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.selective_inconsistent_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.selective_resolved_unknown_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.selective_forged_label_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.buildThresholdRequests_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.initializeThresholdRequests_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.initializeSelectiveCache_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.invalidateThresholdRequests_spec' depends on axioms: [propext]
+'Nullivance.Recognition.stepSelectiveCache_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stepSelectiveCache_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runSelectiveCacheSession_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.startSelectiveCacheSession_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.startSelectiveCacheSession_provenance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.selective_lifecycle_refinement_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.selective_lifecycle_inconsistent_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.selective_lifecycle_empty_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.selective_lifecycle_initially_inconsistent_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.selective_lifecycle_unchanged_unknown_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.requestListEqCounted_erasure' depends on axioms: [propext]
+'Nullivance.Recognition.requestListEqCounted_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.requestCache_eq_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.selectiveCache_matchesInput_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkSelectiveCache_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkSelectiveCache_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importSelectiveCache_isSome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importSelectiveCache_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importSelectiveCache_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importSelectiveCache_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importedSelectiveCache_session' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importRunSelectiveSession_isSome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importRunSelectiveSession_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.selective_import_missing_requests_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.selective_import_forged_label_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.selective_import_length_and_order_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.selective_import_source_index_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.selective_import_empty_cost_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.selective_import_inconsistent_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.selective_import_guarded_session_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.intensity_unknown_backwards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.unknownRequests_le_length' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.unknownRequests_reference_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stepSelectiveCache_unknowns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.selectiveSessionExits_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.selectiveSessionExits_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.unresolvedSelectiveCache_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.unresolvedSelectiveCache_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.unresolvedSelectiveCache_repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.selective_rechecks_not_bounded_by_request_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.intensityStatus_eventually_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finiteThresholdCache_eventually_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.finiteThresholdSearch_eventually_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.matchingSelectiveCaches_eventually_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.feasibleStream_finiteThreshold_stabilization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.uninformativeSelective_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.uninformativeSelective_every_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.uninformativeSelective_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.selective_exits_invalidation_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.selective_exits_resolution_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.boundedError_threshold_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boundedError_intensity_resolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.history_intensity_resolved_of_precise_member' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.precisionDelivery_intensity_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.unknownRequests_zero_of_resolved' depends on axioms: [propext]
+'Nullivance.Recognition.precisionDelivery_cache_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.precisionDelivery_next_step_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.precisionDelivery_generated_cache' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.reciprocalPrecision_delivery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.reciprocalPrecision_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.reciprocalError_intensity_resolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.reciprocalPrecision_budget_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.precisionDelivery_strict_boundary_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.precisionDelivery_two_sides_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.intensityMargin_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.exists_intensityMargin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.finite_thresholds_common_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resolutionReady_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.findResolvedPrefix_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.findResolvedPrefix_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.findResolvedPrefix_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.findResolvedPrefix_resume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.findResolvedPrefix_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.separated_stream_adaptive_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.uninformative_adaptive_timeout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.adaptiveResolution_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resolvedRequestsCounted_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.resolutionCacheCheck_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stepSelectiveCache_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runIncrementalResolution_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runIncrementalResolution_cursor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runIncrementalResolution_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runIncrementalResolution_resume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.startIncrementalResolution_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.separated_stream_incremental_resolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.uninformative_incremental_timeout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.incrementalResolution_cost_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.incrementalResolution_untested_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.incrementalResolution_guard_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.incrementalResolution_forgery_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.addResolutionCosts_zero' depends on axioms: [propext]
+'Nullivance.Recognition.addResolutionCosts_add' depends on axioms: [propext]
+'Nullivance.Recognition.resumeIncrementalResolution_addCosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runIncrementalResolution_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resumeIncrementalResolution_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resumeIncrementalResolution_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resumeResolutionBudgets_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runResolutionBudgets_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runResolutionBudgets_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runResolutionBudgets_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.startResolutionBudgets_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.startResolutionBudgets_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resolutionComposition_success_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.resolutionComposition_partition_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.resolutionComposition_timeout_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.compareResolutionRecords_spec' depends on axioms: [propext]
+'Nullivance.Recognition.compareResolutionRecords_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkResolutionReplay_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkResolutionReplay_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importResumeResolution_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkResolutionReplay_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runResolution_window_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.startResolution_prefix_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkFiniteResolutionReplay_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resolutionReplay_forgery_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resolutionReplay_finite_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resolutionReplay_source_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resolutionRun_cursor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.resolutionStart_cursor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runDemandResolution_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.startDemandResolution_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.demandResolution_all_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.demandResolution_prefix_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkDemandResolutionReplay_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkDemandResolutionReplay_accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkDemandResolutionReplay_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.demandReplay_early_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.demandReplay_boundary_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.meterDemand_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.meterDemand_complete_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.meterDemand_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.startMeterDemand_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.startMeterDemand_complete_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.startMeterDemand_shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkMeterDemand_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkMeterDemand_shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.startMeterDemand_short_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.partialReplay_empty_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.partialReplay_tight_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.partialReplay_complete_timeout_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.creditReplay_add' depends on axioms: [propext]
+'Nullivance.Recognition.feedReplay_done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.feedReplay_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.feedReplay_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.feedReplayChunks_flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.feedReplay_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.openReplay_chunks_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.openReplay_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.suspension_last_failure_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.suspension_no_double_test_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.suspension_after_paid_step_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.phase_full_fields' depends on axioms: [propext]
+'Nullivance.Recognition.comparePhaseFields_spec' depends on axioms: [propext]
+'Nullivance.Recognition.comparePhaseFields_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.replayPhaseCheck_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedFeedReplay_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.phaseImport_chunk_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedFeedReplay_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.pendingSnapshot_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.no_snapshot_only_exact_phase_import' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.phaseImport_tamper_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.supplyPrefix_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.supplyPrefix_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.supplyPrefix_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bootReplayChunks_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bootReplayChunks_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bootReplayChunks_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bootReplay_buffer_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bootReplayChunks_at_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bootReplayChunks_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bootReplay_no_early_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bootReplay_crossing_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bootSummary_push_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.intensityFloor_le_fitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boundary_ready_iff_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boundary_contact_or_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.centeredBoundary_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.centeredBoundary_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.centeredBoundary_timeout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.noisy_contact_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.boundary_prefix_iff_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.mixedThreshold_eventual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.deferredContact_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.deferredContact_common_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.deferredContact_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.deferredContact_first_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bitContact_common_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bitContact_allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bitContact_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bitContact_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bitContact_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runContactQueries_local' depends on axioms: [propext]
+'Nullivance.Recognition.negativeContact_transcript_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.no_finite_negative_contact_recognizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.generator_contact_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.generator_scan_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.generator_scan_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.generator_boundary_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.generator_first_boundary_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.generator_encoded_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.generator_cutoff_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.generatorDifference_state' does not depend on any axioms
+'Nullivance.Recognition.compareGenerators_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.compareGenerators_first_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanGeneratorCounted_exact' depends on axioms: [propext]
+'Nullivance.Recognition.compareGenerators_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.compareGenerators_transfers_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.compareGenerators_positive_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.firstHit_is_not_trace_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkGeneratorRelation_spec' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.checkedRelation_orbit' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.checkedRelation_trace' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.generator_orbit_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.canonicalRelation_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.canonicalRelation_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.generator_certificate_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedRelation_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.relation_infinite_carrier_regression' depends on axioms: [propext]
+'Nullivance.Recognition.relation_forged_closure_regression' depends on axioms: [propext]
+'Nullivance.Recognition.relation_not_complete_on_infinite' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.symbolicRelation_orbit' does not depend on any axioms
+'Nullivance.Recognition.symbolicRelation_trace' does not depend on any axioms
+'Nullivance.Recognition.symbolicRelation_exists_iff' does not depend on any axioms
+'Nullivance.Recognition.checkedList_symbolic' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.symbolicRelation_scan' does not depend on any axioms
+'Nullivance.Recognition.symbolicRelation_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scaledCounter_relation' depends on axioms: [propext]
+'Nullivance.Recognition.scaledCounter_all_budgets' depends on axioms: [propext]
+'Nullivance.Recognition.advancingCounter_no_finite_list' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.zeroScale_counterexample' does not depend on any axioms
+'Nullivance.Recognition.alternatingScaled_regression' does not depend on any axioms
+'Nullivance.Recognition.affineResidue_finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkAffineResidues_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedAffine_scans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedAffine_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.affineResidue_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.affineZeroSlope_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.affineReject_not_trace_difference' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.residueQuotient_relation' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.residueQuotient_trace' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.residueQuotient_scan' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.compareResidueTraces_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.compareResidueTraces_first_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.residueTrace_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.compareResidueTraces_scans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.compareResidueTracesCounted_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.compareResidueTraces_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.compareResidueTraces_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.residueTrace_unreachable_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.residueTrace_offset_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.residueTrace_stride_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.residueTrace_singleton_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.residueCycle_pos' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.residueCycle_divides' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.residueCycleHorizon_bounds' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.residueTrace_reduce' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.residueCycle_cutoff' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.compareResidueCycles_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.compareResidueCycles_first_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.compareResidueCycles_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.compareResidueCyclesCounted_exact' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.compareResidueCycles_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.compareResidueCycles_cost_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.residueCycle_saving_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.residueCycle_stationary_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.residueCycle_gcd_counterexample' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.residueCycle_max_counterexample' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.euclidCounted_value' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.euclidCounted_remainders_le' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.euclidCounted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.prepareCycleCounted_exact' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.cycleSetup_divisors_positive' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.prepareCycleCounted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.comparePreparedCycles_exact' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.comparePreparedCycles_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.preparedCycleWork_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.cycleSetup_zero_regression' does not depend on any axioms
+'Nullivance.Recognition.cycleSetup_saving_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.cycleSetup_immediate_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.euclid_second_remainder' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.euclidCounted_pow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.euclidCounted_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.euclidCounted_first_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.prepareCycleCounted_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.preparedCycleWork_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.euclidLog_chain_regression' does not depend on any axioms
+'Nullivance.Recognition.euclidLog_zero_regression' does not depend on any axioms
+'Nullivance.Recognition.guardedCycles_equal_branch' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.guardedCycles_different_branch' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.guardedCycles_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.guardedCycles_scan_cost' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.guardedCycleWork_le' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.guardedCycleWork_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.guardedCycles_immediate_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.guardedCycles_singleton_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.guardedCycles_later_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.periodicContact_cutoff' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.firstCycleContact_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.periodicContact_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.periodicContact_first_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.periodicContact_encoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.periodicContact_prefix_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.periodicContact_same_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.periodicContact_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.latePeriodic_mark' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.latePeriodic_cycle' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.silentPeriodic_stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.silentPeriodic_never' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.latePeriodic_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.latePeriodic_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.latePeriodic_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.periodicQuery_finite_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.periodicQuery_admissible_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.no_finite_negative_periodic_recognizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.periodicQuery_sound_no_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.periodicQuery_edge_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.contactPeriodBound_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.contactPeriodBound_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.observedContact_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.observedContact_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanObservedContact_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanObservedContact_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanObservedContact_permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanObservedContact_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanObservedContact_first_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanObservedContactCounted_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanObservedContactCounted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanObservedContactCounted_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.periodicContact_periodBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanObservedContact_cutoff_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scanObservedContact_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bootSummary_open_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.prepareCompact_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.supplyCompact_simulates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.compactReplayChunks_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.compactReplay_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.compactReplay_handoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.compactReplay_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bootSources_bound' depends on axioms: [propext]
+'Nullivance.Recognition.bootSummary_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bootSummary_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.no_bootSummary_history_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bootSummary_provenance_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bootSources_eight_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.thresholdObservationBudget_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.rationalMargin_fullPrefix_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.thresholdDeliveryModulus_progress' does not depend on any axioms
+'Nullivance.Recognition.rationalMargin_delivery_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.rationalMargin_exhaustion_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.rationalMargin_delivery_consumption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.rationalMargin_modulus_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.rationalMargin_modulus_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scalarThresholdDelivery_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scalarThresholdDelivery_chunks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.rationalMargin_singleton_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.threshold_observation_budget_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.zero_margin_not_a_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.threshold_budget_empty_chunk_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.generatedThresholdStop_hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runThresholdDelivery_reference' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.runThresholdDelivery_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.orderedThresholdDelivery_hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.orderedThresholdDelivery_eventually_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.orderedThresholdDelivery_eventually_with_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.orderedThresholdDelivery_zero_intensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.orderedThresholdDelivery_neutral_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.thresholdCallsData_append' depends on axioms: [propext]
+'Nullivance.Recognition.scalarThresholdDelivery_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scalarThresholdDelivery_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.scalarThresholdDelivery_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.emptyThresholdDelivery_data' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.emptyThresholdDelivery_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.emptyThresholdDelivery_no_progress' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.emptyThresholdDelivery_no_hit' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.threshold_delivery_order_regression' does not depend on any axioms
+'Nullivance.Recognition.threshold_delivery_empty_boundary_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.runThresholdCalls_ledger' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.runThresholdCalls_reference' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.runThresholdCalls_consumed' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.runThresholdCalls_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.runThresholdCalls_found' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.runThresholdCalls_ignore_old_cost' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.runThresholdCalls_empty_calls' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.runThresholdCalls_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importRunThresholdCalls_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importRunThresholdCalls_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importRunThresholdCalls_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importRunThresholdCalls_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.importRunThresholdCalls_accepted_ledger' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.threshold_session_ledger_regression' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.threshold_session_import_regression' depends on axioms: [propext, Quot.sound]
+[(some (some 1, 2), 40), (none, 26)]
+[(some (some 1, 2), 34), (none, 26)]
+[(true, 17), (true, 20), (true, 36), (false, 36), (false, 35)]
+[(some (none, 1), 25), (some (none, 1), 27), (some (none, 1), 36), (some (none, 1), 42)]
+[(none, 0, 1), (none, 0, 4), (none, 0, 7), (some 1, 2, 15), (some 1, 2, 12), (some 1, 2, 21)]
+[(some none, 14), (none, 24), (some (some 1), 23)]
+[(none, 1), (none, 1), (some 1, 10), (none, 11)]
+[(some [false, true], 22), (some [false, true], 24), (some [false, true], 33), (some [false, true], 39)]
+[(true, 12), (true, 14), (true, 23), (true, 29)]
+[(true, 11), (true, 13), (true, 22), (true, 28)]
+[(false, 3), (false, 5), (false, 7), (false, 13)]
+[(false, 2), (false, 3), (false, 4), (false, 7)]
+[((false, false), false, false), ((false, true), false, true), ((true, false), true, false), ((true, true), true, true)]

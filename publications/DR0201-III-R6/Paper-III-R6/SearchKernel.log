@@ -1,0 +1,4 @@
+'Nullivance.PaperIII.first_hit' depends on axioms: [propext, Quot.sound]
+'Nullivance.PaperIII.scan_until' depends on axioms: [propext, Quot.sound]
+'Nullivance.PaperIII.pairs_exact' depends on axioms: [propext, Quot.sound]
+'Nullivance.PaperIII.scan_resume' depends on axioms: [propext, Quot.sound]

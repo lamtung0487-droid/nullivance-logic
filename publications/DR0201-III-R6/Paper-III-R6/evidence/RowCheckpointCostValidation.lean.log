@@ -1,0 +1,11 @@
+'Nullivance.Recognition.RowCheckpointCost.read_erases' does not depend on any axioms
+'Nullivance.Recognition.RowCheckpointCost.read_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.RowCheckpointCost.read_success' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.RowCheckpointCost.parse_erases' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.RowCheckpointCost.parse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.RowCheckpointCost.parse_success' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.RowCheckpointCost.decode_erases' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.RowCheckpointCost.accepted_iff' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.RowCheckpointCost.encoded_cost' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.RowCheckpointCost.unbounded' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.RowCheckpointCost.restoreFast_eq' depends on axioms: [propext, Quot.sound]

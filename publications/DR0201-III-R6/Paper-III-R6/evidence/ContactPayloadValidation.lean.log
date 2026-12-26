@@ -1,0 +1,8 @@
+'Nullivance.Recognition.bitContact_fraction_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bitContact_allowance_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bitContact_payload_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.bitContact_payload_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.prefixPayload_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.prefixPayload_double_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.prefixPayload_not_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.contactPayload_regression' depends on axioms: [propext, Classical.choice, Quot.sound]

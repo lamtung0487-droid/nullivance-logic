@@ -1,0 +1,2 @@
+# The run receipt is hashed in the original archive. Preserve its CRLF bytes.
+Paper-III-R6/evidence/receipt.json -text

@@ -1,0 +1,37 @@
+============================= test session starts =============================
+collecting ... collected 10 items
+
+test_bundle.py::test_authoring nonce 01a2b186-f5a8-7a5e-9115-1b0b29ddbe07
+command: python -X utf8 -B -m pytest -p no:cacheprovider --no-header -s -v test_bundle.py
+artifact_sha256: c042356cf13f1cb15a9deb934cc5d82d205b8e07765ece24b714f212932cfc7c
+PASSED
+test_bundle.py::test_rational PASS: 3072 masks; 1536 finite priors/radii; 216 race traces
+
+PASSED
+test_bundle.py::test_boundary PASS: 594 triangle reports; 143 menus; 9 slides; 6 exact hits
+
+PASSED
+test_bundle.py::test_spectrum PASS: 1024 menu-prior pairs; 8640 window splits; 3 boundary controls
+
+PASSED
+test_bundle.py::test_gate passed 2026-12-26T08:52:21.502710+00:00 66 ['AxiomBoundaryValidation.lean.log', 'LibraryTrustValidation.lean.log']
+PASSED
+test_bundle.py::test_proofs FoundationProfile 84 20fcf61cf77dcbf3afa269188314424b256e3d6ef753aad2e3d3ddf9756b2e6a 403899b9332949e6fb4587beb5887b686ddabebdd5cdc84a63dd31ee6e607158
+CutRecognition 35 8d61b53d59f428612d196d4f9f8ee8ce7800816adb9ee80ee3b126332e7a51c9 4bc2c166e2412ee5a39dbe1da0e3bda61b8c42f2d1e7960c7b55eaa16a734068
+PositiveNoise 48 eaf79d25237116dc7e5915de5ac2ae53fe0340118b16913f6f2a24e11afde508 746178f527fa36ef36a5a29ea47e523ffecf3983055fddc9d9b95188ef91d474
+Review 15 78df05c32d9810dc5be72f0f2bda3142e26944da2d0c74575071f16b9414e7f3 8f80b03e6720ab0efcd1645682f28d1fd5c9cd3d628a221a5e956aa67ce1526d
+SearchKernel 4 d71d4b420ebe3b42b39364200a56e3bdbbb42245cd5de59e4b4a9d6f99da235a 60907bfcbcda504a65dd9eff6dfb7a1b7305823091802bca1150689388879b52
+Search 25 301b6633e54925f8cf22c3a3efae419ce064f0946e25cf62300eac4445a03c37 ffb769de21377598cea80b61cb4be20a9baa794d6d21ffded3c3a5836c750326
+Audit 14 54d7948a37fafbc6fa45c79b5311ed85848772f8f68a75309db3a52d8f239356 91244aa0f8857d72f330bc8b30d96ff3a587e905d5aa38aa6d28fd97752d4c3d
+PASSED
+test_bundle.py::test_package III.pdf 38b6844e790fc91c9f4c5cf104dc0df21b99878c344bc6f1ad6b9373951cd9e9
+Paper-III-R6.zip c042356cf13f1cb15a9deb934cc5d82d205b8e07765ece24b714f212932cfc7c
+PASSED
+test_bundle.py::test_replay_bundle PASS: 93 file digests; 66 base commands
+
+PASSED
+test_bundle.py::test_cross_and_names PASS: 81 splice orders; 225 name prefixes
+PASSED
+test_bundle.py::test_named_coverage PASSED
+
+============================= 10 passed in 1.37s ==============================

@@ -1,0 +1,9 @@
+'Nullivance.Recognition.allowanceInc_bits' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.allowanceInc_balance' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.allowanceDigitRun_observations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.allowanceDigitRun_balance' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.allowanceDigitRun_zero_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.allowanceDigitRun_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.allowanceInc_carry_cost' depends on axioms: [propext]
+'Nullivance.Recognition.allowanceInc_power_boundary' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.allowanceDigitRun_regression' does not depend on any axioms

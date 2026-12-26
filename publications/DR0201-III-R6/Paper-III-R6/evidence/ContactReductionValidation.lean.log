@@ -1,0 +1,8 @@
+'Nullivance.Recognition.reduceNatFraction_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.contactReduce_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.euclid_marked_exact' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.contactReduce_cost' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.contactReduce_sharp_bound' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.contactReduce_scan_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.contactReduce_scan_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.contactReduction_regression' depends on axioms: [propext, Classical.choice, Quot.sound]

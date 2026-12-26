@@ -1,0 +1,411 @@
+Nullivance.Continuous.exact_projection (τ : ℝ) (v : ℕ → Nullivance.Continuous.TruthObj)
+  (φ : Nullivance.Syntax.Formula) :
+  Nullivance.Continuous.proj τ (Nullivance.Continuous.evalC v φ) =
+    Nullivance.Semantics.eval (fun n => Nullivance.Continuous.proj τ (v n)) φ
+'Nullivance.Continuous.exact_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.qDerivesExtCore_iff_qconsequence4Sig {n : ℕ} (sig : Nullivance.FiniteFO.QSignature)
+  {Γ : Nullivance.FiniteFO.QBranch n} {sφ : Nullivance.FiniteFO.QSigned n} (hΓ : Γ.WellFormed sig)
+  (hsφ : sφ.WellFormed sig) : Nullivance.FiniteFO.QDerivesExtCore Γ sφ ↔ Nullivance.FiniteFO.QConsequence4Sig sig Γ sφ
+'Nullivance.FiniteFO.qDerivesExtCore_iff_qconsequence4Sig' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Generative.GenState.init_mem {F : Nullivance.Generative.GenFrame} (s : Nullivance.Generative.GenState F) :
+  Nullivance.Continuous.InSquare s.init
+'Nullivance.Generative.GenState.init_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.InfiniteFO.checkedFiniteOpenEquality_sound.{u} {D : Type u} [Fintype D] [Nonempty D] [DecidableEq D]
+  (M : Nullivance.InfiniteFO.QModel D) (domain : List D) (rho : Nullivance.InfiniteFO.Assignment D)
+  (phi : Nullivance.FiniteFO.QFormula) (b : Bool)
+  (h : Nullivance.InfiniteFO.checkedFiniteOpenEquality domain rho phi = some b) :
+  Nullivance.InfiniteFO.QFormula.QuantifiedEqualityFragment phi ∧
+    Nullivance.InfiniteFO.qeval M rho phi = if b = true then Nullivance.Semantics.V4.T else Nullivance.Semantics.V4.F
+'Nullivance.InfiniteFO.checkedFiniteOpenEquality_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.InfiniteFO.decideFiniteOpenEquality_correct.{u} {D : Type u} [Fintype D] [Nonempty D] [DecidableEq D]
+  (M : Nullivance.InfiniteFO.QModel D) (domain : List D) (hnodup : domain.Nodup) (hcover : ∀ (d : D), d ∈ domain)
+  (rho : Nullivance.InfiniteFO.Assignment D) (phi : Nullivance.FiniteFO.QFormula)
+  (hf : Nullivance.InfiniteFO.QFormula.QuantifiedEqualityFragment phi) :
+  Nullivance.InfiniteFO.qeval M rho phi =
+    if Nullivance.InfiniteFO.decideFiniteOpenEquality domain rho phi = true then Nullivance.Semantics.V4.T
+    else Nullivance.Semantics.V4.F
+'Nullivance.InfiniteFO.decideFiniteOpenEquality_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.InfiniteFO.decideFreshCompactOpenEquality_finite_capacity_correct.{u} {D : Type u} [Fintype D] [Nonempty D]
+  [DecidableEq D] (M : Nullivance.InfiniteFO.QModel D) (rho : Nullivance.InfiniteFO.Assignment D)
+  (phi : Nullivance.FiniteFO.QFormula) (hf : Nullivance.InfiniteFO.QFormula.QuantifiedEqualityFragment phi)
+  (hc :
+    Nullivance.InfiniteFO.QFormula.quantifierRank phi +
+        (Finset.image rho (Nullivance.InfiniteFO.QFormula.freeVars phi)).card ≤
+      Fintype.card D) :
+  Nullivance.InfiniteFO.qeval M rho phi =
+    if Nullivance.InfiniteFO.decideFreshCompactOpenEquality rho phi = true then Nullivance.Semantics.V4.T
+    else Nullivance.Semantics.V4.F
+'Nullivance.InfiniteFO.decideFreshCompactOpenEquality_finite_capacity_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.InfiniteFO.decideQuantifiedEqualityHashed_finite_correct.{u} {D : Type u} [Fintype D] [Nonempty D]
+  (M : Nullivance.InfiniteFO.QModel D) (rho : Nullivance.InfiniteFO.Assignment D) (phi : Nullivance.FiniteFO.QFormula)
+  (hfragment : Nullivance.InfiniteFO.QFormula.QuantifiedEqualityFragment phi)
+  (hclosed : Nullivance.InfiniteFO.QFormula.freeVars phi = ∅) :
+  Nullivance.InfiniteFO.qeval M rho phi =
+    if Nullivance.InfiniteFO.decideQuantifiedEqualityHashed D (Fintype.card D - 1) phi = true then
+      Nullivance.Semantics.V4.T
+    else Nullivance.Semantics.V4.F
+'Nullivance.InfiniteFO.decideQuantifiedEqualityHashed_finite_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.InfiniteFO.decideQuantifiedEqualityHashed_infinite_correct.{u} {D : Type u} [Infinite D] [Nonempty D]
+  (M : Nullivance.InfiniteFO.QModel D) (rho : Nullivance.InfiniteFO.Assignment D) (phi : Nullivance.FiniteFO.QFormula)
+  (hfragment : Nullivance.InfiniteFO.QFormula.QuantifiedEqualityFragment phi)
+  (hclosed : Nullivance.InfiniteFO.QFormula.freeVars phi = ∅) :
+  Nullivance.InfiniteFO.qeval M rho phi =
+    if
+        Nullivance.InfiniteFO.decideQuantifiedEqualityHashed D (Nullivance.InfiniteFO.QFormula.quantifierRank phi) phi =
+          true then
+      Nullivance.Semantics.V4.T
+    else Nullivance.Semantics.V4.F
+'Nullivance.InfiniteFO.decideQuantifiedEqualityHashed_infinite_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed_amortized_state_cost_bounds (k : ℕ)
+  (phi : Nullivance.FiniteFO.QFormula) :
+  have traced := Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashedCosted k phi;
+  have result := Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed k phi;
+  traced.cost.rehashHashes ≤ 3 * Std.HashMap.size result.table ∧
+    traced.cost.keyComparisons ≤
+        (result.stats.requests + Std.HashMap.size result.table) * Std.HashMap.size result.table ∧
+      traced.cost.totalHashes ≤ result.stats.requests + 4 * Std.HashMap.size result.table
+'Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed_amortized_state_cost_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed_correct (k : ℕ) (phi : Nullivance.FiniteFO.QFormula) :
+  (Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed k phi).formula =
+    Nullivance.InfiniteFO.quantifiedEqualityOrbitBoolean k phi
+'Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed_unique_states_eq_misses (k : ℕ)
+  (phi : Nullivance.FiniteFO.QFormula) :
+  have result := Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed k phi;
+  Std.HashMap.size result.table = result.stats.misses
+'Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed_unique_states_eq_misses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed_unique_states_le_syntax_mul_bell
+  (phi : Nullivance.FiniteFO.QFormula) :
+  have k := Nullivance.InfiniteFO.QFormula.quantifierRank phi;
+  have result := Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed k phi;
+  Std.HashMap.size result.table ≤
+    Nullivance.InfiniteFO.QFormula.syntaxNodeCount phi * Nullivance.InfiniteFO.equalityOrbitLeafCount k 0
+'Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed_unique_states_le_syntax_mul_bell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed_unique_states_le_syntax_mul_factorial
+  (phi : Nullivance.FiniteFO.QFormula) :
+  have k := Nullivance.InfiniteFO.QFormula.quantifierRank phi;
+  have result := Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed k phi;
+  Std.HashMap.size result.table ≤ Nullivance.InfiniteFO.QFormula.syntaxNodeCount phi * k.factorial
+'Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed_unique_states_le_syntax_mul_factorial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.Metatheory.Closes.unsat {B : Nullivance.ProofTheory.Branch} (h : Nullivance.ProofTheory.Closes B)
+  (v : ℕ → Nullivance.Semantics.V4) : ¬Nullivance.ProofTheory.satBranch v B
+'Nullivance.Metatheory.Closes.unsat' depends on axioms: [propext, Quot.sound]
+Nullivance.Metatheory.closes_of_unsat {B : Nullivance.ProofTheory.Branch}
+  (h : ∀ (v : ℕ → Nullivance.Semantics.V4), ¬Nullivance.ProofTheory.satBranch v B) : Nullivance.ProofTheory.Closes B
+'Nullivance.Metatheory.closes_of_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.derives_iff_consequenceC (Γ : Nullivance.ProofTheory.Branch)
+  (sφ : Nullivance.ProofTheory.SignedFormula) :
+  Nullivance.ProofTheory.Derives Γ sφ ↔ Nullivance.Metatheory.ConsequenceC Γ sφ
+'Nullivance.Metatheory.derives_iff_consequenceC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.activeProbeSignature_eq
+  (s : Nullivance.Generative.GenState Nullivance.Recognition.scalarProbeFrame) :
+  Nullivance.Recognition.activeProbeSignature s = ((s.pos.α, s.neg.α), s.pos.Θ ⟨0, ⋯⟩, s.neg.Θ ⟨0, ⋯⟩)
+'Nullivance.Recognition.activeProbeSignature_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.activeProbeSignature_injective : Function.Injective Nullivance.Recognition.activeProbeSignature
+'Nullivance.Recognition.activeProbeSignature_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.bootSources_bound (b : Nullivance.Recognition.BootSummary) :
+  (Nullivance.Recognition.bootSources b).length ≤ 8
+'Nullivance.Recognition.bootSources_bound' depends on axioms: [propext]
+Nullivance.Recognition.bootSources_eight_attained :
+  have xs :=
+    [(1 / 2, (3 / 4, 1 / 2), 1 / 2, 1 / 2), (1 / 2, (1 / 4, 1 / 2), 1 / 2, 1 / 2),
+      (1 / 2, (1 / 2, 3 / 4), 1 / 2, 1 / 2), (1 / 2, (1 / 2, 1 / 4), 1 / 2, 1 / 2),
+      (1 / 2, (1 / 2, 1 / 2), 3 / 4, 1 / 2), (1 / 2, (1 / 2, 1 / 2), 1 / 4, 1 / 2),
+      (1 / 2, (1 / 2, 1 / 2), 1 / 2, 3 / 4), (1 / 2, (1 / 2, 1 / 2), 1 / 2, 1 / 4)];
+  Nullivance.Recognition.historyFeasible xs = true ∧
+    List.map Prod.snd (Nullivance.Recognition.bootSources (Nullivance.Recognition.bootSummaryOf xs)) =
+      [0, 1, 2, 3, 4, 5, 6, 7]
+'Nullivance.Recognition.bootSources_eight_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.bothSupport_no_unconditional_knowledge.{u, v} {S : Type u} {O : Type v} (observe : S → O)
+  (report : S → Nullivance.Semantics.V4) (P : S → Prop) (s : S) (hboth : report s = Nullivance.Semantics.V4.B) :
+  ¬((∀ (t : S), (report t).t = true → Nullivance.Recognition.Known observe P t) ∧
+      ∀ (t : S), (report t).f = true → Nullivance.Recognition.Known observe (fun x => ¬P x) t)
+'Nullivance.Recognition.bothSupport_no_unconditional_knowledge' does not depend on any axioms
+Nullivance.Recognition.boundary_contact_or_alternative (rs : List Nullivance.Recognition.ProbeObservation) (τ : ℚ)
+  (ht : 0 < τ) (s : Nullivance.Generative.GenState Nullivance.Recognition.scalarProbeFrame)
+  (hs : Nullivance.Recognition.HistoryFits rs s) (he : max s.pos.α s.neg.α = ↑τ)
+  (hn : ¬∃ a ∈ rs, Nullivance.Recognition.intensityFloor a = τ) :
+  ∃ t, Nullivance.Recognition.HistoryFits rs t ∧ max t.pos.α t.neg.α < ↑τ
+'Nullivance.Recognition.boundary_contact_or_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.boundary_ready_iff_contact (rs : List Nullivance.Recognition.ProbeObservation) (τ : ℚ)
+  (ht : 0 < τ) (s : Nullivance.Generative.GenState Nullivance.Recognition.scalarProbeFrame)
+  (hs : Nullivance.Recognition.HistoryFits rs s) (he : max s.pos.α s.neg.α = ↑τ) :
+  Nullivance.Recognition.resolutionReady rs [τ] = true ↔ ∃ a ∈ rs, Nullivance.Recognition.intensityFloor a = τ
+'Nullivance.Recognition.boundary_ready_iff_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.boxWitnessCandidates_represent (b : Nullivance.Recognition.ProbeBox)
+  (s : Nullivance.Generative.GenState Nullivance.Recognition.scalarProbeFrame)
+  (hs : Nullivance.Recognition.InProbeBox b s) :
+  ∃ q ∈ Nullivance.Recognition.boxWitnessCandidates b,
+    Nullivance.Recognition.RatInProbeBox b q ∧ (Nullivance.Recognition.RationalQuasivant q ↔ s.Quasivant)
+'Nullivance.Recognition.boxWitnessCandidates_represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.centeredBoundary_timeout (τ : ℚ) (ht : 0 < τ) (hu : τ ≤ 1) (start fuel : ℕ) :
+  Nullivance.Recognition.findResolvedPrefix (Nullivance.Recognition.centeredBoundary τ) [τ] start fuel = none
+'Nullivance.Recognition.centeredBoundary_timeout' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.checkThresholdCacheCounted_accepted (central : Nullivance.Recognition.ThresholdPair)
+  (xs : List Nullivance.Recognition.ThresholdPair) (q : Nullivance.Recognition.ThresholdEndpointCache)
+  (h : Nullivance.Recognition.checkThresholdCache central xs q = true) :
+  Nullivance.Recognition.checkThresholdCacheCounted central xs q =
+    (true, 2 * xs.length + if xs.length < 2 then 11 else 18)
+'Nullivance.Recognition.checkThresholdCacheCounted_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.checkThresholdCache_spec (central : Nullivance.Recognition.ThresholdPair)
+  (xs : List Nullivance.Recognition.ThresholdPair) (q : Nullivance.Recognition.ThresholdEndpointCache) :
+  Nullivance.Recognition.checkThresholdCache central xs q = true ↔
+    q = Nullivance.Recognition.feedThresholdEndpoint (Nullivance.Recognition.initThresholdEndpointCache central) xs
+'Nullivance.Recognition.checkThresholdCache_spec' depends on axioms: [propext]
+Nullivance.Recognition.checked_cache_nonrealizable_counterexample :
+  have o := Nullivance.Recognition.nonmonotonePrefixData;
+  have q :=
+    Nullivance.Recognition.feedThresholdEndpoint (Nullivance.Recognition.initThresholdEndpointCache o.atNeutral)
+      o.nearZero;
+  Nullivance.Recognition.checkThresholdCache o.atNeutral o.nearZero q = true ∧
+    Nullivance.Recognition.thresholdCacheRefuted q = false ∧ Nullivance.Recognition.fullPrefixIntensityRefuted o = true
+'Nullivance.Recognition.checked_cache_nonrealizable_counterexample' depends on axioms: [propext]
+Nullivance.Recognition.classifyHistory_complete (rs : List Nullivance.Recognition.ProbeObservation) :
+  Nullivance.Recognition.ExactHistoryVerdict rs (Nullivance.Recognition.classifyHistory rs)
+'Nullivance.Recognition.classifyHistory_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.compactReplay_extension (data : Array Nullivance.Recognition.ProbeObservation)
+  (r : Nullivance.Recognition.ProbeStream) (hr : ∀ (i : ℕ) (hi : i < data.size), data[i] = r i) (ts : List ℚ)
+  (n fuel : ℕ) (chunks : List (List Nullivance.Recognition.ProbeObservation)) (h : chunks.flatten = data.toList) :
+  Nullivance.Recognition.compactOutcome (Nullivance.Recognition.compactReplayChunks ts fuel n chunks) =
+    if (Nullivance.Recognition.startIncrementalResolution r ts n fuel).cache.summary.next ≤ data.size then
+      some (Nullivance.Recognition.startIncrementalResolution r ts n fuel)
+    else none
+'Nullivance.Recognition.compactReplay_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.compareResidueCycles_exact (g h : Nullivance.Recognition.ResidueCounter) :
+  Nullivance.Recognition.compareResidueCycles g h = none ↔
+    ∀ (n : ℕ), g.machine.mark (g.machine.state g.machine.start n) = h.machine.mark (h.machine.state h.machine.start n)
+'Nullivance.Recognition.compareResidueCycles_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.contactPeriodBound_cutoff {r : Nullivance.Recognition.ProbeStream} {τ : ℚ} {B : ℕ}
+  (hb : Nullivance.Recognition.ContactPeriodBound r τ B) :
+  (∃ n, Nullivance.Recognition.intensityFloor (r n) = τ) ↔ ∃ n < B, Nullivance.Recognition.intensityFloor (r n) = τ
+'Nullivance.Recognition.contactPeriodBound_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.contactPeriodBound_positive {r : Nullivance.Recognition.ProbeStream} {τ : ℚ} {B : ℕ}
+  (hb : Nullivance.Recognition.ContactPeriodBound r τ B) : 0 < B
+'Nullivance.Recognition.contactPeriodBound_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.countableThreshold_recognizes_quasivance :
+  Nullivance.Recognition.Recognizable Nullivance.Recognition.countableThresholdSignature
+    Nullivance.Generative.GenState.Quasivant
+'Nullivance.Recognition.countableThreshold_recognizes_quasivance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.Recognition.decodeCursorEnvelope_encode (c : Nullivance.Recognition.SearchCursor) (maxBytes : ℕ)
+  (h : 3 + (Nullivance.Recognition.encodeCursorBytes c).length ≤ maxBytes) :
+  Nullivance.Recognition.decodeCursorEnvelope maxBytes (Nullivance.Recognition.encodeCursorEnvelope c) = some c
+'Nullivance.Recognition.decodeCursorEnvelope_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.euclidCounted_log_bound (a b : ℕ) :
+  (Nullivance.Recognition.euclidCounted a b).2 ≤ 2 * (Nat.log 2 b + 1)
+'Nullivance.Recognition.euclidCounted_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.every_frame_silent_ambiguity (F : Nullivance.Generative.GenFrame) :
+  ∃ s t, s.Quasivant ∧ ¬t.Quasivant ∧ s.init = t.init
+'Nullivance.Recognition.every_frame_silent_ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.exportHistoryWitness_realizes (rs : List Nullivance.Recognition.ProbeObservation) (wanted : Bool)
+  (q : Nullivance.Recognition.ProbeCoordinates) (h : Nullivance.Recognition.exportHistoryWitness rs wanted = some q) :
+  ∃ (hq : Nullivance.Recognition.RatInProbeBox (Nullivance.Recognition.summarizeProbes rs) q),
+    have s :=
+      Nullivance.Recognition.boxPointState (Nullivance.Recognition.summarizeProbes rs)
+        (Nullivance.Recognition.readoutCoordinates q) ⋯ hq;
+    Nullivance.Recognition.HistoryFits rs s ∧ (s.Quasivant ↔ wanted = true)
+'Nullivance.Recognition.exportHistoryWitness_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.finite_digest_cannot_justify_import.{u_1} {α : Type u_1} [Finite α]
+  (digest : Nullivance.Recognition.SourcedBox → α) :
+  ¬∀ (r : Nullivance.Recognition.ProbeStream) (c : Nullivance.Recognition.SearchCursor),
+      digest c.box = digest (Nullivance.Recognition.runSourcedHistory (Nullivance.Recognition.probePrefix r c.next)).1 →
+        Nullivance.Recognition.CursorMatches r c
+'Nullivance.Recognition.finite_digest_cannot_justify_import' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.finite_positive_thresholds_not_recognizable (ts : List ℝ) (hpos : ∀ τ ∈ ts, 0 < τ) :
+  ¬Nullivance.Recognition.Recognizable (Nullivance.Recognition.finiteThresholdSignature ts)
+      Nullivance.Generative.GenState.Quasivant
+'Nullivance.Recognition.finite_positive_thresholds_not_recognizable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.Recognition.guardedCycles_result (g h : Nullivance.Recognition.ResidueCounter) :
+  (Nullivance.Recognition.compareGuardedCycles g h).1 = Nullivance.Recognition.compareResidueTraces g h
+'Nullivance.Recognition.guardedCycles_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.historyFeasible_iff_exists (rs : List Nullivance.Recognition.ProbeObservation) :
+  Nullivance.Recognition.historyFeasible rs = true ↔ ∃ s, Nullivance.Recognition.HistoryFits rs s
+'Nullivance.Recognition.historyFeasible_iff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.importTrustedCounted_spec (r : Nullivance.Recognition.ProbeStream)
+  (c : Nullivance.Recognition.SearchCursor) :
+  Nullivance.Recognition.importTrustedCounted r c = (Nullivance.Recognition.importTrusted r c, 8 * c.next, 1)
+'Nullivance.Recognition.importTrustedCounted_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.importTrusted_isSome (r : Nullivance.Recognition.ProbeStream)
+  (c : Nullivance.Recognition.SearchCursor) :
+  (Nullivance.Recognition.importTrusted r c).isSome = true ↔ Nullivance.Recognition.CursorMatches r c
+'Nullivance.Recognition.importTrusted_isSome' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.importTrusted_output (r : Nullivance.Recognition.ProbeStream)
+  (c : Nullivance.Recognition.SearchCursor) (t : Nullivance.Recognition.TrustedCursor r)
+  (h : Nullivance.Recognition.importTrusted r c = some t) : t.cursor = c ∧ Nullivance.Recognition.CursorMatches r c
+'Nullivance.Recognition.importTrusted_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.joint_neutrality_refutation_regression :
+  Nullivance.Recognition.classifyHistory [Nullivance.Recognition.neutralizingProbeLeft] =
+      Nullivance.Recognition.ProbeVerdict.undetermined ∧
+    Nullivance.Recognition.classifyHistory [Nullivance.Recognition.neutralizingProbeRight] =
+        Nullivance.Recognition.ProbeVerdict.undetermined ∧
+      Nullivance.Recognition.classifyHistory
+          [Nullivance.Recognition.neutralizingProbeLeft, Nullivance.Recognition.neutralizingProbeRight] =
+        Nullivance.Recognition.ProbeVerdict.refuted
+'Nullivance.Recognition.joint_neutrality_refutation_regression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.Recognition.no_bootSummary_history_inverse :
+  ¬∃ decode,
+      ∀ (xs : List Nullivance.Recognition.ProbeObservation), decode (Nullivance.Recognition.bootSummaryOf xs) = xs
+'Nullivance.Recognition.no_bootSummary_history_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.no_finite_negative_periodic_recognizer :
+  ¬∃ p,
+      ∀ (g : Nullivance.Recognition.ResidueCounter),
+        (∃ fuel,
+            Nullivance.Recognition.runContactQueries p (Nullivance.Recognition.periodicContactStream g) [] fuel =
+              some false) ↔
+          ¬Nullivance.Recognition.EventuallyHalfReady (Nullivance.Recognition.periodicContactStream g)
+'Nullivance.Recognition.no_finite_negative_periodic_recognizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.Recognition.noisy_contact_regression :
+  have a := (1 / 4, (3 / 4, 0), 0, 0);
+  Nullivance.Recognition.intensityFloor a = 1 / 2 ∧
+    Nullivance.Recognition.intensityCertificateStatus [a] (1 / 2) = Nullivance.Recognition.ThresholdCertificate.above ∧
+      Nullivance.Recognition.findResolvedPrefix (fun x => a) [1 / 2] 0 2 = some 1
+'Nullivance.Recognition.noisy_contact_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.periodicQuery_admissible_collision (p : Nullivance.Recognition.ContactStrategy) (fuel : ℕ)
+  (hn :
+    Nullivance.Recognition.runContactQueries p
+        (Nullivance.Recognition.periodicContactStream Nullivance.Recognition.silentPeriodicCounter) [] fuel =
+      some false) :
+  ∃ g s,
+    Nullivance.Recognition.StreamFits
+        (Nullivance.Recognition.periodicContactStream Nullivance.Recognition.silentPeriodicCounter) s ∧
+      Nullivance.Recognition.StreamFits (Nullivance.Recognition.periodicContactStream g) s ∧
+        max s.pos.α s.neg.α = ↑(1 / 2) ∧
+          Nullivance.Recognition.PrecisionDelivery
+              (Nullivance.Recognition.periodicContactStream Nullivance.Recognition.silentPeriodicCounter)
+              Nullivance.Recognition.reciprocalPrecisionIndex ∧
+            Nullivance.Recognition.PrecisionDelivery (Nullivance.Recognition.periodicContactStream g)
+                Nullivance.Recognition.reciprocalPrecisionIndex ∧
+              Nullivance.Recognition.EventuallyHalfReady (Nullivance.Recognition.periodicContactStream g) ∧
+                Nullivance.Recognition.runContactQueries p (Nullivance.Recognition.periodicContactStream g) [] fuel =
+                  some false
+'Nullivance.Recognition.periodicQuery_admissible_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.preparedCycleWork_log_bound (g h : Nullivance.Recognition.ResidueCounter) :
+  Nullivance.Recognition.preparedCycleWork g h ≤
+    2 * Nullivance.Recognition.cycleSetupLogSum g h + 13 + 2 * Nullivance.Recognition.residueCycleHorizon g h
+'Nullivance.Recognition.preparedCycleWork_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.recognizable_iff_fiber_constant.{u, v} {S : Type u} {O : Type v} (observe : S → O)
+  (P : S → Prop) : Nullivance.Recognition.Recognizable observe P ↔ ∀ (s t : S), observe s = observe t → (P s ↔ P t)
+'Nullivance.Recognition.recognizable_iff_fiber_constant' depends on axioms: [propext]
+Nullivance.Recognition.recognizable_of_postprocess.{u, v, w} {S : Type u} {O : Type v} {R : Type w} (observe : S → O)
+  (process : O → R) (P : S → Prop) (hr : Nullivance.Recognition.Recognizable (process ∘ observe) P) :
+  Nullivance.Recognition.Recognizable observe P
+'Nullivance.Recognition.recognizable_of_postprocess' does not depend on any axioms
+Nullivance.Recognition.recognizable_tests_iff_separates.{u, v, w} {S : Type u} {O : Type v} {E : Type w}
+  (test : E → S → O) (P : S → Prop) :
+  Nullivance.Recognition.Recognizable (fun s e => test e s) P ↔ ∀ (s t : S), ¬(P s ↔ P t) → ∃ e, test e s ≠ test e t
+'Nullivance.Recognition.recognizable_tests_iff_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.restoreActiveEnvelopeCounted_success (r : Nullivance.Recognition.ProbeStream) (maxBytes : ℕ)
+  (bytes : ByteArray) (restored : Nullivance.Recognition.TrustedSession r)
+  (h : (Nullivance.Recognition.restoreActiveEnvelopeCounted r maxBytes bytes).1 = some restored) :
+  ∃ payload c,
+    Nullivance.Recognition.unwrapCheckpointBytes maxBytes bytes = some payload ∧
+      payload = Nullivance.Recognition.encodeCursorBytes c ∧ Nullivance.Recognition.CursorMatches r c
+'Nullivance.Recognition.restoreActiveEnvelopeCounted_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.scanObservedContactCounted_boundary (r : Nullivance.Recognition.ProbeStream)
+  (s : Nullivance.Generative.GenState Nullivance.Recognition.scalarProbeFrame)
+  (hs : Nullivance.Recognition.StreamFits r s) (τ : ℚ) (ht : 0 < τ) (he : max s.pos.α s.neg.α = ↑τ) (B : ℕ)
+  (hb : Nullivance.Recognition.ContactPeriodBound r τ B) :
+  ((Nullivance.Recognition.scanObservedContactCounted r τ B).1 = none ↔
+      ¬∃ fuel n, Nullivance.Recognition.findResolvedPrefix r [τ] 0 fuel = some n) ∧
+    (Nullivance.Recognition.scanObservedContactCounted r τ B).2.1 ≤ B ∧
+      (Nullivance.Recognition.scanObservedContactCounted r τ B).2.2 ≤ B
+'Nullivance.Recognition.scanObservedContactCounted_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.scanObservedContactCounted_exact (r : Nullivance.Recognition.ProbeStream) (τ : ℚ) (B : ℕ) :
+  (Nullivance.Recognition.scanObservedContactCounted r τ B).1 = Nullivance.Recognition.scanObservedContact r τ B ∧
+    (Nullivance.Recognition.scanObservedContactCounted r τ B).2 =
+      match Nullivance.Recognition.scanObservedContact r τ B with
+      | none => (B, B)
+      | some k => (k + 1, k)
+'Nullivance.Recognition.scanObservedContactCounted_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.scanObservedContact_boundary (r : Nullivance.Recognition.ProbeStream)
+  (s : Nullivance.Generative.GenState Nullivance.Recognition.scalarProbeFrame)
+  (hs : Nullivance.Recognition.StreamFits r s) (τ : ℚ) (ht : 0 < τ) (he : max s.pos.α s.neg.α = ↑τ) (B : ℕ)
+  (hb : Nullivance.Recognition.ContactPeriodBound r τ B) :
+  Nullivance.Recognition.scanObservedContact r τ B = none ↔
+    ¬∃ fuel n, Nullivance.Recognition.findResolvedPrefix r [τ] 0 fuel = some n
+'Nullivance.Recognition.scanObservedContact_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.scanObservedContact_cutoff_sharp (N : ℕ) :
+  have r := Nullivance.Recognition.periodicContactStream (Nullivance.Recognition.latePeriodicCounter N);
+  Nullivance.Recognition.ContactPeriodBound r (1 / 2) (N + 1) ∧
+    Nullivance.Recognition.scanObservedContact r (1 / 2) N = none ∧
+      Nullivance.Recognition.scanObservedContact r (1 / 2) (N + 1) = some N ∧
+        (Nullivance.Recognition.scanObservedContactCounted r (1 / 2) (N + 1)).2 = (N + 1, N)
+'Nullivance.Recognition.scanObservedContact_cutoff_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.scanObservedContact_first_prefix (r : Nullivance.Recognition.ProbeStream)
+  (s : Nullivance.Generative.GenState Nullivance.Recognition.scalarProbeFrame)
+  (hs : Nullivance.Recognition.StreamFits r s) (τ : ℚ) (ht : 0 < τ) (he : max s.pos.α s.neg.α = ↑τ) (B k : ℕ)
+  (hk : Nullivance.Recognition.scanObservedContact r τ B = some k) :
+  Nullivance.Recognition.findResolvedPrefix r [τ] 0 (B + 1) = some (k + 1)
+'Nullivance.Recognition.scanObservedContact_first_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.scanObservedContact_permanent (r : Nullivance.Recognition.ProbeStream) (τ : ℚ) (B : ℕ)
+  (hb : Nullivance.Recognition.ContactPeriodBound r τ B) :
+  Nullivance.Recognition.scanObservedContact r τ B = none ↔ ¬∃ n, Nullivance.Recognition.intensityFloor (r n) = τ
+'Nullivance.Recognition.scanObservedContact_permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.scanObservedContact_some (r : Nullivance.Recognition.ProbeStream) (τ : ℚ) (B k : ℕ) :
+  Nullivance.Recognition.scanObservedContact r τ B = some k ↔
+    k < B ∧ Nullivance.Recognition.intensityFloor (r k) = τ ∧ ∀ i < k, Nullivance.Recognition.intensityFloor (r i) ≠ τ
+'Nullivance.Recognition.scanObservedContact_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.separated_stream_adaptive_resolution (r : Nullivance.Recognition.ProbeStream) (q : ℚ → ℕ)
+  (hq : Nullivance.Recognition.PrecisionDelivery r q)
+  (s : Nullivance.Generative.GenState Nullivance.Recognition.scalarProbeFrame)
+  (hs : Nullivance.Recognition.StreamFits r s) (ts : List ℚ) (ht : ∀ τ ∈ ts, 0 < τ ∧ max s.pos.α s.neg.α ≠ ↑τ) :
+  ∃ D, ∀ (fuel : ℕ), D < fuel → ∃ n, Nullivance.Recognition.findResolvedPrefix r ts 0 fuel = some n ∧ n ≤ D
+'Nullivance.Recognition.separated_stream_adaptive_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.stable_evolution_indistinguishable.{u, v} {S : Type u} {O : Type v} (observe : S → O)
+  (step : S → S) (hs : Nullivance.Recognition.ObservationStable observe step) (s t : S) (he : observe s = observe t)
+  (n : ℕ) : observe (Nullivance.Recognition.evolve step n s) = observe (Nullivance.Recognition.evolve step n t)
+'Nullivance.Recognition.stable_evolution_indistinguishable' does not depend on any axioms
+Nullivance.Recognition.stream_exists_iff_all_prefixes_feasible (r : Nullivance.Recognition.ProbeStream) :
+  (∃ s, Nullivance.Recognition.StreamFits r s) ↔
+    ∀ (N : ℕ), Nullivance.Recognition.historyFeasible (Nullivance.Recognition.probePrefix r N) = true
+'Nullivance.Recognition.stream_exists_iff_all_prefixes_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.Recognition.stream_exists_iff_pairwise_feasible (r : Nullivance.Recognition.ProbeStream) :
+  (∃ s, Nullivance.Recognition.StreamFits r s) ↔ ∀ (m n : ℕ), Nullivance.Recognition.historyFeasible [r m, r n] = true
+'Nullivance.Recognition.stream_exists_iff_pairwise_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.stream_infeasible_iff_two_observation_certificate (r : Nullivance.Recognition.ProbeStream) :
+  (¬∃ s, Nullivance.Recognition.StreamFits r s) ↔
+    ∃ m n, Nullivance.Recognition.classifyHistory [r m, r n] = Nullivance.Recognition.ProbeVerdict.invalid
+'Nullivance.Recognition.stream_infeasible_iff_two_observation_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.Recognition.summarizeProbes_exact (rs : List Nullivance.Recognition.ProbeObservation)
+  (s : Nullivance.Generative.GenState Nullivance.Recognition.scalarProbeFrame) :
+  Nullivance.Recognition.InProbeBox (Nullivance.Recognition.summarizeProbes rs) s ↔
+    Nullivance.Recognition.HistoryFits rs s
+'Nullivance.Recognition.summarizeProbes_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.truthSupport_known_of_adequate.{u, v} {S : Type u} {O : Type v} (observe : S → O)
+  (report : S → Nullivance.Semantics.V4) (P : S → Prop) (s : S) (hsupport : (report s).t = true)
+  (hstable : ∀ (t : S), observe t = observe s → report t = report s)
+  (hadequate : ∀ (t : S), (report t).t = true → P t) : Nullivance.Recognition.Known observe P s
+'Nullivance.Recognition.truthSupport_known_of_adequate' does not depend on any axioms
+Nullivance.Recognition.two_observation_bound_is_sharp :
+  ∃ a b,
+    Nullivance.Recognition.historyFeasible [a] = true ∧
+      Nullivance.Recognition.historyFeasible [b] = true ∧
+        Nullivance.Recognition.classifyHistory [a, b] = Nullivance.Recognition.ProbeVerdict.invalid
+'Nullivance.Recognition.two_observation_bound_is_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

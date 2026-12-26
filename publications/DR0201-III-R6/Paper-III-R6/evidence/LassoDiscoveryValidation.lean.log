@@ -1,0 +1,17 @@
+'Nullivance.Recognition.orbitReturn_state' does not depend on any axioms
+'Nullivance.Recognition.discoverOrbitLasso_eq_scan' depends on axioms: [propext]
+'Nullivance.Recognition.discoverOrbitLasso_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.discoverOrbitLasso_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.discoveredLasso_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.discoverOrbitLasso_complete_of_lasso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.discoverOrbitLasso_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.discoverOrbitLasso_finite_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.discoverOrbitLasso_cost_exact' depends on axioms: [propext]
+'Nullivance.Recognition.discoverOrbitLasso_cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.discoverAndScanContact_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.discoverAndScanContact_finite_negative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.discoveredLasso_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.lasso_discovery_regression' does not depend on any axioms
+'Nullivance.Recognition.lasso_discovery_infinite_failure' depends on axioms: [propext, Classical.choice, Quot.sound]

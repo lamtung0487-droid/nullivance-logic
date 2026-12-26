@@ -1,0 +1,97 @@
+Nullivance.Recognition.Destructive.branch_iff {S A Y : Type} (M : Device S A Y) (P : S → Prop) {B : Belief S} {k : ℕ}
+  {a : A} {c : Y → Policy A Y k} : Safe M P B (Policy.ask a c) ↔ ∀ (y : Y), Safe M P (after M B a y) (c y)
+'Nullivance.Recognition.Destructive.branch_iff' does not depend on any axioms
+Nullivance.Recognition.Destructive.win_iff {S A Y : Type} (M : Device S A Y) (P : S → Prop) (B : Belief S) (k : ℕ) :
+  Win M P B k ↔ ∃ t, Safe M P B t
+'Nullivance.Recognition.Destructive.win_iff' depends on axioms: [propext, Classical.choice]
+Nullivance.Recognition.Destructive.lose_iff {S A Y : Type} (M : Device S A Y) (P : S → Prop) (B : Belief S) (k : ℕ) :
+  Lose M P B k ↔ ¬Win M P B k
+'Nullivance.Recognition.Destructive.lose_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.loss_feasible {S A Y : Type} (M : Device S A Y) (P : S → Prop) {B : Belief S} {k : ℕ}
+  (h : Lose M P B k) : ∃ x s, B x s
+'Nullivance.Recognition.Destructive.loss_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.honest {S : Type} (P : S → Prop) {B : Belief S} {b : Bool} (h : ∃ x s, B x s)
+  (u : Uniform P B b) : ¬Uniform P B !b
+'Nullivance.Recognition.Destructive.honest' depends on axioms: [propext]
+Nullivance.Recognition.Destructive.incompatible {S A Y : Type} (M : Device S A Y) {k : ℕ} (t : Policy A Y k) (s : S) :
+  ¬(Correct M t s True ∧ Correct M t s False)
+'Nullivance.Recognition.Destructive.incompatible' does not depend on any axioms
+Nullivance.Recognition.Destructive.Alpha.signal_eq (s : State) :
+  signal s Test.tag = (Nullivance.Recognition.structureProbe s.pos).eff ∧
+    signal s Test.power = (Nullivance.Recognition.intensityProbe s.neg).eff ∧
+      signal s Test.shape = (Nullivance.Recognition.structureProbe s.neg).eff
+'Nullivance.Recognition.Destructive.Alpha.signal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.scalarQ (s : State) :
+  Q s ↔ (s.pos.α = 0 ∧ θ s.pos ≠ 1 / 2) ∧ s.neg.α = 0 ∧ θ s.neg ≠ 1 / 2
+'Nullivance.Recognition.Destructive.Alpha.scalarQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.strategy_wins (r : Setting) (gap : 2 * r.ε < r.δ) (k : ℕ) :
+  Wins r (strategy r k)
+'Nullivance.Recognition.Destructive.Alpha.strategy_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.pair_split (r : Setting) {k : ℕ} {t : Policy Test ℝ k} {c a b : Side}
+  (h : Wins r t) (ha : domain r { pos := c, neg := a } ∧ Q { pos := c, neg := a })
+  (hb : domain r { pos := c, neg := b } ∧ ¬Q { pos := c, neg := b }) : Split r t c a b
+'Nullivance.Recognition.Destructive.Alpha.pair_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.exact_allowed (r : Setting) (s : State) (a : Test) :
+  (meter r).allows s a (signal s a)
+'Nullivance.Recognition.Destructive.Alpha.exact_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.tag_split (r : Setting) {k : ℕ} {t : ℝ → Policy Test ℝ k} {c a b : Side}
+  (h : Split r (Policy.ask Test.tag t) c a b) : Split r (t (θ c)) spent a b
+'Nullivance.Recognition.Destructive.Alpha.tag_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.required (r : Setting) {k : ℕ} {t : ℝ → Policy Test ℝ k} {c a b : Side}
+  {q : Test} (hq : q ≠ Test.tag) (h : Split r (Policy.ask q t) c a b) :
+  2 * r.ε < |signal { pos := c, neg := a } q - signal { pos := c, neg := b } q|
+'Nullivance.Recognition.Destructive.Alpha.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.leaf_false (r : Setting) {k : ℕ} {d : Bool} {c a b : Side} :
+  ¬Split r (Policy.stop d) c a b
+'Nullivance.Recognition.Destructive.Alpha.leaf_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.fixed_requires (r : Setting) {k : ℕ} {l : List Test} {t : Policy Test ℝ k}
+  {c a b : Side} (f : Follows l t) (h : Split r t c a b) :
+  firstTest l = some Test.power ∧ 2 * r.ε < |a.α - b.α| ∨ firstTest l = some Test.shape ∧ 2 * r.ε < |θ a - θ b|
+'Nullivance.Recognition.Destructive.Alpha.fixed_requires' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.adaptive_requires (r : Setting) {k : ℕ} {t : Policy Test ℝ k} {c a b : Side}
+  (h : Split r t c a b) : 2 * r.ε < |a.α - b.α| ∨ 2 * r.ε < |θ a - θ b|
+'Nullivance.Recognition.Destructive.Alpha.adaptive_requires' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.witnesses (r : Setting) {k : ℕ} {t : Policy Test ℝ k} (h : Wins r t) :
+  Split r t leftTag leftTag live ∧ Split r t rightTag (edge r) spent
+'Nullivance.Recognition.Destructive.Alpha.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.no_fixed (r : Setting) {k : ℕ} {t : Policy Test ℝ k} (l : List Test)
+  (f : Follows l t) : ¬Wins r t
+'Nullivance.Recognition.Destructive.Alpha.no_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.budget_necessary (r : Setting) {k : ℕ} {t : Policy Test ℝ k} (h : Wins r t) :
+  2 ≤ k
+'Nullivance.Recognition.Destructive.Alpha.budget_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.gap_necessary (r : Setting) {k : ℕ} {t : Policy Test ℝ k} (h : Wins r t) :
+  2 * r.ε < r.δ
+'Nullivance.Recognition.Destructive.Alpha.gap_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.exact_budget (r : Setting) (k : ℕ) : (∃ t, Wins r t) ↔ 2 ≤ k ∧ 2 * r.ε < r.δ
+'Nullivance.Recognition.Destructive.Alpha.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.blocked (r : Setting) {k : ℕ} (t : Policy Test ℝ k) (c : Side)
+  (hl : Split r t c leftTag live) (hh : Split r t c (edge r) spent) : False
+'Nullivance.Recognition.Destructive.Alpha.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.unrestricted (r : Setting) (k : ℕ) :
+  ¬∃ t, Safe (meter r) Q (start fun x => True) t
+'Nullivance.Recognition.Destructive.Alpha.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.finish_ok (r : Setting) {p : Prop} {k : ℕ} {t : Policy Test ℝ k} {x : Side}
+  {y : ℝ} (h : Correct (meter r) t { pos := x, neg := spent } p) (hy : |y - θ x| ≤ r.ε) : finish t y = true ↔ p
+'Nullivance.Recognition.Destructive.Alpha.finish_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.reduce_ok (r : Setting) {p : Prop} {k : ℕ} {t : Policy Test ℝ k} {x u : Side}
+  {y z : ℝ} (h : Correct (meter r) t { pos := x, neg := u } p) (hy : |y - θ x| ≤ r.ε)
+  (hz : (meter r).allows { pos := spent, neg := u } (second (reduce t y).1) z) : (reduce t y).2 z = true ↔ p
+'Nullivance.Recognition.Destructive.Alpha.reduce_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.compress_safe (r : Setting) {P : State → Prop} {B : Belief State} {k : ℕ}
+  {t : Policy Test ℝ k} (h : Safe (meter r) P B t) : Safe (meter r) P B (compress t)
+'Nullivance.Recognition.Destructive.Alpha.compress_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.separator_iff (r : Setting) (P : State → Prop) (B : Belief State) :
+  (∃ k, Win (meter r) P B k) ↔ Separates r P B
+'Nullivance.Recognition.Destructive.Alpha.separator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.rational_correct (r : Setting) (δ y z : ℚ) (hd : ↑δ = r.δ)
+  (gap : 2 * r.ε < r.δ) (s : State) (hs : domain r s) (hy : (meter r).allows s Test.tag ↑y)
+  (hz : (meter r).allows (erase s Test.tag) (choose y) ↑z) : answer δ y z = true ↔ Q s
+'Nullivance.Recognition.Destructive.Alpha.rational_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.check_invalid (k : ℕ) (δ ε : ℚ) :
+  check k δ ε = none ↔ ¬(0 < δ ∧ δ ≤ 1 / 2 ∧ 0 ≤ ε)
+'Nullivance.Recognition.Destructive.Alpha.check_invalid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.check_exact (k : ℕ) (δ ε : ℚ) (hd : 0 < δ) (hb : δ ≤ 1 / 2) (he : 0 ≤ ε) :
+  have r := { δ := ↑δ, ε := ↑ε, pos := ⋯, bound := ⋯, noise := ⋯ };
+  ∀ (b : Bool), check k δ ε = some b ↔ (b = true ↔ ∃ t, Wins r t)
+'Nullivance.Recognition.Destructive.Alpha.check_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

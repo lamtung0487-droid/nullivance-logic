@@ -1,0 +1,5 @@
+'Nullivance.Recognition.fusedDigits_eager' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.fusedDigits_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.fusedDigits_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.fusedDigits_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.fusedDigits_regression' depends on axioms: [propext, Quot.sound]

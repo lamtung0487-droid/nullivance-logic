@@ -1,0 +1,7 @@
+'Nullivance.Recognition.selectCoordinateDigits_exact' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.markedDigitRow_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.markedDigitRun_observations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.markedDigitRun_account' depends on axioms: [propext]
+'Nullivance.Recognition.markedDigitRun_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.markedDigitRun_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.markedDigits_regression' depends on axioms: [propext, Quot.sound]

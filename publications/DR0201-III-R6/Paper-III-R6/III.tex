@@ -1,0 +1,1224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=28mm]{geometry}
+\usepackage{xurl,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdfauthor={Trinh Tung Lam}}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{central}{Main Theorem}
+\newtheorem*{criterion}{Search Criterion}
+
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\code}[1]{\textcolor{sea}{\nolinkurl{#1}}}
+\newcommand{\source}{\href{https://github.com/lamtung0487-droid/nullivance-logic/tree/55bc55003e7e7aa652fbe6ceb21f2c67f5b55e1a}{Nullivance Lean 4 repository}}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}{\mathbb N}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\author{Trinh Tung Lam}
+\setlength{\emergencystretch}{2em}
+
+\title{\bfseries When Can Short Certificates Be Found?\\Threshold Search in the $\alpha/\Theta$ Model}
+\date{Nullivance $\cdot$ Paper III \quad 26 December 2026 \quad Prepublication draft R6}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can short evidence for every answer guarantee a single procedure that
+finds such evidence? We study a latent property of two intensity--structure
+pairs. After a fixed acquisition, the observer can ask only whether
+one stored coordinate meets a chosen real threshold. Errors range over
+a closed box. At error radius $1/10$ we construct a family indexed by
+a set $E$ on an open line segment. Every feasible report has a certificate
+using two single-coordinate bits. A deterministic comparison procedure
+terminates correctly on every feasible report exactly when $E$ is
+countable; a common finite menu suffices exactly when $E$ is finite.
+We identify its least set of cuts, prove when an explicit paired search
+succeeds, and verify a bounded routine returning the first witness.
+Countability allows a mathematical schedule, not necessarily a computable
+one. A rectangle argument explains the countability obstruction.
+With fast rational approximations instead of exact comparisons, even
+positive verification fails for every nonempty $E$. Lean~4 checks
+the model-specific criteria and the finite-prefix obstruction.
+\end{abstract}
+
+\section{Having a certificate and finding it}
+Imagine the two readings $u=.23$ and $v=.27$. A reviewer who already
+knows them can propose two tests: is $u\ge .23$ and is $v\ge .27$?
+Two yes answers certify $u+v\ge .50$. A device that sees only
+comparison bits must choose thresholds without first seeing the real
+values. If equality is possible, even a dense list of candidate cuts
+can miss the particular pair that certifies it.
+
+We ask three different questions. Does a finite witness exist for each
+input? Can one procedure find a witness after finitely many questions
+on each input? Can all inputs be handled by one finite list of questions
+fixed in advance? The last implies the second and the second the first.
+The Main Theorem in Section~9 separates both implications within
+one family. In symbols, let $F(y,D)$ mean that the comparisons in
+$D$ force the label of a feasible report $y$. All menus below are finite:
+\[
+\begin{array}{rcl}
+\text{one fixed menu}&:&\exists D\ \forall y\ F(y,D),\\
+\text{one search schedule}&:&\exists (D_n)_{n\in\N}\ \forall y\ \exists n\ F(y,D_n),\\
+\text{local evidence}&:&\forall y\ \exists D\ F(y,D).
+\end{array}
+\]
+Here $y$ ranges only over feasible reports. The middle line is
+equivalent to pointwise termination in our mathematical comparison
+model by Theorem~\ref{thm:seq}. The property really is a hidden-state label; the test on
+the sum is a derived characterization, not an extra sensor. Sections
+2--8 explain why the same separations cannot both occur on the full
+product domain. Section~9 gives the general comparison model and its
+application to certificate search. Sections 10--11 isolate the role of
+the comparator and noise radius.
+
+The separation depends on the input interface, not just on the
+predicate. The family is deliberately constructed: the state prior
+encodes a distinction between a boundary and its interior. Once the
+sum rule has been proved, the search arguments apply to the resulting
+promise on reports without any further dynamics of $\alpha$ or $\Theta$.
+We do not claim a generic advantage of this logic over Boolean computation.
+
+Suppose a readout is the product of an intensity and a response to
+structure. Zero intensity masks every structure. The distinction between
+a neutral and a nonneutral structure can still matter to a subsequent probe.
+This is a question about a stipulated state space. Silence by itself is
+not evidence for the existence of a hidden message.
+
+Let $O:S\to Y$ be a measurement and $P$ a predicate. By recognition we
+mean existence of a predicate $D$ with $P(s)\leftrightarrow D(O(s))$ for
+every $s$. Equivalently $P$ is constant on every fibre: necessity follows
+by substitution; conversely take $D(y)$ to mean that some state in the
+fibre satisfies $P$. Feasibility must be established separately. An impossible input is neither a positive nor a
+negative observation. On a feasible but mixed fibre one cannot conclude
+either way. Existence of $D$ here implies neither continuity nor a finite
+implementation.
+
+\section{Passive data}
+Fix a positive dimension $d$, $X=[0,1]^d$, neutral vector $e=(1/2,\ldots,1/2)$
+and $\Phi:X\to[0,1]$ with $\Phi(e)=1$ and $\Phi(1-x)=\Phi(x)$.
+In Lean the function is total on real vectors with the bounds required
+on the cube. Each side $c=(\alpha,x)$ has $\alpha\in[0,1]$ and
+$h(c)=\alpha\Phi(x)$. A state consists of two sides $s=(c_+,c_-)$, initially unrestricted.
+Write
+\[
+ I(s)=(h(c_+),h(c_-)),\quad Q(s)=
+ \bigwedge_{j\in\{+,-\}}(\alpha_j=0\ \land\ x_j\ne e).
+\]
+The intensities and structures are latent parameters, not four truth
+channels. Assign one state freely to each atom indexed by $\N$. Every
+valuation in the square arises: choose neutral structures and the desired
+intensities. The projection adds a possible explanation of the readings,
+not a new restriction on propositional valuations.
+
+At cut $r\in(0,1]$ record membership in $[r,1]$ separately for the two
+coordinates of a formula, and also their complements. Negation swaps
+channels, conjunction takes $(\min,\max)$, disjunction $(\max,\min)$ and
+consensus $(\min,\min)$. The passive profile contains these answers for
+all finite formulas and all cuts from $D\subseteq(0,1]$.
+
+\begin{theorem}[What cuts recover]
+Profiles coincide precisely when every atomic coordinate gives the same
+bit at every tested cut. Profiles determine all bounded valuations iff
+for every $0\le x<y\le1$ there is $r\in D$ with $x<r\le y$.
+Nevertheless, for every $D$ no feasible profile certifies $Q$ at any
+fixed atom on the free domain.
+\end{theorem}
+\begin{proof}
+The forward implication uses the atom itself. For the reverse, every cut
+commutes with binary minimum and maximum and with swapping. Induction
+gives all formula answers. The stated separation condition distinguishes
+any unequal coordinate. If it fails, use $x,y$ in just that coordinate
+and keep all others equal. The two atomic profiles coincide.
+
+For the last assertion, $Q$ implies $I=(0,0)$. If the profile at the
+chosen atom differs from the zero profile it therefore refutes $Q$.
+Otherwise replace that atom alone by two zero-intensity sides, either
+both with structure $0$ or both with structure $e$. These give opposite
+labels and identical data, leaving every other atom unchanged. This step
+uses independence across atoms; coupled priors need not admit either
+replacement.
+\end{proof}
+A finite cut set fails by taking $x=0$ and $y$ below its least positive
+member (any $y>0$ if empty). All rational cuts in $(0,1]$ suffice by
+density. Recovering a real from the entire profile is not a finite
+stopping result. Even an exact view of $I$ leaves the last ambiguity.
+
+\section{A protocol with access to copies}
+Use two fresh copies of the same input. On one, neutralize structure
+without changing intensity. On the other, set intensity to one and halve
+each structural coordinate. Both transformations stay in the cube.
+Reading the products gives, on each side,
+\[
+  R(c)=(\alpha,g(x)),\qquad g(x)=\Phi(x/2).
+\]
+The two experiments can read both sides. These are two intervention
+types, not a lower bound on the number of scalar queries. Composing the
+second transformation after the first on the same copy would measure
+$g(e)$ regardless of the original structure.
+
+\begin{theorem}[One fibre versus all fibres]
+The paired response $(R(c_+),R(c_-))$ recognizes $Q$ iff
+$g^{-1}(g(e))=\{e\}$ in $X$. It identifies the entire state iff $g$ is
+injective on $X$.
+\end{theorem}
+\begin{proof}
+With a singleton fibre, test zero intensity and inequality to $g(e)$ on
+each side. Conversely if $g(x)=g(e)$ with $x\ne e$, take zero intensity
+and duplicate $x$ on the two sides; replacing both by $e$ reverses the
+answer with no change in readings. If $g$ is injective, equality of
+readings identifies both structures as well as the intensities.
+Conversely duplicate any two structures with equal response in two
+zero-intensity states and apply full identification.
+\end{proof}
+
+For $d=1$ put $f(x)=1-2|x-1/2|$. Three admissible frames illustrate
+the distinction; each is symmetric, has range in the unit interval and
+takes value one at $1/2$. Since $f(x/2)=x$ on the interval, their
+responses follow by substitution.
+\begin{center}
+\begin{tabular}{llll}\toprule
+$\Phi(x)$ & $g(x)$ & $Q$ & full state\\\midrule
+$1$ & $1$ & no & no\\
+$|2 f(x)-1|$ & $|2x-1|$ & yes & no\\
+$f(x)$ & $x$ & yes & yes\\\bottomrule
+\end{tabular}
+\end{center}
+In the middle row the neutral response is zero and occurs nowhere else,
+but $0$ and $1$ both respond with one. Conversely, a simulated intervention
+computed only from $I$ would be constant on each passive fibre. It cannot
+reproduce a $Q$-recognizing response on this domain. The gain comes from
+a changed observation interface, not from a stronger connective.
+
+\section{Closed measurement error}
+Let $O:S\to\rr^J$. Every vector $y$ satisfying
+$|y_i-O_i(s)|\le\eps$ for every $i$ is possible, with $\eps\ge0$.
+A robust decoder must return the original label for every such $y$.
+\begin{theorem}[Separation]
+A robust decoder exists iff
+\[
+ \forall s,t\quad P(s)\land\neg P(t)\Longrightarrow
+ \exists i\in J:\quad |O_i(s)-O_i(t)|>2\eps.
+\]
+\end{theorem}
+\begin{proof}
+If no such coordinate exists for one opposite pair, the coordinatewise
+midpoint is a common report. Conversely, accept a report when it lies
+within the bounds of some positive state. A negative state producing
+that report would contradict the triangle inequality on the separating
+coordinate. No common coordinate or uniform excess above $2\eps$ is
+assumed for all pairs.
+\end{proof}
+Set $O$ to the four entries of the paired response. On the free domain
+choose a nonneutral structure on both sides and compare zero intensity
+to $\min(\eps,1)$ on both sides. For every $\eps>0$ these opposite
+states have intersecting error boxes. Thus even an injective exact
+response does not suffice.
+
+A sufficient restricted prior imposes on each side
+\[
+ \alpha\ne0\Rightarrow\alpha>2\eps,\qquad
+ x\ne e\Rightarrow |g(x)-g(e)|>2\eps .
+\]
+A negative state has a side with nonzero intensity or neutral structure.
+Compare that side with a positive state: in the first case intensity
+separates; otherwise structure does. This is not necessary for arbitrary
+correlated priors. For instance, at $\eps=1/10$ in the identity-response
+frame use two states only: both sides $(0,0)$ versus both sides
+$(1/10,1)$. Structural readings separate, but the second state's
+intensity violates the margin.
+
+\section{Retaining threshold bits instead of real reports}
+Theorem 3 assumes that the decoder sees each noisy number. Suppose instead
+that every coordinate is compared to the same menu $D\subseteq\rr$.
+For the \emph{same} report $y$ we receive
+\[
+ B_D(y)_{i,r}=\mathbf 1\{r\le y_i\},\qquad (i,r)\in J\times D .
+\]
+The adversary chooses the whole error vector once. A decoder is a function
+of this array alone, and must be correct on every possible report.
+These bits describe probe outputs, not formulas of the passive logic.
+For ordered levels $x\le z$, put
+$H_\eps(x,z)=(x+\eps,z-\eps]$, empty if the endpoints meet or cross.
+
+\begin{theorem}[Interval criterion]\label{thm:hit}
+On any state domain and for any $D$, decoding is possible exactly when
+each $s,t$ with $P(s)$ and $\neg P(t)$ has a coordinate $i$ such that
+\[
+ D\cap H_\eps\big(\min(O_i(s),O_i(t)),\max(O_i(s),O_i(t))\big)\ne\varnothing .
+\]
+\end{theorem}
+\begin{proof}
+A hit separates every allowable report of the lower level (bit zero)
+from every report of the higher (bit one). Thus the sets of arrays
+produced by opposite labels are disjoint. Accept just those arrays
+produced by at least one positive state.
+
+Conversely, suppose some opposite pair has no hit anywhere. Work in
+each coordinate, writing its two ordered levels as $x\le z$. When
+$z-x\le2\eps$, choose their common midpoint for both reports. Otherwise
+choose $x+\eps$ and $z-\eps$ respectively. A bit differs on these
+two facing endpoints exactly at a hit, so every bit agrees. Assign these
+values back to the respective states. The full-box assumption makes
+both assembled vectors admissible, contradicting decoding.
+\end{proof}
+The left endpoint fails because both readings can pass the test there.
+The right endpoint works because equality passes. With $D=\rr$ the
+criterion reduces to Theorem 3. On bounded signals in $[0,1]$, any
+useful hit already lies in $(0,1]$, even though reports may exceed the
+unit interval. For a finite prior, one hit per opposite pair suffices
+whenever real decoding works. This argument gives no finite bound
+independent of the prior size for general observations.
+
+\paragraph{Limits of the noise model.}
+If the errors must be identical on two coordinates, the converse can
+fail. Take centres $(0,0)$ and $(0,1/5)$ and $\eps=1/10$. The difference
+of the readings recovers the label under common additive error, even
+though neither coordinate admits a hit. All real cuts recover both
+numbers, so the same example applies to the converse with $D=\rr$.
+Correlation of \emph{states} is permitted in Theorem~\ref{thm:hit};
+correlation restricting the allowed \emph{errors} is a different matter.
+\section{When does a finite menu exist?}
+Fix a set $A\subseteq[0,1]$ of allowed intensities containing zero and
+a set $U\subseteq X$ of allowed structures containing $e$ and at least
+one other point. The prior is the full product $(A\times U)^2$. Write
+\[
+ c=g(e),\qquad Z=\{g(x):x\in U,\ x\ne e\}.
+\]
+In particular we do \emph{not} delete $c$ from $Z$: it may be the response
+of a nonneutral structure. These hypotheses let us isolate a change
+of intensity or structure without changing anything else.
+\begin{lemma}[Two scalar tests]\label{lem:grid}
+A menu $D$ decodes $Q$ exactly when it hits $(\eps,a-\eps]$ for every
+nonzero $a\in A$ and $H_\eps(\min(c,z),\max(c,z))$ for every $z\in Z$.
+\end{lemma}
+\begin{proof}
+Use two identical sides at zero intensity with one nonneutral structure.
+Changing both intensities to $a\ne0$ gives the first necessity. Instead
+changing both structures to $e$ gives the second, for any chosen
+nonneutral starting structure. For sufficiency take an opposite pair.
+On a failing side of the negative state, a nonzero intensity gives the
+first separation. Otherwise that side is neutral, so the positive
+state's nonneutral structure gives the second. Apply Theorem~\ref{thm:hit}.
+\end{proof}
+
+\begin{theorem}[Finite menu and sharp bound]\label{thm:three}
+On this product prior a finite menu exists iff the following hold:
+\begin{align}
+ &\exists u>\eps\quad \forall a\in A\setminus\{0\}:\quad u\le a-\eps ,
+ \label{eq:u}\\
+ &\forall z\in Z,\ z<c:\quad z+\eps<c-\eps ,
+ \label{eq:l}\\
+ &\exists r>c+\eps\quad \forall z\in Z,\ z\ge c:\quad r\le z-\eps .
+ \label{eq:r}
+\end{align}
+Then $\{u,c-\eps,r\}$ suffices. Some products require three distinct cuts.
+\end{theorem}
+\begin{proof}
+For a finite working menu choose its least cut above $\eps$ for
+\eqref{eq:u}, and its least cut above $c+\eps$ for \eqref{eq:r}.
+By Lemma~\ref{lem:grid} each lies no higher than every corresponding
+right endpoint. If there is no cut above the indicated level then
+the corresponding family is empty, and any larger number works.
+For \eqref{eq:l}, existence of a hit forces strict inequality.
+Conversely $u$ handles all nonzero intensities, $c-\eps$ handles
+every lower alternative, and $r$ handles all upper alternatives.
+Unused cuts can be dropped.
+
+For sharpness take $g(x)=x$, $A=\{0,1/10\}$,
+$U=\{2/5,1/2,3/5\}$ and $\eps=1/50$. The three required intervals are
+\[
+ (.02,.08],\qquad (.42,.48],\qquad (.52,.58].
+\]
+They are disjoint; $.05,.45,.55$ hit them respectively.
+\end{proof}
+
+\paragraph{How to use the three answers.}
+When all three tests are needed, on each side require the intensity bit
+at $u$ to be zero. For the structure response require either a zero at
+$c-\eps$ or a one at $r$. Neutral responses satisfy neither alternative.
+Require both sides to pass. These four scalar reports thus need at most
+six selected comparisons, not six independent measurements. This
+decision rule concerns feasible reports. It does not validate their
+provenance. The bound is on distinct real thresholds, not the minimum
+number of comparisons, an arithmetic precision bound, or a procedure for
+finding $u,r$ given an arbitrary infinite prior.
+
+\paragraph{Why the hypotheses matter.}
+If $c\in Z$, \eqref{eq:r} fails even at zero error. If $U=\{e\}$,
+$Q$ is constantly false and no test is needed even if \eqref{eq:u}
+fails. If only the two correlated states from Section 4 are admitted,
+the single cut $1/2$ on a structure reading suffices although the
+intensity condition fails. No conclusion about necessity on that prior
+follows by taking its Cartesian completion.
+\section{Reflected domains with unequal threshold requirements}
+Take the canonical scalar frame $g(x)=x$, $A=\{0\}$ and $\eps=1/10$.
+On both sides independently allow $e=1/2$ and either the lower
+alternatives $[0,3/10)$ (one experiment) or the upper alternatives
+$(7/10,1]$ (the reflected experiment). Both products have positive
+and negative states. Every nonneutral structure is more than $2\eps$
+from $e$, with no uniform excess in either case.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{.95pt}
+\begin{picture}(385,108)
+\put(0,94){\small Possible noisy structure readings, one side}
+\put(0,69){\small Lower}
+\put(0,34){\small Upper}
+\put(55,71){\color{sea}\linethickness{2.8pt}\line(1,0){130}}
+\put(237,36){\color{sea}\linethickness{2.8pt}\line(1,0){130}}
+\put(185,71){\linethickness{2.8pt}\line(1,0){52}}
+\put(185,36){\linethickness{2.8pt}\line(1,0){52}}
+\put(55,71){\color{sea}\circle*{6}}\put(367,36){\color{sea}\circle*{6}}
+\put(185,71){\circle*{6}}\put(237,71){\circle*{6}}
+\put(185,36){\circle*{6}}\put(237,36){\circle*{6}}
+\put(90,78){\small\color{sea}$[-.1,.4)$}
+\put(189,78){\small $[.4,.6]$}
+\put(189,43){\small $[.4,.6]$}
+\put(279,43){\small\color{sea}$(.6,1.1]$}
+\put(55,16){\line(1,0){312}}
+\multiput(55,13)(26,0){13}{\line(0,1){6}}
+\put(43,0){\small $-.1$}\put(179,0){\small $.4$}\put(231,0){\small $.6$}\put(360,0){\small $1.1$}
+\end{picture}
+\caption{Black: neutral. Teal: nonneutral. At the shared boundary only
+black includes the endpoint. A test that assigns equality to the higher
+bin handles the first row but not the second.}
+\end{figure}
+
+\begin{theorem}[Reflection gap]
+Both products admit robust real recognition. The lower product needs
+exactly one inclusive threshold; the upper admits no finite menu.
+\end{theorem}
+\begin{proof}
+On the lower product, accept if both structure readings are below $.4$.
+The test at $.4$ implements this rule; zero bits of information cannot
+distinguish opposite labels. On the upper product, accept when both
+readings are strictly above $.6$. A finite menu would yield $r>.6$
+with $r\le z-.1$ for every $.7<z\le1$ by \eqref{eq:r}. Take
+$z=\min(1,(r+.8)/2)$. Then $.7<z\le1$ and $z-.1<r$, a contradiction.
+\end{proof}
+
+This is a restriction of the comparator language. A strict test
+$y>.6$ resolves the upper case immediately. Complementing an inclusive
+bit gives $y<r$, not $y>r$. The next result treats even procedures
+without a uniform time bound.
+
+\section{From individual certificates to a common menu}
+A finite menu is chosen before seeing the report. What if each report
+may have its own finite certificate? Call the label \emph{locally
+certifiable} if for every state $s$ and admissible report $y$ there is a
+finite $D_{s,y}$ such that, for all states $t$ and admissible reports $w$,
+\[
+ B_{D_{s,y}}(w)=B_{D_{s,y}}(y)\quad\Longrightarrow\quad P(t)=P(s).
+\]
+We allow the certificate to depend even on the originating state.
+No algorithm for choosing it is assumed. A deterministic procedure that
+uses only inclusive threshold answers from a stored report and always
+stops has this property: its finite path supplies the cuts, since identical
+answers force the same path. There need be no uniform stopping bound.
+
+\begin{theorem}[Local to global]\label{thm:local}
+For the product prior of Section 6, local certifiability is equivalent
+to a finite common menu, hence to conditions \eqref{eq:u}--\eqref{eq:r}.
+\end{theorem}
+\begin{proof}
+A common menu works locally. Conversely, locally certified data must
+agree in label at identical real reports. Thus real recognition holds,
+and in particular \eqref{eq:l} follows from Lemma~\ref{lem:grid} with
+all real cuts. Two carefully chosen reports handle the uniform bounds.
+
+First fix any nonneutral $x\in U$. On both sides take intensity zero
+and structure $x$, and report $(\eps,g(x))$. Its finite certificate
+must hit every $(\eps,a-\eps]$ with $a\ne0$. Otherwise replace both
+intensities by $a$ and report $\max(\eps,a-\eps)$ for each of them.
+This is within $\eps$ of $a$. Without a hit, the bits do not change,
+yet the label does. The least usable cut gives \eqref{eq:u}.
+
+Next take intensity zero and neutral structure on both sides and
+report $(0,c+\eps)$. For any $z\in Z$ with $z\ge c$ use a nonneutral
+structure responding with $z$ on both sides and report structure values
+$\max(c+\eps,z-\eps)$. The same argument forces a hit in
+$(c+\eps,z-\eps]$ by this second certificate. Its least usable cut
+gives \eqref{eq:r}. Empty families are handled as in Theorem~\ref{thm:three}.
+\end{proof}
+
+Thus the upper product in Section 7 defeats even report-dependent
+finite certification. This is not a compactness assumption on the
+prior: the two special reports and the one-sided comparison convention
+do the work.
+
+\begin{theorem}[A correlated prior breaks the equivalence]
+In the same scalar frame at $\eps=0$, allow two identical sides with
+$(\alpha,x)=(0,x)$ or $(x,x)$ for $0<x\le1/4$. Each report is locally
+certifiable, but no fixed finite menu suffices.
+\end{theorem}
+\begin{proof}
+For the report at $x$, the threshold $x$ on structure forces every
+matching structure to be at least $x$. Its intensity bit is then zero
+exactly for the positive label. Conversely any finite menu that works
+must hit $(0,x]$ for every $x$ by comparing the two states with this
+same structure. Its least positive threshold would be below or equal to
+every such $x$, which is impossible.
+
+One need not know $x$ to find a certificate. Test the structure at
+$1/(n+1)$ for $n=0,1,\ldots$ until a bit is one. Some test succeeds since
+$x>0$. At any successful threshold the intensity bit distinguishes the
+two cases. The stopping time is finite for every report but unbounded
+over this prior.
+\end{proof}
+
+The last construction uses zero error. We now ask when the distinction
+survives positive error, keeping the report fixed throughout a run.
+
+\section{When does sequential comparison help?}
+A \emph{controller} has an initial memory and a deterministic instruction
+at each memory value. It either returns a Boolean or asks whether
+$r\le y_i$, then follows the indicated branch. The memory set and the
+thresholds are unrestricted; the only information about the report
+comes from these bits. We require correct termination for every state
+and every admissible report. We impose no requirement on infeasible inputs. A strategy
+with this property will be called \emph{adaptive}. A predetermined
+sequence with data-dependent stopping is allowed. Its advantage here
+means solvability, not a faster algorithm for a problem already solvable
+by a fixed finite menu.
+
+For a number $v$ in a report and a candidate noiseless level $z$, define
+\[
+ K_\eps(v,z)=(v,z-\eps]\ \cup\ (z+\eps,v].
+\]
+Again a reversed or collapsed interval is empty. This time only the
+candidate has an error interval: $v$ is already observed.
+
+\begin{theorem}[Countable separation]\label{thm:seq}
+On the four stored coordinates, an adaptive controller exists iff there
+is a sequence of finite menus $D_0,D_1,\ldots$ such that for every
+state $s$ and report $y$ admissible for $s$, some $n$ satisfies
+\[
+ \forall t\text{ with }P(t)\ne P(s)\quad
+ \exists i:\quad D_n\cap K_\eps(y_i,O_i(t))\ne\varnothing .
+\]
+Given this sequence condition, no fixed finite menu succeeds iff every finite $D$ misses
+all four separation intervals of Theorem~\ref{thm:hit} for some opposite pair
+depending on $D$. No winning controller then has a uniform depth bound.
+\end{theorem}
+
+\begin{proof}
+For a fixed $y$ and $t$, a hit excludes every report of $t$. If there
+is no hit, clip each $y_i$ to the closed interval of radius $\eps$ about
+$O_i(t)$. This changes no tested bit: the thresholds crossed by clipping
+are exactly the elements of $K_\eps(y_i,O_i(t))$. The clipped vector is
+admissible for $t$. Thus a hit for each opposite state is equivalent
+to the certificate in Section 8.
+
+For necessity, collect every cut in the first $n$ levels of the
+controller, on both branches of each question. This is a finite set
+even with arbitrary memory. When the actual path has stopped, matching
+these bits forces the same answer. A uniform depth bound would give
+a single finite menu.
+
+Conversely, test each menu in turn. For its bit array, return a label
+if all feasible states producing the array agree; otherwise continue.
+There are finitely many bit arrays per menu. The stipulated sequence
+guarantees success. More explicitly, a stage is a partial Boolean answer
+determined by finitely many bits. List its tests, restrict the set of
+possible reports by each answer, and at the end evaluate the stage on
+any representative. A reachable cell contains the actual report and
+the stage is constant on that cell. On an undecided stage reset the
+cell and advance. This realizes the stages with single-bit instructions;
+the Lean construction uses an ignored comparison to advance even for
+an empty list. Finally negate Theorem~\ref{thm:hit} for finite menus.
+\end{proof}
+The stage tables may use classical choice; the characterization does
+not give an effective synthesis algorithm for arbitrary priors. Nor is
+an arbitrary family of local certificates assumed countable.
+
+\paragraph{What the adaptivity buys.}
+Take the cumulative union of all cuts up to depth $n$. These finite
+menus are nested, specified before any answer, and suffice to simulate
+every run through that depth. Conversely, a sequence of such blocks and
+partial answer tables is implementable by the controller just described.
+Thus for \emph{existence}, selecting each next question from the previous
+answers adds nothing to a predetermined schedule with report-dependent
+stopping. This reduction need not preserve cost. It does not replace an
+unbounded schedule by one finite set of cuts.
+
+\paragraph{The topology behind the criterion.}
+On feasible pairs $(s,y)$ take the topology generated by declaring each bit and its complement open. For a fixed countable palette, finite intersections
+of these observations are a countable basis. Both label classes are
+open precisely when every pair lies in a finite cell forcing its label.
+Taking successive finite prefixes (repeating a finite palette) then yields the
+menus of Theorem~\ref{thm:seq}. Conversely their union gives such a
+palette. This is two-sided finite verification, not a new general
+continuity principle. The use of pairs accounts for reports with
+several possible origins. Allowing \emph{all} real cuts in local
+certificates changes the assertion.
+
+\subsection*{Main result: a spectrum of certificate search}\label{sect:search}
+Use the scalar frame of Section~3. Write $I=(.20,.30)$, $h=.50$,
+$M(x)=h-x$, and fix the error radius at $.10$. For an arbitrary
+$E\subseteq I$, start with parameters $x,z\ge .20$, $x+z\le h$.
+Keep all points strictly below the line, and on the line keep only
+$(x,M(x))$ for $x\in E$. Call these last points the rim. Set the
+intensities and structures of the two sides as follows:
+\[
+\begin{array}{c|cc|cc}
+ &\alpha_+&\alpha_-&\Theta_+&\Theta_-\\\hline
+ x+z=h &0&0&x+.10&z+.10\\
+ x+z<h &.10&.10&x-.10&z-.10
+\end{array}
+\]
+Here $x,z$ parameterize states, not observed readings. All structures
+are in the unit interval, and on the rim both are below the neutral
+value $.50$. Thus $Q$ is true exactly on the rim. Intensity errors
+can hide this difference completely. Let $u,v$ be the two reported
+structures. Every feasible report satisfies
+\[
+ Q\quad\Longleftrightarrow\quad u+v\ge h .
+\]
+On the rim $u\ge x,v\ge z$; off it $u\le x,v\le z$. In particular
+$(u,v)=(x,z)$ with both reported intensities zero is feasible in
+either construction at its own parameters. The detector does not
+get to add the two reals.
+
+\begin{central}[Certificate search on a restricted rim]
+For every set $E\subseteq I$:
+\begin{enumerate}
+\item Every feasible report admits a certificate using two bits:
+$[q\le u]$ and $[M(q)\le v]$ for a suitable $q$. At $p_x=(x,M(x))$
+with both intensities reported as zero, $x\in E$, no single port
+suffices, even if its entire value is given.
+\item A fixed finite menu $D$ works iff $E\cup M(E)\subseteq D$.
+In particular, a finite menu exists iff $E$ is finite.
+\item A deterministic comparison controller solves $Q$ iff $E$ is
+countable. On the rim report $(x,M(x))$ with zero reported intensities,
+every successful controller must actually ask both numerical thresholds
+$x,M(x)$ before halting (one distinct threshold when $x=.25$).
+\end{enumerate}
+\end{central}
+
+\begin{proof}
+For a positive report take the rim parameter $q=x$ of any origin.
+Then $u\ge q$ and $v\ge M(q)$, sufficient for positivity.
+For a negative one let $d=(h-u-v)/2$ and use $u+d,v+d$ to force
+strict upper bounds; these cuts are reflections. At $p_x$ keep any
+one port unchanged and lower an unobserved structure to $.20$.
+The result is feasible and negative. Neither recipe assumes the device knows the
+values needed to choose those cuts.
+
+For necessity, take $x\in E$ and the indicated rim report. Suppose a
+finite certifying menu omits $x$. Replace $u=x$ by the greatest element
+of $\{.20\}\cup(D\cap(-\infty,x])$. This decreases $u$ strictly, yet
+preserves every tested bit. The new report is feasible below the rim:
+take the two reported structures as parameters and again report zero
+intensities. This changes $Q$, a contradiction. Decreasing $v$ instead
+shows that $M(x)$ is necessary as well. This is why $E$ excludes both
+endpoints. For a controller use the cuts on its actual terminating path:
+matching those bits reproduces the path by induction, so they form a
+certificate. The union of all finite-depth cut sets is countable by
+Theorem~\ref{thm:seq}, hence so is $E$.
+
+Conversely if the finite menu contains $E\cup M(E)$, accept iff for
+some $q\in E$ the reported structures clear $q$ and $M(q)$ respectively.
+A rim state supplies its parameter; off the rim the sum is too small.
+This includes $E=\varnothing$, when a constant negative answer works.
+For countable $E$, list $E$ together with all rational numbers.
+At each entry $q$ query the two bits
+\[
+       [q\le u],\qquad [M(q)\le v].
+\]
+Return their common value when they agree, otherwise continue.
+Two hits force $u+v\ge h$, two misses force $u+v<h$.
+A positive state eventually sees its own parameter; a negative report
+admits a rational strictly between $u$ and $h-v$. This proves termination
+on every feasible report without deciding membership in $E$ at run time.
+\end{proof}
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Allowed rim parameters & Local cuts & One terminating procedure & Finite menu\\\midrule
+$\{.23\}$ & $\le 2$ & Yes & Yes: $.23,.27$\\
+$\mathbb Q\cap I$ & $\le 2$ & Yes & No\\
+$I$ & $\le 2$ & No & No\\\bottomrule
+\end{tabular}
+\end{center}
+All three rows use the same probes, error boxes and target. The middle
+row has no uniform stopping bound. A countable list of real constants
+need not be effectively generable. A single threshold value may be
+tested on several ports; menu size is not a count of individual queries.
+
+\begin{criterion}[Exact condition for the paired search]
+For a given sequence $(q_n)_{n\ge0}$ the two-bit rule above stops on
+all feasible reports iff its range contains $E$ and intersects every
+$(a,b)$ with $.20\le a<b\le .30$.
+\end{criterion}
+\begin{proof}
+At a rim report $(x,M(x))$ two hits require $q_n=x$.
+For necessity below the rim use $(a,h-b)$ as parameters and as reports.
+Agreement is then possible only for $a<q_n<b$.
+Conversely the positive case is unchanged. On a negative report
+$u<.30$, $v<.30$ and $u<h-v$, so the interval
+\[
+ \big(\max(.20,u),\ \min(.30,h-v)\big)
+\]
+is nonempty. An entry in this interval forces two misses.
+\end{proof}
+
+The two kinds of evidence have different geometry:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Reported $(u,v)$ & Pivots giving a certificate & Decision\\\midrule
+$(.23,.28)$ & $[.22,.23]$ & positive\\
+$(.23,.27)$ & $\{.23\}$ & positive\\
+$(.23,.26)$ & $(.23,.24)$ & negative\\\bottomrule
+\end{tabular}
+\end{center}
+The first two rows are feasible if $.23\in E$. For two hits the
+condition is $h-v\le q\le u$; two misses require $u<q<h-v$.
+
+For pivots $.220,.235,.230$ in that order, the three rows first
+agree at rounds $1,3,2$ respectively. The middle row times out after
+two rounds and succeeds on resumption. The Lean core tests this example
+using integer thousandths.
+
+Neither condition alone suffices. For $E=\{.23\}$, repeating $.23$
+forever fails at $(.24,.25)$, although a different rule works with
+a finite menu. A dense list omitting $.23$ fails at $(.23,.27)$.
+Density is required here for this particular stopping rule, not for
+all winning controllers.
+
+\paragraph{From a hit to a checkable witness.}
+The finite routine \code{scan} takes a stream of bit pairs, a starting
+index $k$ and a budget $N$. It returns $(j,b)$ exactly if
+$k\le j<k+N$, the bits at $j$ agree on $b$, and every earlier pair
+in the window disagrees. Induct on $N$: the empty window has no hit;
+otherwise test the first pair, then use the induction hypothesis on
+the remaining window if needed. The negative result is \emph{no hit in
+this window}, not a negative label. The two bits at $j$ alone, with
+the pivot known, certify the returned label against every compatible report;
+the input is assumed feasible, not authenticated by the routine.
+After a timeout, resuming at $k+N$ for $m$ more rounds is equivalent
+to using budget $N+m$ from the start, since all earlier pairs disagree.
+For one pair read per visited round, a hit costs $j-k+1$ pairs and
+a timeout costs $N$; this arithmetic excludes producing each threshold
+and realizing each real comparison. The recursive counter charges
+one pair on each nonempty step and stops charging at the first hit.
+
+\paragraph{A fixed vocabulary can be too weak.}
+Fix any countable set $R$ of available thresholds, even a dense one.
+Choose $x\in I\setminus R$. With $E=\{x\}$ a finite exact menu exists,
+but no controller restricted to $R$ can solve the problem: its rim path
+must contain $x$. The quantifier order matters: we choose the prior
+\emph{after} fixing the vocabulary. This is not a claim that every
+countable prior lacks an effective search. The Boolean loop is executable;
+the unrestricted existence proof supplies neither a computable listing
+nor an implementation of exact comparisons on arbitrary reals.
+
+The displaced anti-diagonal is a classical discrete configuration
+in the plane with half-open basic rectangles \cite[p.~72]{kar}.
+The contribution here is the exact threshold requirement on feasible
+reports and the matching search rule, not a new example in topology.
+
+\subsection*{Which part is a rectangle argument?}
+
+The countability obstruction survives a substantial change of model.
+Allow any Boolean function of \emph{one} coordinate per instruction.
+Only require a finite accepting transcript on positives, with none on
+negatives. A negative run may diverge. The same prior and the same
+closed boxes are essential here.
+
+\paragraph{Proposition (positive covers).}
+The smallest cardinality of a family of rectangles covering all
+positive reports and no feasible negative report is $|E|$. In fact
+the lower bound uses only closure under splicing the first structure
+coordinate of one member into another. Such a one-coordinate protocol
+exists exactly when $E$ is countable.
+
+\begin{proof}
+Use the split $u$ versus the other three readings. Write $p_x$ for
+the zero-intensity report with structures $(x,M(x))$. If $x<z$ in $E$,
+a rectangle containing $p_x,p_z$ also contains the report with
+$(x,M(z))$ and zero intensities. Since $x+M(z)<h$, this is a
+\emph{feasible} negative, not merely a point outside the promise.
+Choosing a covering index for each $p_x$ therefore gives an injection.
+Conversely, the products defined by $u\ge x,\ v\ge M(x)$ for $x\in E$
+cover exactly the positives on the promise; the empty family is allowed.
+
+For a fixed finite answer word the set of all reports following that
+word to acceptance is closed under splicing: induct on the word, since
+the next question depends on one coordinate and earlier answers.
+Take these sets \emph{before} restricting to feasible inputs. There
+are only countably many finite binary words, regardless of memory size.
+Conversely the paired search for countable $E$ already uses single-port
+questions and even terminates on negatives.
+\end{proof}
+
+This is the familiar fooling-set proof \cite[Definition~1 and Lemma~1]{goles}
+with a cardinal rather than a finite leaf count. Compare the rectangle
+induction for finite comparison protocols \cite[Theorem~3]{klug}.
+It explains the countability lower bound, but not which numerical cuts
+must occur. If a single question may instead test $u+v\ge h$, every
+prior in this family is solved in one step.
+
+\subsection*{Changing how the real input is given}
+
+\paragraph{Rational cuts.}
+With exact inclusive comparisons restricted to rational thresholds,
+a controller exists iff $E\subseteq\mathbb Q$. Necessity follows from
+the actual path at $p_x$. Conversely enumerate all rationals; reflection
+preserves rationality and the Search Criterion applies. One computable
+list works for \emph{every} such subset without enumerating the subset
+itself. This paper deduction assumes exact answers even at equality.
+
+\paragraph{Rational approximations.}
+Consider instead a name $g$ for the report $y$: at index $n\ge0$ it
+gives a rational vector with $\|g(n)-y\|_\infty\le 2^{-n}$. All valid
+names are allowed. A positive prefix certificate is an initial segment
+of such a name shared by no name of a feasible negative report.
+
+\paragraph{Proposition (name obstruction).}
+Every name of every positive report admits a positive prefix certificate
+iff $E=\varnothing$. Thus even for $E=\{.25\}$ the positive answer is
+not semidecidable from these names, although two exact comparisons at
+one numerical threshold suffice for a total decision.
+
+\begin{proof}
+The empty case is vacuous. For $x\in E$ approximate $p_x$ by a name
+with errors at most $2^{-n}/2$, using density of the rationals. Fix
+any prefix of length $k$. Every report within $2^{-k}/2$ of $p_x$
+has a name extending that prefix: keep its first $k$ vectors by the
+triangle inequality and use fresh approximations thereafter. Decreasing
+$u=x$ to $\max(.20,x-2^{-k}/2)$ gives a feasible negative in that ball.
+No prefix of the chosen name works. Any terminating affirmative
+computation reads only finitely many indices, all in some prefix.
+\end{proof}
+
+One bad name suffices; the assertion is not that every name is bad.
+Negatives can be detected by waiting for the sum of the two rational
+upper bounds to fall strictly below $h$. This illustrates the dependence
+of computability on representation \cite[Section~3]{pauly}. A cut oracle
+is not a routine for reading successively more accurate approximations.
+
+
+\section{A complete test for two correlated branches}
+Use the scalar frame $g(x)=x$. Both sides of a state carry the same
+latent pair. Write $L_+,L_-\subseteq[0,1]$ with $1/2\notin L_+$ and
+$0\notin L_-$. The only permitted pairs are
+\[
+ \underbrace{(0,x),\quad x\in L_+}_{Q\ \mathrm{true}}\qquad
+ \underbrace{(z,0),\quad z\in L_-}_{Q\ \mathrm{false}} .
+\]
+Thus either structure or intensity carries the distinguishing signal.
+These are noisy readings of the same interventions as in Section 3,
+not a new label. Correlation ties the two sides and forbids the
+Cartesian completion. Errors still range over the full four-dimensional
+box, so duplicated channels need not return equal reports.
+
+For a branch $L$ define two different gaps:
+\[
+ C(L):\quad\forall x\in L,\ x>2\eps,\qquad
+ U(L):\quad\exists u>\eps\ \ \forall x\in L,\ u\le x-\eps .
+\]
+The second requires one common buffer above the boundary. Both
+conditions hold vacuously on the empty branch.
+\begin{theorem}[Two-branch classification]\label{thm:arms}
+The following are exact criteria:
+\begin{center}\normalfont
+\begin{tabular}{@{}ll@{}}\toprule
+Information available & Necessary and sufficient condition\\ \midrule
+Full real report & $C(L_+)\lor C(L_-)$\\
+Fixed finite menu & $U(L_+)\lor U(L_-)$\\
+Adaptive but no finite menu &
+$\bigwedge_{b\in\{+,-\}}(C(L_b)\land\neg U(L_b))$\\
+\bottomrule\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+If one branch is clear ($C$), its active reading is strictly above
+$\eps$ on that branch and at most $\eps$ on the other. If neither
+is clear, each admits the common report $v=(\eps,\eps,\eps,\eps)$.
+This proves the first row. A buffer gives a single inclusive test at
+$u$ on its branch's active coordinate.
+
+For the converse, fix a finite menu $D$. On any branch without a
+buffer one can match the bits of $v$. Take the least cut $r>\eps$
+in $D$ (or $\eps+1$ if none), and select $x$ in the branch with
+$x-\eps<r$. Report $\max(\eps,x-\eps)$ on both active copies and
+$\eps$ on the inactive copies. This is feasible since $x\ge0$;
+no tested cut separates it from $v$. Without either buffer the two
+answers therefore collide. Notice that $v$ itself need not be feasible.
+
+If neither branch has a buffer and one branch fails $C$, then $v$ \emph{is} feasible on
+that branch. No finite path terminating there can exclude the other
+branch. Thus a strict advantage requires both branches to be clear.
+
+Conversely suppose both are clear. Read just one side. At round
+$m=1,2,\ldots$ compare structure and then intensity against
+$r_m=\eps+1/m$; return true on the first structure hit, false on an
+intensity hit, and continue if neither hits. Only the correct coordinate
+can hit. Its report is at least $x-\eps>\eps$, so a hit eventually
+occurs. This proves sufficiency in the last row.
+\end{proof}
+
+Equivalently, a controller exists iff either branch has a buffer
+or both branches are clear: a finite menu is itself implementable by
+a controller. In particular, real recognition alone need not suffice
+when exactly one branch is clear, neither has a buffer, and the
+other branch can produce the all-$\eps$ report.
+
+\paragraph{Changing the comparator changes the theorem.}
+If strict comparisons $y_i>\eps$ were available, the first row would
+already imply a one-test decoder: select a clear branch, test its
+active coordinate, and reverse the answer if it is the negative branch.
+Thus the separation concerns the interface $r\le y_i$, not the
+information content of the real report in isolation. Negating the
+allowed test gives $y_i<r$, not $y_i>r$.
+
+\paragraph{Exact cost of this controller.}
+For level $x>2\eps$ put $\Delta=x-2\eps$. Success by round $m$ for
+every allowed error holds iff $1/m\le\Delta$. Sufficiency follows from
+the lower bound just used. For necessity, subtract $\eps$ from every
+reading: the active reading is $x-\eps$, and if it misses $r_m$ it
+missed every earlier cut. Thus the worst-case round count is
+$\lceil1/\Delta\rceil$ and each round costs at most two comparisons.
+Lean counts rounds from zero with \code{cutAt N} equal to $1/(N+1)$.
+These are exact real comparisons, not a bit-complexity or optimal-rate
+claim. In the recursive model, success on every permitted report
+with fuel $2m+1$ (including the halt instruction) is equivalent to
+the same inequality: unroll the first $m$ rounds, and note that
+one remaining instruction cannot both ask and halt. This is a test
+at whole-round budgets, not a formula for minimum fuel on each path.
+For comparison, replacing $1/m$ by $2^{-m}$ gives worst round
+$\max(1,\lceil\log_2(1/\Delta)\rceil)$ by the same argument. Theorem~\ref{thm:seq} rules out a uniform bound for \emph{any}
+winning controller in the strict regime, not faster pointwise rates.
+
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(390,148)
+\put(14,134){\small Structure}
+\put(46,14){\vector(0,1){117}}
+\put(46,14){\vector(1,0){127}}
+\put(141,0){\small Intensity}
+\put(46,50){\color{sea!14}\rule{36pt}{72pt}}
+\put(82,14){\color{orange!22}\rule{72pt}{36pt}}
+\put(46,50){\color{sea}\line(0,1){72}}
+\put(46,122){\color{sea}\line(1,0){36}}
+\put(82,50){\color{sea}\line(0,1){72}}
+\put(82,50){\color{orange!80!black}\line(1,0){72}}
+\put(154,14){\color{orange!80!black}\line(0,1){36}}
+\put(82,14){\color{orange!80!black}\line(1,0){72}}
+\multiput(46,50)(5,0){7}{\line(1,0){2}}
+\multiput(82,14)(0,5){7}{\line(0,1){2}}
+\put(82,50){\color{white}\circle*{7}}\put(82,50){\circle{7}}
+\put(58,84){\color{sea}$Q$}
+\put(106,30){$\neg Q$}
+\put(19,118){\small $.50$}\put(19,46){\small $.10$}
+\put(11,10){\small $-.10$}\put(74,1){\small $.10$}
+\put(194,106){\small\color{sea}True: $[-.10,.10]\times(.10,.50]$}
+\put(194,85){\small False: $(.10,.50]\times[-.10,.10]$}
+\put(194,56){\small The corner $(.10,.10)$ is excluded.}
+\put(194,37){\small Either coordinate can approach}
+\put(194,23){\small $.10$ from above.}
+\end{picture}
+\caption{Feasible reports on one side at $\eps=.10$. Dashed edges
+are excluded. Every fixed finite menu leaves a cell near the open
+corner containing reports from both branches.}
+\label{fig:corner}
+\end{figure}
+
+\section{A single critical radius}
+Is the strict advantage an interval of noise levels? The answer is no,
+even outside the two-branch model.
+
+\begin{theorem}[Critical radius]\label{thm:radius}
+Fix any prior, predicate and noiseless readings in $[0,1]^4$.
+Adaptive success without finite-menu success occurs at most at one
+radius, necessarily below $1/2$. Every $q\in[0,1/2)$ is attained by
+some correlated scalar prior. For those examples, every smaller
+nonnegative radius permits one fixed threshold and every larger
+radius precludes recognition even from the full real report.
+\end{theorem}
+\begin{proof}
+Suppose real recognition holds at $\eps$. For $0\le\delta<\eps$
+choose a positive integer $N>1/(2(\eps-\delta))$. Theorem 3 gives,
+for each opposite pair, a coordinate with ordered levels $x<z$ and
+$z-x>2\eps$. The integer $k=\lfloor N(x+\delta)\rfloor+1$ satisfies
+\[
+ x+\delta<k/N\le x+\delta+1/N<z-\delta\le1.
+\]
+Hence the fixed grid $\{0,1/N,\ldots,1\}$ works at $\delta$.
+Adaptive success implies real recognition since identical reports have
+identical transcripts. Thus a strict advantage at one radius excludes
+even real recognition at any larger radius. At $\eps\ge1/2$, the
+constant vector of halves is a possible report for every state, so only
+a constant answer is possible and no cut is needed.
+
+For attainability, set $L_+=L_-=(2q,1]\setminus\{1/2\}$. Both are
+clear at $q$, neither has a uniform buffer, and deleting one point
+does not affect approach to $2q$ from above. In detail, given $u>2q$,
+take the midpoint of $2q$ and $\min(1,u)$; if this equals $1/2$,
+bisect once more toward $2q$. Apply Theorem~\ref{thm:arms}.
+At $\delta<q$, the single cut $q$ on structure works. Above $q$,
+neither branch is clear. This construction changes the prior when
+the target critical radius changes.
+\end{proof}
+
+\paragraph{The boundary is an infimum, not a minimum.}
+A strict advantage requires both labels to occur (otherwise the empty
+menu works). In that case let
+\[
+ d_*=\inf_{P(s),\,\neg P(t)}\|O(s)-O(t)\|_\infty .
+\]
+At a strict advantage every such distance exceeds $2\eps$ by Theorem~3.
+Yet for every $r>2\eps$ there must be an opposite pair at distance
+at most $r$: otherwise real recognition at $r/2$ would yield a
+finite menu at $\eps$ by the grid argument. Thus $d_*=2\eps$ and
+no opposite pair attains it. In particular, nonempty compact images of
+both label classes preclude the advantage, since the distance function
+on their product attains its minimum. Compactness of the whole image
+alone does not justify that minimum argument.
+
+The converse fails in two directions. In Section~7 each reflected
+domain has $d_*=.20$ without attainment: keep one side fixed and
+move the other nonneutral structure towards $.30$ or $.70$ opposite
+the neutral $.50$. Yet at $\eps=.10$ the lower domain admits one cut
+and the upper admits no finite local certificate at a particular report.
+The two-branch prior of Figure~\ref{fig:corner} has the same infimum
+and realizes the third outcome, finite stopping only.
+
+\paragraph{Numerical check.}
+For Figure~\ref{fig:corner}, fix $L_+=L_-=(.20,.40]$. At radius $.09$
+the cut $.10$ separates the structure reports. At $.10$ a nonzero
+signal $.25$ can report $.15$, so the reciprocal schedule needs up
+to 20 rounds. For $.21$ it can need 100. At $.11$, signal $.21$ on
+either branch allows both entries to read $.11$ on both sides.
+Thus no decoder can distinguish the labels at the larger radius.
+
+\section{Why an experiment is not just a set of questions}
+Consider three states with noiseless replies to questions $0,1$:
+\[
+ A:(0,0),\qquad B:(0,1),\qquad C:(1,0).
+\]
+Every pair is separated by some question. If the state is retained, ask
+both and accept $A$ iff both answers are zero. If each query resets the
+state to $A$ after returning its reply, no finite adaptive tree recognizes
+the original $A$. A constant leaf fails. Starting with question zero
+aliases $A,B$; starting with one aliases $A,C$. In either case the next
+states agree after a common answer, so no continuation can separate the
+pair. This quantifier reversal motivates the robust policies of Paper V.
+
+\section{Related work and scope of the proofs}
+\paragraph{Where the general principles come from.}
+Theorem~\ref{thm:seq} specializes the connection between verification
+and openness. Compare the nonstatistical starting point of Genin and
+Kelly \cite[Theorem~1.1]{k} and the verifier for process observations of
+Achilleos and Kyriakou \cite[Theorem~5.3]{a}. We apply this reasoning
+to both answers with a single countable family of comparisons.
+Hancock, Pattinson and Ghani \cite[Theorem~2.1]{hp} represent continuous
+discrete-valued functions on full streams by trees. Here only feasible
+codes require termination. On the full binary stream space, compactness
+would give a uniform finite bound from the cover by halting cylinders.
+In Figure~\ref{fig:corner} the excluded corner need not cause a halt.
+The concrete work in Theorem~\ref{thm:seq} is the clipping formula and
+the correspondence with a binary machine, not the finite-prefix idea.
+
+\paragraph{Certificates and queries.}
+In Blanc et al.\ \cite[Definition~1 and Section~1]{blanc}, a specified
+input is given and the Boolean function is queried. Here the promise
+and label rule are fixed and the report is hidden. Asking a bit of
+the input is different from evaluating the function on a chosen input.
+Moreover our index set of comparisons can be uncountable. In the $z$-certification problem
+of Kayal et al.\ \cite[Definitions~1--2]{kayal}, a fixed $z$ need
+only be distinguished from inputs with the opposite value; our
+controller gets no such reference point. On a finite domain one can
+pool all local witnesses. More generally on a full Boolean cube,
+even with infinitely many indices, finite witnessing cylinders cover
+the cube and compactness gives a finite subcover. Our codes form
+a promise subset, not that full cube. No new lower bound for total
+Boolean functions is implied.
+
+\paragraph{Comparison with other observation models.}
+Topological knowability \cite{b} concerns dependence on information.
+In zero-error communication \cite{sh}, shared outputs mean
+confusability; here we separate only opposite labels in one use.
+Yang et al.\ \cite[Definition~2 and Theorem~4.2]{yang} relate separated
+classes to robust classification measured by astuteness. We require
+correctness at every state with closed error boxes and distinguish
+a strict pairwise gap from a uniform one, without assuming minimizers.
+Hanna et al.\ \cite{ha} optimize distributed feature quantization
+for classification. Vaishampayan and Bollauf \cite[Theorem~5]{vb}
+analyze interactive nearest-lattice decisions with average communication
+costs. Neither probability of error zero nor finite average cost alone
+implies our pointwise stopping requirement. Here there is one stored
+report and no communication model. State identification with inputs and
+outputs \cite{v} and task-conditioned observability \cite{zx} concern
+interaction with a system; our two-copy acquisition is fixed.
+
+\paragraph{Relation to the series.}
+The threshold-certificate paper \cite{n} asks when a summary preserves
+universal formula tests. Here we ask whether observed bits determine
+a hidden predicate. Sections 1--4 and the reset example draw on the
+foundations monograph \cite{r3}; they are background, not independent
+claims of novelty. Paper V \cite{pv} addresses interventions on a changing
+state. The central contribution is the restricted-rim classification and its witness search. Theorem~\ref{thm:arms} gives an exact
+classification for the stated two-branch prior and inclusive tests.
+The race is a direct search for either of two strict inequalities.
+Theorem~\ref{thm:radius} combines an elementary grid estimate with a
+prior realizing each boundary. We make no priority claim for search,
+compactness, separation by a grid, or the topology of verification.
+The comparisons above are not an exhaustive priority search.
+
+\paragraph{Lean 4 correspondence.}
+Use the \source{} at revision \code{55bc550} and the seven files supplied
+with this manuscript. The module \code{FoundationProfile.lean} contains
+the earlier results; \code{CutRecognition.lean} imports it.
+\code{PositiveNoise.lean} imports the latter; \code{Review.lean}
+imports \code{PositiveNoise.lean}. The executable core
+\code{SearchKernel.lean} imports only \code{Std}. The bridge
+\code{Search.lean} imports both \code{Review.lean} and the core. \code{Audit.lean} imports \code{Search.lean}. All seven are
+supplements, not part of the default build. In the table, names are
+given relative to \code{Nullivance.FoundationsI} (first three rows) and
+\code{Nullivance.PaperIII} (remaining rows).
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Statement & Selected Lean declarations\\ \midrule
+Passive profiles & \code{profile_eq_iff}, \code{faithful_iff}, \code{local_passive}\\
+Probes & \code{probe_eq}, \code{active_iff}, \code{full_iff}, \code{strict_gap}\\
+Noise and reset & \code{noise_iff}, \code{noisy_fails}, \code{margin_suffices}, \code{erased}\\
+Interval criterion & \code{cuts_iff}, \code{univ_iff}\\
+Product reduction & \code{grid_iff}, \code{first_cut}, \code{finite_gap}\\
+Finite menu & \code{grid_finite}, \code{three_cuts}, \code{sharp}\\
+Boundary examples & \code{low_one}, \code{high_real}, \code{high_impossible}, \code{correlated}\\
+Local to global & \code{local_supply}, \code{local_global}, \code{high_no_local}\\
+Correlated prior & \code{coupled_local}, \code{coupled_no_menu}, \code{scan_correct}\\
+Rim, finite & \code{short_cert}, \code{mandatory}, \code{least_menu}, \code{finite_iff}\\
+Rim, search & \code{search_iff}, \code{controller_iff}, \code{finds_iff}\\
+Witness & \code{first_hit}, \code{scan_until}, \code{exported}, \code{scan_complete}\\
+Cost and continuation & \code{pairs_exact}, \code{scan_resume}\\
+Vocabulary & \code{path_spec}, \code{path_lower}, \code{palette_barrier}\\
+Two exposed bits & \code{two_bit_local}, \code{one_port_fails}, \code{two_bit_export}\\
+Positive covers & \code{cover_injection}, \code{exact_cover}, \code{countable_cover_iff}\\
+Local questions & \code{word_closed}, \code{local_protocol_lower}\\
+Names & \code{metric_iff}, \code{extend_name}, \code{prefix_yes_iff}\\
+Full triangle & \code{tri_label}, \code{tri_rule}, \code{tri_local}, \code{tri_no}\\
+Schedules & \code{fixed_blocks_iff}, \code{filter_iff}, \code{schedule_iff}\\
+Single-bit criterion & \code{controller_gap}, \code{compile_adaptive}, \code{unbounded_depth}\\
+Two branches & \code{fork_real}, \code{fork_menu}, \code{online_gap}\\
+Controller & \code{race_cost}, \code{driver_sound}, \code{driver_solves}\\
+Interface and cost & \code{strict_comparator}, \code{driver_hit}, \code{driver_budget}\\
+Distance & \code{critical_cut}\\
+Critical radius & \code{finer_menu}, \code{one_radius}, \code{possible_radius}\\
+Tuned examples & \code{tuned_below}, \code{tuned_gap}, \code{tuned_above}\\
+\bottomrule\end{tabular}
+\end{center}
+
+\paragraph{Reproduction and limits.}
+Run the library gate first, then the supplied \code{verify.py} in full mode.
+The scripts check the declarations and their axiom dependencies.
+The topology interpretation, compactness corollary, dyadic schedule,
+rational-only corollary and ceiling arithmetic are paper arguments.
+For arbitrary local questions Lean checks the lower bound; the reverse
+direction reuses the comparison protocol on paper. Lean checks the
+prefix statement, not a formalization of Type-2 machines.
+The empty-menu lower bound in the reflected example, the six-comparison
+implementation, the common-error illustration and the numerical walkthrough
+are arguments on paper. The positive-noise controller is a recursive Lean
+model. Its fuel includes a final halt instruction; the budget theorems concern
+rounds and fuel, not processor time. The existential Lean decoders use
+predicates, not extracted programs. No sensor data or hardware validation
+is claimed. AI assisted analysis, formalization and drafting.
+
+\paragraph{What would change the conclusion?}
+The example relies on excluded endpoints in the state prior, not on
+open error intervals. Adding the level $.20$ to both branches in
+Figure~\ref{fig:corner} makes the excluded corner feasible for both
+labels. Adding it to just one branch still permits real decoding by
+testing the \emph{other} branch strictly above $.10$, but prevents
+finite stopping there. Conversely, replacing the lower limit on
+\emph{one} branch by $.21$ creates a common buffer; a single inclusive
+cut at $.11$ works. Thus the quantifiers over the two branches cannot
+be interchanged.
+
+These conclusions do not imply a physical sensor can realize
+arbitrarily close thresholds. For a finite-precision device with
+a fixed finite repertoire of cuts, even an unbounded sequence of
+questions on one stored report reveals at most that repertoire's
+array. A new measurement, different comparator semantics or a restricted
+error set requires a different analysis.
+
+\paragraph{Reading the results side by side.}
+For the restricted rim in Section~9 only, the following are exact
+conditions. The first two rows count different resources. The third
+allows infinitely many possible pivots across the population but only
+a finite run on each promised input. The last row changes the input
+representation, not the physical noise radius.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Task & Condition on $E\subseteq I$\\\midrule
+Two local bits, pivot supplied & None\\
+One finite menu for all reports & Finite\\
+Terminating comparison tree, real cuts & Countable\\
+Terminating comparison tree, rational cuts & $E\subseteq\mathbb Q$\\
+Positive verification on all fast names & Empty\\\bottomrule
+\end{tabular}
+\end{center}
+For example, a single irrational rim parameter requires only a finite
+real menu but defeats every rational menu and every rational-cut
+schedule. Conversely, all rational parameters together defeat every
+finite menu but admit one rational schedule. Thus the number of
+values needed and the ability to express them must be specified
+separately.
+\clearpage
+\begin{thebibliography}{19}\small\raggedright
+\bibitem{b} A. Baltag and J. van Benthem. Knowability as continuity: a topological account of informational dependence.
+\href{https://arxiv.org/abs/2401.06962}{arXiv:2401.06962}.
+\bibitem{k} K. Genin and K. T. Kelly. The topology of statistical verifiability.
+\href{https://arxiv.org/abs/1707.09378}{TARK 2017}.
+\bibitem{a} A. Achilleos and V. Kyriakou. A topological framework for finite
+behavioural observations and verification.
+\href{https://arxiv.org/abs/2606.23975}{arXiv:2606.23975}.
+\bibitem{v} P. van den Bos and F. Vaandrager. State identification for labeled
+transition systems with inputs and outputs.
+\href{https://arxiv.org/abs/1907.11034}{arXiv:1907.11034}.
+\bibitem{n} T. T. Lam. Nullivance Logic: Exact Threshold Certificates and the
+Limits of Measurement Summaries. \href{https://www.alphaxiv.org/abs/2612.nullivance-logic-threshold-certificates}{alphaXiv preprint}.
+\bibitem{sh} C. E. Shannon. The zero error capacity of a noisy channel.
+\href{https://doi.org/10.1109/TIT.1956.1056798}{IRE Trans. Inf. Theory 2(3), 8--19 (1956)}.
+\bibitem{ha} O. A. Hanna, Y. H. Ezzeldin, T. Sadjadpour, C. Fragouli and
+S. Diggavi. On distributed quantization for classification.
+\href{https://arxiv.org/abs/1911.00216}{arXiv:1911.00216}.
+\bibitem{r3} T. T. Lam. Foundations of Nullivance, R3,
+English edition. \href{https://doi.org/10.5281/zenodo.25649569}{Zenodo archive}.
+\bibitem{pv} T. T. Lam. Recognizing an Initial Property from State-Changing Measurements: Sharp Budgets and Retention under Bounded Errors.
+\href{https://www.alphaxiv.org/abs/2612.nullivance-state-changing-measurements}{alphaXiv preprint}.
+\bibitem{zx} L. Zhang and C. Xu. Certified task-conditioned active observability.
+\href{https://arxiv.org/abs/2609.28520}{arXiv:2609.28520}.
+\bibitem{vb} V. A. Vaishampayan and M. F. Bollauf. Interactive nearest
+lattice point search in a distributed setting: two dimensions.
+\href{https://arxiv.org/abs/1801.10491}{arXiv:1801.10491}.
+\bibitem{hp} P. Hancock, D. Pattinson and N. Ghani.
+Representations of stream processors using nested fixed points.
+\href{https://arxiv.org/abs/0905.4813}{Logical Methods in Computer Science 5(3:9), 1--17 (2009)}.
+\bibitem{kar} O. Karlova. On $C$-embedded subspaces of the Sorgenfrey plane.
+\href{https://doi.org/10.4995/agt.2015.3161}{Applied General Topology 16(1), 65--74 (2015)}, p.~72.
+\bibitem{yang} Y.-Y. Yang, C. Rashtchian, H. Zhang, R. Salakhutdinov and K. Chaudhuri.
+A closer look at accuracy vs.\ robustness.
+\href{https://arxiv.org/abs/2003.02460}{arXiv:2003.02460}.
+\bibitem{blanc} G. Blanc, C. Koch, J. Lange and L.-Y. Tan.
+The query complexity of certification.
+\href{https://arxiv.org/abs/2201.07736}{arXiv:2201.07736}.
+\bibitem{goles} E. Goles, P.-E. Meunier, I. Rapaport and G. Theyssier.
+Communication complexity and intrinsic universality in cellular automata.
+\href{https://arxiv.org/abs/0912.1777}{arXiv:0912.1777}.
+\bibitem{klug} M. R. Klug. Comparison communication protocols.
+\href{https://arxiv.org/abs/2204.08037}{arXiv:2204.08037}.
+\bibitem{pauly} A. Pauly. On the topological aspects of the theory of represented spaces.
+\href{https://arxiv.org/abs/1204.3763}{arXiv:1204.3763}.
+\bibitem{kayal} C. Kayal, S. Laplante, \'E. Larroque, K. Pr\=usis and J. Vihrovs.
+Certification complexity of Boolean functions.
+\href{https://arxiv.org/abs/2609.26757}{arXiv:2609.26757}.
+\end{thebibliography}
+\end{document}

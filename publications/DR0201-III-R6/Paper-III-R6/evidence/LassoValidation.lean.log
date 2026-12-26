@@ -1,0 +1,12 @@
+'Nullivance.Recognition.advanceOrbitCounted_exact' depends on axioms: [propext]
+'Nullivance.Recognition.checkOrbitLasso_spec' depends on axioms: [propext]
+'Nullivance.Recognition.checkOrbitLasso_cost' depends on axioms: [propext]
+'Nullivance.Recognition.checkedLasso_tail' depends on axioms: [propext]
+'Nullivance.Recognition.checkedLasso_cutoff' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.checkedLasso_observation_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedLasso_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkedLasso_encoded_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.checkAndScanContact_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.lasso_infinite_limit' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.lasso_transient_regression' does not depend on any axioms
+'Nullivance.Recognition.lasso_forged_regression' does not depend on any axioms

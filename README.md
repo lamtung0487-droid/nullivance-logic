@@ -7,6 +7,16 @@ formalization. The repository contains a propositional two-channel logic, a
 finite-domain quantified extension, canonical mathematical documentation, and
 manuscripts on foundations, threshold certificates and active recognition.
 
+## Paper III · Threshold search in the α/Θ model · R6
+
+[When Can Short Certificates Be Found? (English PDF)](publications/DR0201-III-R6/Paper-III-R6/III.pdf) ·
+[Lean proofs, verification logs and reproduction guide](publications/DR0201-III-R6/) ·
+[Download the R6 bundle](publications/DR0201-III-R6/Paper-III-R6.zip)
+
+Paper III distinguishes having a short certificate for each stored report from
+having one strategy that can always find it. It also separates exact threshold
+queries from access to increasingly accurate rational approximations.
+
 ## Foundations R3 and Paper V · DR-0201
 
 [Zenodo: R3 in English and Vietnamese, Paper V and sources](https://doi.org/10.5281/zenodo.25649569) ·

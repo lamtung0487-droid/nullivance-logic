@@ -1,0 +1,13 @@
+'Nullivance.InfiniteFO.analyzeRelationalEqualityROBDD_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.equalityTransitivityEqBool_theory_tautology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Nullivance.InfiniteFO.equalityTransitivityEqBool_theory_tautology._native.native_decide.ax_1_1]
+'Nullivance.InfiniteFO.equalityTransitivityBoundary_theory_repaired' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Nullivance.InfiniteFO.equalityTransitivityEqBool_theory_tautology._native.native_decide.ax_1_1]
+'Nullivance.InfiniteFO.equalityTransitivityViolation_theory_contradiction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Nullivance.InfiniteFO.equalityTransitivityViolation_theory_contradiction._native.native_decide.ax_1_1]

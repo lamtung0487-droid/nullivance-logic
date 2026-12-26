@@ -1,0 +1,79 @@
+'Nullivance.InfiniteFO.exactFiniteEncoding_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.exactFiniteEqualityValuation_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.decideExactFiniteOpenEquality_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.decideExactFiniteOpenEquality_eq_direct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.InfiniteFO.decideExactFiniteOpenEquality_enumeration_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.InfiniteFO.exactFiniteEnumeration_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.decideFiniteOpenEquality_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.decideFiniteOpenEquality_eq_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.equalityFragmentCheck_correct' depends on axioms: [propext]
+'Nullivance.InfiniteFO.checkedFiniteOpenEquality_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.checkedFiniteOpenEquality_accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+[true, true, true]
+(false, true)
+'Nullivance.InfiniteFO.namedEqualityClasses_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.compactEqualityEncoding_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.compactEqualityEncoding_image_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.decideCompactOpenEquality_infinite_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.InfiniteFO.decideFreshCompactOpenEquality_target_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.InfiniteFO.decideFreshCompactOpenEquality_infinite_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.InfiniteFO.decideFreshCompactOpenEquality_finite_capacity_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.InfiniteFO.decideFreshCompactOpenEquality_eq_encoded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[true, true, true, true, true]
+((13, 13, 13), 7, 7, 7)
+'Nullivance.InfiniteFO.freeAssignmentEncoding_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.freeAssignmentEncoding_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.freeAssignmentEncoding_sameType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.decideEncodedOpenEquality_infinite_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[true, false, true, false, true, true]
+'Nullivance.InfiniteFO.hasFreshCapacity_of_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.hasFreshCapacity_of_finite_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.open_equality_infinite_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.open_equality_infinite_finite_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.open_equality_hashed_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.decideOpenEqualityHashed_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.decideOpenEqualityHashed_infinite_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[true, true, true]
+'Nullivance.InfiniteFO.capacityEquiv_of_equiv' depends on axioms: [propext, Quot.sound]
+'Nullivance.InfiniteFO.decideQuantifiedEqualityHashed_finite_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.InfiniteFO.decideQuantifiedEqualityHashed_finite_cutoff_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.InfiniteFO.hashedOrbit_finite_semantics_and_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.hashedOrbit_infinite_semantics_and_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed_collision_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.InfiniteFO.runQuantifiedEqualityOrbitHashed_weighted_collision_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.InfiniteFO.finiteEqualityParameter_representative_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.InfiniteFO.HashCost.probeAssocList_comparisons_eq_entries_of_missing' depends on axioms: [propext]
+[((2, 2, 0, 0), 0, 8, 14), ((6, 6, 1, 1), 12, 25, 54), ((42, 40, 2, 34), 164, 236, 448), ((4, 3, 1, 1), 7, 15, 30)]
+[true, true, true, true]
+(true, false, true)
+[(1, 2740071928353135321, 11), (4, 4485513305873415533, 11)]

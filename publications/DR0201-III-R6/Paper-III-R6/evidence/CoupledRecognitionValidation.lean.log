@@ -1,0 +1,112 @@
+Nullivance.Recognition.Destructive.Steering.overlap {S A : Type} (M : Steering.Sensor S A) (s t : S) (a : A) :
+  (∃ y, (Steering.dev M).allows s a y ∧ (Steering.dev M).allows t a y) ↔ |M.signal s a - M.signal t a| ≤ 2 * M.ε
+'Nullivance.Recognition.Destructive.Steering.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Steering.preserves_iff {S A : Type} (M : Steering.Sensor S A) (P : S → Prop)
+  (B : Belief S) (a : A) :
+  (∀ (y : ℝ), Steering.Intact P (after (Steering.dev M) B a y)) ↔
+    ∀ (x s z t : S), B x s → B z t → P x → ¬P z → M.step s a = M.step t a → 2 * M.ε < |M.signal s a - M.signal t a|
+'Nullivance.Recognition.Destructive.Steering.preserves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Steering.intact_of_win {S A : Type} (M : Steering.Sensor S A) (P : S → Prop)
+  {B : Belief S} {k : ℕ} (w : Win (Steering.dev M) P B k) : Steering.Intact P B
+'Nullivance.Recognition.Destructive.Steering.intact_of_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Steering.gap_iff {S A : Type} (M : Steering.Sensor S A) (P : S → Prop) (B : Belief S)
+  (a : A) : Steering.Gap M P B a ↔ ∀ (y : ℝ), ∃ b, Uniform P (after (Steering.dev M) B a y) b
+'Nullivance.Recognition.Destructive.Steering.gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Steering.guide_iff {S A : Type} (M : Steering.Sensor S A) (P : S → Prop)
+  (B : Belief S) (k : ℕ) : Steering.Guide M P B k ↔ Win (Steering.dev M) P B (k + 1)
+'Nullivance.Recognition.Destructive.Steering.guide_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.original (b : Bool) (x : Coupled.V) :
+  Alpha.Q (Coupled.pack (Coupled.label b) b x) ↔ x = Coupled.base
+'Nullivance.Recognition.Destructive.Coupled.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.mix_eq (b q : Bool) (x : Coupled.V) :
+  Coupled.mix q (Coupled.code b x) = Coupled.code true (if q = b then Coupled.dbl x else Coupled.base)
+'Nullivance.Recognition.Destructive.Coupled.mix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.dbl_zero : Coupled.dbl Coupled.base = Coupled.base
+'Nullivance.Recognition.Destructive.Coupled.dbl_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.dbl_val (x : Coupled.V) : ↑(Coupled.dbl x) = min (1 / 4) (2 * ↑x)
+'Nullivance.Recognition.Destructive.Coupled.dbl_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.growth (x : Coupled.V) (n : ℕ) :
+  ↑(Coupled.rise x n) = min (1 / 4) (2 ^ n * ↑x)
+'Nullivance.Recognition.Destructive.Coupled.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.chain_ok (r : Coupled.Config) (n : ℕ) (b : Bool) (x : Coupled.V) (p : Prop)
+  (yes : p → Coupled.rise x n = Coupled.base) (no : ¬p → 2 * r.ε < ↑(Coupled.rise x n)) :
+  Correct (Steering.dev (Coupled.sensor r)) (Coupled.chain r n b) (Coupled.pack Alpha.spent b x) p
+'Nullivance.Recognition.Destructive.Coupled.chain_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.strategy_ok (r : Coupled.Config) {n : ℕ} (h : Coupled.Hit r n) :
+  Safe (Steering.dev (Coupled.sensor r)) Alpha.Q (start (Coupled.prior r)) (Coupled.strategy r n)
+'Nullivance.Recognition.Destructive.Coupled.strategy_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.hard (r : Coupled.Config) {k : ℕ} {t : Policy Coupled.Action ℝ k}
+  (h : Safe (Steering.dev (Coupled.sensor r)) Alpha.Q (start (Coupled.prior r)) t) (b : Bool) :
+  Coupled.Duo r t (Coupled.label b) b r.δ
+'Nullivance.Recognition.Destructive.Coupled.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.common (r : Coupled.Config) {k : ℕ} {t : ℝ → Policy Coupled.Action ℝ k}
+  {c : Alpha.Side} {b : Bool} {x : Coupled.V} (h : Coupled.Duo r (Policy.ask Coupled.Action.listen t) c b x) :
+  Coupled.Duo r (t (Alpha.θ c)) Alpha.spent b x
+'Nullivance.Recognition.Destructive.Coupled.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.force_switch (r : Coupled.Config) {k : ℕ} {t : ℝ → Policy Coupled.Action ℝ k}
+  {c : Alpha.Side} {b : Bool} {x : Coupled.V} {q : Bool}
+  (h : Coupled.Duo r (Policy.ask (Coupled.Action.pulse q) t) c b x) :
+  q = b ∧ Coupled.Duo r (t (Alpha.θ c)) Alpha.spent true (Coupled.dbl x)
+'Nullivance.Recognition.Destructive.Coupled.force_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.need_gap (r : Coupled.Config) {k : ℕ} {t : ℝ → Policy Coupled.Action ℝ k}
+  {c : Alpha.Side} {b : Bool} {x : Coupled.V} {q : Bool}
+  (h : Coupled.Duo r (Policy.ask (Coupled.Action.takeSample q) t) c b x) : 2 * r.ε < ↑x
+'Nullivance.Recognition.Destructive.Coupled.need_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.lower (r : Coupled.Config) {k : ℕ} {t : Policy Coupled.Action ℝ k}
+  {c : Alpha.Side} {b : Bool} {x : Coupled.V} (h : Coupled.Duo r t c b x) :
+  ∃ n, n + 1 ≤ k ∧ 2 * r.ε < ↑(Coupled.rise x n)
+'Nullivance.Recognition.Destructive.Coupled.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.immediate (r : Coupled.Config) (g : 2 * r.ε < ↑r.δ) :
+  Steering.Gap (Coupled.sensor r) Alpha.Q (start (Coupled.prior r)) (Coupled.Action.takeSample true)
+'Nullivance.Recognition.Destructive.Coupled.immediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.threshold (r : Coupled.Config) (n : ℕ) :
+  Coupled.Hit r n ↔ 2 * r.ε < 1 / 4 ∧ 2 * r.ε < 2 ^ n * ↑r.δ
+'Nullivance.Recognition.Destructive.Coupled.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.hit_later (r : Coupled.Config) {n m : ℕ} (h : Coupled.Hit r n) (le : n ≤ m) :
+  Coupled.Hit r m
+'Nullivance.Recognition.Destructive.Coupled.hit_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.exact_budget (r : Coupled.Config) (k : ℕ) :
+  Coupled.Goal r k ↔ 1 ≤ k ∧ 2 * r.ε < ↑r.δ ∨ 2 ≤ k ∧ Coupled.Hit r (k - 2)
+'Nullivance.Recognition.Destructive.Coupled.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.possible (r : Coupled.Config) : (∃ k, Coupled.Goal r k) ↔ 2 * r.ε < 1 / 4
+'Nullivance.Recognition.Destructive.Coupled.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.steer (r : Coupled.Config) (k : ℕ) :
+  Steering.Guide (Coupled.sensor r) Alpha.Q (start (Coupled.prior r)) k ↔
+    2 * r.ε < ↑r.δ ∨ 1 ≤ k ∧ 2 * r.ε < 1 / 4 ∧ 2 * r.ε < 2 ^ (k - 1) * ↑r.δ
+'Nullivance.Recognition.Destructive.Coupled.steer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.schedule (r : Coupled.Config) {l : List Coupled.Action} {k : ℕ}
+  {t : Policy Coupled.Action ℝ k} {b : Bool} {c : Alpha.Side} (small : ↑r.δ ≤ 2 * r.ε) (f : Follows l t)
+  (h : Coupled.Duo r t c b r.δ) : Coupled.firstMove l = some (Coupled.Action.pulse b)
+'Nullivance.Recognition.Destructive.Coupled.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.no_fixed (r : Coupled.Config) {l : List Coupled.Action} {k : ℕ}
+  {t : Policy Coupled.Action ℝ k} (small : ↑r.δ ≤ 2 * r.ε) (f : Follows l t) :
+  ¬Safe (Steering.dev (Coupled.sensor r)) Alpha.Q (start (Coupled.prior r)) t
+'Nullivance.Recognition.Destructive.Coupled.no_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.listen_intact (r : Coupled.Config) (y : ℝ) :
+  Steering.Intact Alpha.Q (after (Steering.dev (Coupled.sensor r)) (start (Coupled.prior r)) Coupled.Action.listen y)
+'Nullivance.Recognition.Destructive.Coupled.listen_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.pulse_loss (r : Coupled.Config) (q : Bool) :
+  ¬∀ (y : ℝ),
+      Steering.Intact Alpha.Q
+        (after (Steering.dev (Coupled.sensor r)) (start (Coupled.prior r)) (Coupled.Action.pulse q) y)
+'Nullivance.Recognition.Destructive.Coupled.pulse_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.apart_ne (r : Coupled.Config) {k : ℕ} {t : Policy Coupled.Action ℝ k}
+  {s z : Alpha.State} (h : Coupled.Apart r t s z) : s ≠ z
+'Nullivance.Recognition.Destructive.Coupled.apart_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.aliases (r : Coupled.Config) (q : Bool) :
+  Coupled.mix q (Coupled.code true (Coupled.near r)) = Coupled.mix q (Coupled.code true Coupled.top)
+'Nullivance.Recognition.Destructive.Coupled.aliases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.no_retention (r : Coupled.Config) {k : ℕ} {t : Policy Coupled.Action ℝ k}
+  {c : Alpha.Side} (small : ↑r.δ ≤ 2 * r.ε) (h : Coupled.Duo r t c true r.δ)
+  (p : Coupled.Apart r t (Coupled.pack c true (Coupled.near r)) (Coupled.pack c true Coupled.top)) : False
+'Nullivance.Recognition.Destructive.Coupled.no_retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.strong_iff (r : Coupled.Config) (k : ℕ) :
+  Coupled.Strong r k ↔ 1 ≤ k ∧ 2 * r.ε < ↑r.δ
+'Nullivance.Recognition.Destructive.Coupled.strong_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.check_spec (r : Coupled.Config) (k : ℕ) (δ ε : ℚ) (hd : ↑δ = ↑r.δ)
+  (he : ↑ε = r.ε) :
+  ((Coupled.check k δ ε).1 = true ↔ Coupled.Goal r k) ∧ ((Coupled.check k δ ε).2 = true ↔ Coupled.Strong r k)
+'Nullivance.Recognition.Destructive.Coupled.check_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+(false, false)
+(true, false)
+(true, true)

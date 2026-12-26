@@ -1,0 +1,1749 @@
+{
+  "status": "passed",
+  "started_utc": "2026-12-26T08:45:46.440920+00:00",
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "lean-version.log",
+      "sha256": "2663f5dc5e5250d355b484788e6fc7db0c7420e21bc691f988c0d71c4288f52d",
+      "dependencies": [],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "log": "lake-build.log",
+      "sha256": "905bce0d5341069be455f335d68f4cd0f6d581c5269c13a3bb97cb330050b46c",
+      "dependencies": [],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "AcquisitionCheckValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "AcquisitionCheckValidation.lean.log",
+      "sha256": "a624ef9ade3794fb34cb5af63cb77bc5a8edb9f09f98d226bbe9251c0c3a8121",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "AccumulatorAcquisitionValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "AccumulatorAcquisitionValidation.lean.log",
+      "sha256": "6471de7d99eff3981a07fe092248a39fd43906f43b62c16d2889cd0603c85c11",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "AcquisitionWorkDeltaValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "AcquisitionWorkDeltaValidation.lean.log",
+      "sha256": "b7dc397e9b37194ac3cdf47f247fcac3705021d4b8a4b4d20f1f21f4aae377f3",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "AllocationTraceValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "AllocationTraceValidation.lean.log",
+      "sha256": "59e13ac1eb0b9cd711210d663dff11e687641088f4789e592bec8ee2fb0147ab",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "AllowanceDigitsValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "AllowanceDigitsValidation.lean.log",
+      "sha256": "2e698308aa2729ba50ae32812e1f6972d2c1ba980c63c1ca1881a81f3515006c",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "AxiomBoundaryValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "AxiomBoundaryValidation.lean.log",
+      "sha256": "b27aa6ef24ec21357ac0eee46f3a88b1deb2dc7c15206af170db2d15f9005faa",
+      "dependencies": [
+        "Classical.choice",
+        "Nullivance.InfiniteFO.equalityTransitivityEqBool_theory_tautology._native.native_decide.ax_1_1",
+        "Nullivance.InfiniteFO.equalityTransitivityViolation_theory_contradiction._native.native_decide.ax_1_1",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": true
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "BoundedReceiveValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "BoundedReceiveValidation.lean.log",
+      "sha256": "ae0a34ba847900ee3c08adc8204ad9b25bb16956c17f8aad1c5cc0cb98690d45",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ArchiveHistoryValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "ArchiveHistoryValidation.lean.log",
+      "sha256": "c881b5742de01c008c03665b6755349fa646ab3b9215f652bd3af19558662c69",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ByteArrayValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "ByteArrayValidation.lean.log",
+      "sha256": "a198b18a2d5b9f5a86b132492f5cd3bac262bf3693ea35d0cfbd1267ad4376f6",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ByteSourceValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "ByteSourceValidation.lean.log",
+      "sha256": "7604830ecefde9be0a764dafd02f52ea16b68f280399a75bf2a64f82302ffd41",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ByteWireValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "ByteWireValidation.lean.log",
+      "sha256": "ab8592881f2400faf762ae23d298d358d5259cf4f2f04737d2e62b81a254a2bd",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ChunkedCostValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "ChunkedCostValidation.lean.log",
+      "sha256": "141fffd6a4f1a39b74c189d7de52316e05cf680e0106777f658d40a7aaf7f8e9",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ChunkedReferenceValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "ChunkedReferenceValidation.lean.log",
+      "sha256": "648e3e7c7090bb3205e762200200384e7e81bcc7b9484924cfd3e7d7ad689091",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "CompanionValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "CompanionValidation.lean.log",
+      "sha256": "180af9cd192cda0adec74d7cbf7e7e9ce1f8cce493e5cce80a287ae01ad0b6d1",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "CompatibleSetValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "CompatibleSetValidation.lean.log",
+      "sha256": "953140681f2cb25daff43c661efa65bbaab72509d534a5eb52fe5f1c340a8534",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ContactPayloadValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "ContactPayloadValidation.lean.log",
+      "sha256": "01a43cae9ca8dcf50e39172d1ebe564a556264115ef836e043bebfc14e6eb02a",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ContactReductionValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "ContactReductionValidation.lean.log",
+      "sha256": "392c5016d880cfa9c28ad3c92a204441f5269feb54996325208c957bd9619c6f",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "CoupledRecognitionValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "CoupledRecognitionValidation.lean.log",
+      "sha256": "58a571f57ec1e1d163134d163c667e63360fab4e6d71234f2959ff6caa9ae481",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "CrossRecognitionValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "CrossRecognitionValidation.lean.log",
+      "sha256": "16956aced47fcf08128e072e5f8ece850b282a45cf7375373cd9302a1298d1a0",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "DestructiveRecognitionValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "DestructiveRecognitionValidation.lean.log",
+      "sha256": "999dd61eaefd8bde4010942f467090b60507fc823801bb4d4ab4e7af39adf874",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "DigitContactTestValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "DigitContactTestValidation.lean.log",
+      "sha256": "a4f022ecf816c592550d401c7a3f9539540e9bb8add058b9d4edc226b87944c4",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "DigitImportCostValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "DigitImportCostValidation.lean.log",
+      "sha256": "e64c301278225c6b9dd4bb4a123827aef480e1119d174b321b732cf59bc02e48",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "DigitRowContractValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "DigitRowContractValidation.lean.log",
+      "sha256": "decda392844b9b989b9f41c5751e667e49d29d5942c1d074bfe9e660c734bd0d",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ExportLivenessValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "ExportLivenessValidation.lean.log",
+      "sha256": "165067f6983d3730610c86984f70399f032c8aa8fc281a485a54e8231bdd060d",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "FormulaBoxValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "FormulaBoxValidation.lean.log",
+      "sha256": "f46fbeb4b3bee32d380bd5c3b055df842bead5a4461f49236e5edbdbdebd0294",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "FusedAcquisitionValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "FusedAcquisitionValidation.lean.log",
+      "sha256": "537fb4dfbeb8fbb4dd023c695f24324048e54b4a66d8ca6962746c54bcf2ec77",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "FusedDigitsValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "FusedDigitsValidation.lean.log",
+      "sha256": "84c6e87292950fe2e4c714b21cd1835b3815b557f4c90e0ad8af5d32d1164d29",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "FusedReferenceValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "FusedReferenceValidation.lean.log",
+      "sha256": "21bffe2175d6889e91af6a301d3ffa2dccc29cdbbaf02a35945ae592a176a6a7",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "GuardedRestoreValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "GuardedRestoreValidation.lean.log",
+      "sha256": "e55faf8ca2459458ab7b323cf41b88e598eb10834a47a544b542aaa276f9a252",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "InputLimitsValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "InputLimitsValidation.lean.log",
+      "sha256": "98642379691c01bfc42822e39e618a441f387a848fed788080581bb56a61de71",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "IntervalWireValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "IntervalWireValidation.lean.log",
+      "sha256": "d6567d81fdaeb20d422bf30315d92da0947b2444bd90c93a315148d5c9e7c5ed",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "JointAppendValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "JointAppendValidation.lean.log",
+      "sha256": "7746b4db16651335f14560ebd0d2413235fa8cec98dcceff225f32483f5aa6f5",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "JointMeasurementValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "JointMeasurementValidation.lean.log",
+      "sha256": "fc4dba90496da7316eb4f61c1fb4acc97351e9cc412c775bd425b4602019bde5",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "JointSnapshotValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "JointSnapshotValidation.lean.log",
+      "sha256": "f0153e9e1688fc2c952ce6ed1ae060783ea305c0a06761b1e6a654a6b8dd99b0",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "LassoDiscoveryValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "LassoDiscoveryValidation.lean.log",
+      "sha256": "44783bf29692958848a4fcf21702c94648925805539b4f25f5e3f63c43192748",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "LassoValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "LassoValidation.lean.log",
+      "sha256": "6f0dddc585f3e8b7cf4af62de20b095035a26577ac3ce26fa01bf2f9d90b8660",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "MarkedDigitsValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "MarkedDigitsValidation.lean.log",
+      "sha256": "ab1bcaab7f8d97bd5bfef0f6b0960de810e26bdb86c03e73e89a4c82f0e901ea",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ObservationImportValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "ObservationImportValidation.lean.log",
+      "sha256": "b11a869c3ccba33ac375dac1111efea4da52a3e3b704ffdbd5cdad02cf7e901d",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "PlaneRecognitionValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "PlaneRecognitionValidation.lean.log",
+      "sha256": "4b8638fda77fb0d28a9593a620d874c9773559330bffef655df115fce6e7ea89",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "LibraryTrustValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "LibraryTrustValidation.lean.log",
+      "sha256": "0de3bf2505ca1d2cfa020f347e26973f45e3da051b10dafb5ec069dac14458a8",
+      "dependencies": [],
+      "native_dependency": true,
+      "library_trust": {
+        "declarations_checked": 10181,
+        "native_edges": 93,
+        "native_consumers": 93,
+        "native_axioms": [
+          "Nullivance.InfiniteFO.atLeastThree_orbit_syntax_strictly_smaller._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.checkedFiniteOpenEquality_rejection_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.compactOpen_class_count_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.compactOpen_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.decideQuantifiedEqualityOrbits_atLeastThree._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.decideQuantifiedEqualityOrbits_singleton_false_at_infinite_cutoff._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.decideQuantifiedEqualityOrbits_universalReflexivity._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.decideQuantifiedEquality_atLeastTwo._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.decideQuantifiedEquality_singleton_false_at_infinite_cutoff._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.decideQuantifiedEquality_universalReflexivity._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.encodedOpen_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.equalityOrbitLeafCount_first_values._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.equalityOrbitNodeCount_first_values._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.equalityTransitivityEqBool_theory_tautology._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.equalityTransitivityViolation_theory_contradiction._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.exactOpen_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.exactOpen_singleton_fresh_boundary._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.freeAssignmentEncoding_empty_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.freeAssignmentEncoding_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.hashedCost_atLeastThree_amortized_bound_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.hashedCost_atLeastThree_bucket_potential_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.hashedCost_atLeastThree_closed_bound_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.hashedCost_atLeastThree_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.hashedCost_collision_rank_growth_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.hashedCost_distinct_hashes_same_bucket_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.hashedDomain_singleton_boundary_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.hashedDomain_small_finite_matrix_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.hashedMemo_atLeastThree_closed_envelopes._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.hashedMemo_atLeastThree_stats._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.hashedMemo_atLeastThree_weighted_accounting._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.hashedMemo_atLeastTwo_stats._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.hashedMemo_repeatedSubformula_stats._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.hashedMemo_universalReflexivity_stats._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.hashedMemo_weighted_rank_growth_regressions._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.openEquality_partition_boundary_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.openEquality_small_finite_regression._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.recursiveMemo_atLeastThree_stats._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.recursiveMemo_atLeastTwo_stats._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.recursiveMemo_repeatedSubformula_stats._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.recursiveMemo_universalReflexivity_stats._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.singletonDomainSentence_false_on_bool._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.singletonDomainSentence_true_on_unit._native.native_decide.ax_1_1",
+          "Nullivance.InfiniteFO.used_count_only_memo_key_is_unsound._native.native_decide.ax_1_1",
+          "Nullivance.Metatheory.card_allSigns._native.native_decide.ax_1_1",
+          "Nullivance.Recognition.abstention_regression._native.native_decide.ax_1_1",
+          "Nullivance.Recognition.rational_probe_regression._native.native_decide.ax_1_1"
+        ]
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "PublicationValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "PublicationValidation.lean.log",
+      "sha256": "b731f85023ebd5e64d23a3dd6331897f2f080cecf99d1d9f21ec1dbc11a632f9",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ReadArchiveHistory.lean"
+      ],
+      "exit_code": 0,
+      "log": "ReadArchiveHistory.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": [],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ReadIntervalBytes.lean"
+      ],
+      "exit_code": 0,
+      "log": "ReadIntervalBytes.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": [],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ReadJointMeasurements.lean"
+      ],
+      "exit_code": 0,
+      "log": "ReadJointMeasurements.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": [],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ReadJointSnapshot.lean"
+      ],
+      "exit_code": 0,
+      "log": "ReadJointSnapshot.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": [],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ReadJointStream.lean"
+      ],
+      "exit_code": 0,
+      "log": "ReadJointStream.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": [],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ReadObservationBytes.lean"
+      ],
+      "exit_code": 0,
+      "log": "ReadObservationBytes.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependencies": [],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "RecognitionValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "RecognitionValidation.lean.log",
+      "sha256": "b3182b9076a0bfbcc8b637e0dd4fb693cb3fc412c29a9f5d26912b3d9ab119cb",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ReferenceImportValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "ReferenceImportValidation.lean.log",
+      "sha256": "adbcc4e54a910220232a8c5778081bf76e1f23b0624374d1439f6de7a51a5397",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ReplayEncodingCostValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "ReplayEncodingCostValidation.lean.log",
+      "sha256": "4b4ee59509574388b68d976dfc5002842196dbd5384f8655859a2f2ed9a52323",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ResearchValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "ResearchValidation.lean.log",
+      "sha256": "26d8d8850ef4ef1fc5815ff2963781d8823df5f888bfc44a53520f6b88be5773",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ReusedRestoreValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "ReusedRestoreValidation.lean.log",
+      "sha256": "28d5e852ae59682681b1fd212fe964154e26d7839ccbe48aecb81defbf725c1c",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "RoutedAcquisitionValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "RoutedAcquisitionValidation.lean.log",
+      "sha256": "481ccb2b049f6c1a79bf4e49d459abd0813dabeb84a23973bf0ed44a19890889",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "RowCheckpointCostValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "RowCheckpointCostValidation.lean.log",
+      "sha256": "e02e8ba489a5023e7529e4ae9016fe48608775002de9879edc154a6c434a1fbf",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "RowCheckpointValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "RowCheckpointValidation.lean.log",
+      "sha256": "6faec8ba51575c1bcb3727fd01f8f6959ffd8415718ccb0908e360c30eb48841",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "RowRestoreCostValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "RowRestoreCostValidation.lean.log",
+      "sha256": "3397d0467099b0417b9ec73de34f7946f55c386fc77855ef5e97ff1047175635",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "SeededImportValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "SeededImportValidation.lean.log",
+      "sha256": "e08ad36bbfbfb0428f404d6163ef6ee4b50ba67edd99de7e6054caad7721c6b3",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "SourceStatusValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "SourceStatusValidation.lean.log",
+      "sha256": "cc28d0603a5ae72350c3dbbeb72499695fbc751b6e9c1f3998757cd8a68e2efd",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "StreamingEncodingValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "StreamingEncodingValidation.lean.log",
+      "sha256": "0c1dbb43f340c0f13575f22d434d248cf4f20663bfd23f010b1e01af88bd3a79",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "SymbolicLassoValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "SymbolicLassoValidation.lean.log",
+      "sha256": "c673a67d8974d54ad85615bdf2acab04ad7353a66370f9318bead03e154ea6f9",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "TableHullValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "TableHullValidation.lean.log",
+      "sha256": "0130b7f03adbffcc8db652868f646a07d3ae92dd5ecd51bb508568f5d8fe1449",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "TailDrainValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "TailDrainValidation.lean.log",
+      "sha256": "a8c8ad13596cd3d13d9fed5dba360c5bef25f4ffd2ae430e622bd2810156c734",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ThresholdPatternValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "ThresholdPatternValidation.lean.log",
+      "sha256": "107ea1df5194166664b437449c871033b6759e9d057346d4c86c7532f2b1221c",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "TwoStateValidation.lean"
+      ],
+      "exit_code": 0,
+      "log": "TwoStateValidation.lean.log",
+      "sha256": "ca09d5f26980428084ea8df39c2d89e2225bb448a69183cf927875b439578936",
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "native_dependency": false
+    }
+  ],
+  "inputs": {
+    "Nullivance/AccumulatorAcquisitionValidation.lean": "1685f31c90782aab8552e2bdfebb24d0d421d6caad1559005d5cf9cff9e09f05",
+    "Nullivance/AcquisitionCheckValidation.lean": "fd43f7518f2da1394496a2f896e51b16c5e82246b0833372a3d442fce7b7e0c4",
+    "Nullivance/AcquisitionWorkDeltaValidation.lean": "41fe8093c45faa565a3cf25112a2892503d697d15834faaf7e7c5d4e107d40ca",
+    "Nullivance/AllocationTraceValidation.lean": "0268c1616615390cf336c9c296f5baf2e9746d7ffe3427723f61598a6071e98e",
+    "Nullivance/AllowanceDigitsValidation.lean": "a0c18a6220f559246064d9e56484c26b7d3f4ba280f9d8cecf19a84ce9b55098",
+    "Nullivance/ArchiveHistoryValidation.lean": "afa4abed5248d291ad9344336f6530e3308a6700657820c2f7cdd54c218d1100",
+    "Nullivance/AxiomBoundaryValidation.lean": "41f14f821f708eea443157571391f32c9b36c33599fbbe29b878024c4fb31aee",
+    "Nullivance/BoundedReceiveValidation.lean": "4a761b5f804dcf2e5774af0a0db78d0795c8ee08e8220855af490d4843ade861",
+    "Nullivance/ByteArrayValidation.lean": "8dafa526996b900f806b879b1810993cdd80bd9e60071aa3fcaf758a1b23f301",
+    "Nullivance/ByteSourceValidation.lean": "83cfce1cab77bf2a7513fdd7bcd77dd4796ceec85969bbd958d5f503e72de216",
+    "Nullivance/ByteWireValidation.lean": "57296e650ce4ed69d25d02398c6552686be410a66b8a5b028efe344cdb9f0f34",
+    "Nullivance/ChunkedCostValidation.lean": "48fa5bbd0d70ced8f6e1b61f91c4785012215295893b4185bf55c40d8e958d28",
+    "Nullivance/ChunkedReferenceValidation.lean": "9d4e800373cf7d61c6d09ea6d11fd87e66ed391b78f6630ed5335dc6ea40f851",
+    "Nullivance/CompanionValidation.lean": "4885a9e83e5ee8bdd52a44057b3fc0d2f74753763a73e7ec20c667d7b9fcdb2b",
+    "Nullivance/CompatibleSetValidation.lean": "4dbfc3687353601f6d0cd107f3e09c13c29ac2b325de8cd8e9c7afca22506177",
+    "Nullivance/ContactPayloadValidation.lean": "a66d0151d72ddf5c0336c67050010dd823991b308825c9bca943ca33958f1286",
+    "Nullivance/ContactReductionValidation.lean": "84c1d295e8775a40a677af2b4841fd6b8e117b26dc106c4630dad1e6e16675f9",
+    "Nullivance/CoupledRecognitionValidation.lean": "0f004ac18890b99dec3e01f6a55f4a01d0d6f07d45537bac8e59d1f7c9ddb50e",
+    "Nullivance/CrossRecognitionValidation.lean": "217989d4c3c543400cdf360ea2354b09d9db7ab8ab74401dbf8000118782a577",
+    "Nullivance/DestructiveRecognitionValidation.lean": "332f6979552fbe998ca4399ffc3ebb91d06fb5d25c26c63e1543e7329ce08f7e",
+    "Nullivance/DigitContactTestValidation.lean": "5c3198cb85d262d1a4ac1f444b685a5a596ee40310e3852cd2693984e3e5652b",
+    "Nullivance/DigitImportCostValidation.lean": "0227184343d632d2ac1d68015957e072f090e98dd16ca0d5c914eb51e9bd5306",
+    "Nullivance/DigitRowContractValidation.lean": "6467e6bd524362f46945c0c391908f9c6409fb7992f23e45c05a8dbd1d7d0cd1",
+    "Nullivance/ExportLivenessValidation.lean": "f667fece60359dff1a73638513960c97f28e506b4255c69c5a8614242ae4c982",
+    "Nullivance/FormulaBoxValidation.lean": "36a3dba47088e3e5f7e0f9efb08ce6cdba660839203e6df5ebc0c1680e861b49",
+    "Nullivance/FusedAcquisitionValidation.lean": "0852db566862dc52156780dd5ddf986c03f28829f553c954bb09a8977f6d4f05",
+    "Nullivance/FusedDigitsValidation.lean": "24362b6205605f52d4194925c4484b99f859676f3705a9c2c98bb5448d87dc15",
+    "Nullivance/FusedReferenceValidation.lean": "a30d9901d5c4ee6a96b5f929329b54bef5168443066cb54029272704347a220d",
+    "Nullivance/GuardedRestoreValidation.lean": "59b8318fbf00dcbfcf1a60aa28806bed048c05f9c1df046d2a425bc5201190ca",
+    "Nullivance/InputLimitsValidation.lean": "5afc31f3b8a902a9b5729aaf925a32ebd2d91375caf1ee0f4ded31266d2c9d34",
+    "Nullivance/IntervalWireValidation.lean": "1e0cce793b6be7f473970c17d45c5d2b89d3be31eddc0f3230764ee578f72857",
+    "Nullivance/JointAppendValidation.lean": "06020a563cd8fd4b29ef37501b36c78215626d9d13e5e389a8fe5681920855bd",
+    "Nullivance/JointMeasurementValidation.lean": "87abd3229f65429b5854384a697b39359731fdaf53c1e878aae0005e7edcd019",
+    "Nullivance/JointSnapshotValidation.lean": "f337caa211e25cc21eaee72c9b021a76ea0ddff2e4c0d41dc5a8e25dfcd8f87e",
+    "Nullivance/lake-manifest.json": "973afe438a42a3d70da946b1721388768313933cdf5ccdca38456d2d4333d69e",
+    "Nullivance/lakefile.toml": "631b7a207e382372045d8b76fd2fa095e89773357b897e1dbe03daf0d0effe6a",
+    "Nullivance/LassoDiscoveryValidation.lean": "4c85c8f748cce6194b13ec4d4e64e2ce5e5464e1d799e89a60c3f63b00636ad0",
+    "Nullivance/LassoValidation.lean": "2a2959b7daad96cc0acab7943a33377234bc0a3464a08a3976184a436a51b226",
+    "Nullivance/lean-toolchain": "8e3538e0ab5f81a3ee04927d8838c8c674e0e112838b4b3ce87ec218143276af",
+    "Nullivance/LibraryTrustValidation.lean": "0c3ae097e3c38147ab60fc6974d268e11d4816d97005e2e5711267dee4309fc6",
+    "Nullivance/MarkedDigitsValidation.lean": "f5a898172ba18594903aa69f5708da972d330e39c570d8cd470e5cab0d85cf6d",
+    "Nullivance/Nullivance/Basic.lean": "7af040622b6241d3062ed5210cce64fe00eb1bb55f2cb528aaaecfa92749621c",
+    "Nullivance/Nullivance/BilatticeCollapse.lean": "282757ebf438af24200c399cb04b632fd01fea9483b350eaf5f1bf8770ff5996",
+    "Nullivance/Nullivance/BilatticePosition.lean": "3d0a0ed912512516fb1b7f52f4c5c6fbb7ab89d2e80e61ab9eafebff9e6b6ee1",
+    "Nullivance/Nullivance/BooleanROBDD.lean": "5936f34fbe65c1d18eed747c4e8f1512d804ffd242efbc489797f67c8a4a5504",
+    "Nullivance/Nullivance/Classical.lean": "0a4462ac90abc018caa9f1ae4e375048e50471e1098e2cfdc4705a42b4e65407",
+    "Nullivance/Nullivance/Compactness.lean": "55fc9ddf0fc5017834f4bf242552f1b91609834938fc2c16e860b1799de3d0b9",
+    "Nullivance/Nullivance/Complexity.lean": "27cf4a0cc40f37be0fcfee6bae96b1dd0507e7e9d4e81afa0b9d04db0ca604a7",
+    "Nullivance/Nullivance/Continuous.lean": "d0cd1092544b08f81be54905b6ca4bf866a42aa5c386997077402e9f2a5b507c",
+    "Nullivance/Nullivance/Decidability.lean": "10b03a575a2b696af0979ef67358a1b0ef20dcab5d1e7004b4caf34b60bad2f8",
+    "Nullivance/Nullivance/EqualityTheoryROBDD.lean": "0122695eefd1cad7b1dee706c27c61aecfdbd269c686802609e692a79a644601",
+    "Nullivance/Nullivance/FDE.lean": "4135d6247ba02f2d3c557ae1018c2d89cf896b201b24d9d5529b038b12018230",
+    "Nullivance/Nullivance/FiniteFO.lean": "2723255b280deec4ee3c036e164afd66e18b9da83f220b79226fb015f9c80048",
+    "Nullivance/Nullivance/Generative.lean": "fb0b8be736536a7f332460edae882bccb03ad77c1a8699933403e10cf550b979",
+    "Nullivance/Nullivance/InfiniteFO.lean": "0b57dca2bb9d2214472cd524603604afb4fc61b77180eefd4d4a94db6bf9d208",
+    "Nullivance/Nullivance/Metatheory.lean": "12da31c0d16e8c0c002929d6e43a9df0ce24c9291327550f0401cf9bd66dd16f",
+    "Nullivance/Nullivance/Operational.lean": "b2672509af358f6eaaeac21f93059f83faf3e5ddbf70376f779fdfda83d9c281",
+    "Nullivance/Nullivance/ProofTheory.lean": "5f11dce0fd927e9549074d815c3f0af13ee4f3499174bfefcdcbe7c93bcd7db7",
+    "Nullivance/Nullivance/QuantifiedEqualityCollisionCost.lean": "1be5cc2cfd1192f8bf024eb529602fc3601d9b1a0c61c59ab1414b33376475ac",
+    "Nullivance/Nullivance/QuantifiedEqualityCompact.lean": "341309f8c364ef5e442a38b1d0a5f4697f28453e4e330df16f1689b8c35ac67b",
+    "Nullivance/Nullivance/QuantifiedEqualityComplexity.lean": "b2dfb94884d990c1d337872d1c449a27dac56f391027d36af5a43658c49458e0",
+    "Nullivance/Nullivance/QuantifiedEqualityDecision.lean": "44e7144750d9b3832d93a808a7f337c11b3b90437a36cab6b436d188b78fb383",
+    "Nullivance/Nullivance/QuantifiedEqualityDomainDecision.lean": "16712ad7288ebf626d47c10690b17ef93fe3b4497d6a1f4810fe3288a0b9e241",
+    "Nullivance/Nullivance/QuantifiedEqualityEncoding.lean": "c9cece4ccd8fa85d3f56ecc611d4e3f4ac987ff2c336962c87cacff13d702be3",
+    "Nullivance/Nullivance/QuantifiedEqualityExactOpen.lean": "40e5f7ac9d10c5be9c9a8d4c1f506ed02738019692bf200841a177287b4ccfc8",
+    "Nullivance/Nullivance/QuantifiedEqualityHashCost.lean": "9211a23cf53dc5cbe48d481f07d0bb49efed8898fb3b7b8428bed0bc6d117fd2",
+    "Nullivance/Nullivance/QuantifiedEqualityHashMemo.lean": "43713e04485d276c4a65470f827c13353985156d530ff229de317631270b307f",
+    "Nullivance/Nullivance/QuantifiedEqualityOpen.lean": "fffabf6cc0cf33c5269ca1ab17b3290edda5ef396fedb0840dab9d04344f8aeb",
+    "Nullivance/Nullivance/QuantifiedEqualityROBDD.lean": "85d832ea5c3a78d91fc13301ce43f8f3e313f60d988e6066b90968ec13058f4f",
+    "Nullivance/Nullivance/Recognition.lean": "790492787709723dc70098c743efbf87fb4ee1eb46a26fdc6fced3872860468c",
+    "Nullivance/Nullivance/RecognitionAbstention.lean": "203c8006521c966f7c4cee93bd7fe831f5024327b04eb897ddc3529aa595d148",
+    "Nullivance/Nullivance/RecognitionAcceptedCostBoundary.lean": "5ec9d7895608801547e400a7203d685f7a9a256e5079246ffb7147f7b87efe5e",
+    "Nullivance/Nullivance/RecognitionAccumulatorAcquisition.lean": "67bae8399a33e26c915ce2596a0b6e00884d12421f15a631e02f8fd10e38aa3b",
+    "Nullivance/Nullivance/RecognitionAcquisitionCheck.lean": "e1ce6ef8dccf4bcf55ea59aab59adb938c6e32db829086ba45693d0d9da93f31",
+    "Nullivance/Nullivance/RecognitionAcquisitionWorkDelta.lean": "891da665d60a4b75ea707641f6e3286b2472954a8497adf042de911856d2862f",
+    "Nullivance/Nullivance/RecognitionAdaptiveResolution.lean": "292d1f215e84d7a54ad7b94a76b9c34d9afa6eb949aff5ee3894082ab59419d6",
+    "Nullivance/Nullivance/RecognitionAffineResidueChecker.lean": "08c0cbfae0fbc2509e37c9fbc08ad97c985d38f6955a2d3c613940b72aa44d29",
+    "Nullivance/Nullivance/RecognitionAffirmationCost.lean": "4c17cc3085becb24a49e6ea89a968c96c1b1f3eeba0aaf391691804d7f756ac6",
+    "Nullivance/Nullivance/RecognitionAffirmationSchedule.lean": "d153dc3886d3d106f41bf9a89f4d3eaf4bccd9d3ab15b69dcd688f34009366dd",
+    "Nullivance/Nullivance/RecognitionAllocationTrace.lean": "59a99681806d937854384a7f3081a95d143a3e67b524aad0f1640de35a1b30fb",
+    "Nullivance/Nullivance/RecognitionAllowanceDigits.lean": "a9496568281815ee5260ad1d20b3427d9344d03dee9a508aacb30426d59fda83",
+    "Nullivance/Nullivance/RecognitionAlternativeBoxes.lean": "b12943e3e793d081e74e009d73363f00b72efa45e7eacb99ce94408623bbc9de",
+    "Nullivance/Nullivance/RecognitionArchiveHistory.lean": "cd137218de3e79c5e668edea57e8b332f1f0ad0b893923a3f45667495335a563",
+    "Nullivance/Nullivance/RecognitionAuthenticatedBox.lean": "59cb70c0c5de4e5fabd42e46917bb038ab2ff72e4cf917e59f7760f333c50376",
+    "Nullivance/Nullivance/RecognitionBoundaryContact.lean": "3e153ec95a1fa5d70ac4de1d16452a6d0036ab9f54b3516ce1b4bb397f3fa2f2",
+    "Nullivance/Nullivance/RecognitionBoundedPeriodObservation.lean": "2ec11819a1c3e29c6fd916ced915809fb9b2f366de568808a6404a0c5a7c4b8b",
+    "Nullivance/Nullivance/RecognitionBoundedReceive.lean": "03f3203553034022946271dda4fa60271e5f7f4ada56e4ea4859d4191f15b3fd",
+    "Nullivance/Nullivance/RecognitionByteArray.lean": "76af03cf20b0c1e337dc0841cd0abbc9b040bd0654f33239d4d62569f20d6e8c",
+    "Nullivance/Nullivance/RecognitionByteSource.lean": "33fabaed1131359f65bcaff8c4b434e2f824b68e8f4241c19e93331ee64df83b",
+    "Nullivance/Nullivance/RecognitionByteTable.lean": "ca7e8c17e28282d07581538086974828be28ea3d52c5194398024befa97c638f",
+    "Nullivance/Nullivance/RecognitionByteWire.lean": "49e6335fd2e5c00774404fd7b65092dc4042015cfb1a165d590428d626c7f386",
+    "Nullivance/Nullivance/RecognitionCachedAffirmation.lean": "eb377b2ede374f6e0bd718689b4665d5556289c4ef1630f3b4bf1fbbe4b2f459",
+    "Nullivance/Nullivance/RecognitionCertificateSearch.lean": "0208f3a9a18e53a6656d12a3f9eb50b4e23f0bdc6542820e4184dd6ad762813f",
+    "Nullivance/Nullivance/RecognitionCheckedAffirmation.lean": "ddd139a5de97873e8189a0e8b4b2ec3279cc24eeedbd6ccfa379b50299456b30",
+    "Nullivance/Nullivance/RecognitionCheckedCursor.lean": "b71a30277b1a974108fc0fdcc43f2fff3e93f8de54083182e3ee89b073ac211b",
+    "Nullivance/Nullivance/RecognitionCheckedRefutation.lean": "5aefe5b13ab8f4f6f0f2c9958da0e30bc95e77f2e69c1d5f5f10ac01eacb9f91",
+    "Nullivance/Nullivance/RecognitionCheckpoint.lean": "3d0048c010734f450d65fe91d436f0e2447d6edd1c106f441b11c42bfe26093e",
+    "Nullivance/Nullivance/RecognitionCheckpointBytes.lean": "2b22388fde8b5efc930c961fd221d5c4310ae6eb0a88a776d83e729f13b9ff8a",
+    "Nullivance/Nullivance/RecognitionCheckpointDecodeCost.lean": "5471f8962c3ba69beda8f1b0f7a4d5c8e93eb067d3676e118cf72660b59ea9c7",
+    "Nullivance/Nullivance/RecognitionCheckpointEnvelope.lean": "f98618567b9cfd893637a1abd67a031e975c88f495c57ccb5c2329a0136de3a8",
+    "Nullivance/Nullivance/RecognitionChunkedCost.lean": "9e6e802a95d222fe3febea82c16e81a44e9fd778d0306eeb6e3f3b26323440fd",
+    "Nullivance/Nullivance/RecognitionChunkedReference.lean": "447e1748671851c5baaa20ddb0da73b487b364a5ab7059c14b6772259f11fece",
+    "Nullivance/Nullivance/RecognitionCompactBoot.lean": "092eaa21f202cfe1950f880fc64fa326bfe1f39d62cfd1962da1b60046a49a5a",
+    "Nullivance/Nullivance/RecognitionCompactHistory.lean": "1b626c252907611e0ee07bf17936dcf2bbf1a0bdd90d27ed9057165515685001",
+    "Nullivance/Nullivance/RecognitionCompatibleSet.lean": "19118e1bb01aaec4be42bc4ec070283d76c7040c7f676da191716344895783cd",
+    "Nullivance/Nullivance/RecognitionConflictExtraction.lean": "0f4303b23c028f4a9386efab96cb7331dffeacb848115b3fd96e8febd9368473",
+    "Nullivance/Nullivance/RecognitionContactPayload.lean": "05b9778494d4fcf542032beed333e65edce12d5a8500a53ae10066edcc0bb07f",
+    "Nullivance/Nullivance/RecognitionContactQueryLimit.lean": "dd458cb4df3b371339c0841443d94cdbc58844d1ee83a52582b5d2064aa9105e",
+    "Nullivance/Nullivance/RecognitionContactReduction.lean": "a917b2f277d54f63f653b12729ed7a644b6119ce9de66b16bae59b65cccb1e82",
+    "Nullivance/Nullivance/RecognitionCoordinateStopping.lean": "30f3b0023b2fe831b9aa587617420ce9097ba7bfeaed7cde316b71847a92090d",
+    "Nullivance/Nullivance/RecognitionCorrelatedFrame.lean": "34d05f7e70e8a84d27d4d7ed99d6ef770e8ac54ef05b9a167f3a79dedcb8005f",
+    "Nullivance/Nullivance/RecognitionCountableThreshold.lean": "d7dacb91fcd694f7edf8ebf95ac75892472def48de0f6a3784e5b9af1e02ddd5",
+    "Nullivance/Nullivance/RecognitionCoupled.lean": "5072c1ee1a4667e7a004dfb320f82feae3fe4daf1a0827f7a05576321ac70248",
+    "Nullivance/Nullivance/RecognitionCoupledRetention.lean": "ae66f60760d81caa1e7feba3fe47f1c4475c4922c66ff3eefe66eb38f560c10e",
+    "Nullivance/Nullivance/RecognitionCrossActivation.lean": "7c5cd39bc4e762f08c61d93a34f3931ae6fdf88e0a278dc505754eaa50d63cb2",
+    "Nullivance/Nullivance/RecognitionCrossSearch.lean": "f04f23dd4cf7e36100ac701ca12531304117ae667d4ceec9c865be5b2400d72d",
+    "Nullivance/Nullivance/RecognitionCursorAffirmation.lean": "9bf17c6fcda482bff1bdd8639071df576224ca0cacbe378221b8644fdd7883cb",
+    "Nullivance/Nullivance/RecognitionCursorFieldCost.lean": "93a645f2cf8c6f75d2726a1043c745b27addc47adaa632307e36f870273c8de9",
+    "Nullivance/Nullivance/RecognitionCursorRefutation.lean": "d742e982ea215e2540961b2b11087841122f46f11ce8d54625283f27f1b510f9",
+    "Nullivance/Nullivance/RecognitionCycleSetupCost.lean": "bb8597ca36acefa55c14fccacf4fc9d6ccbc6fcfd2172e645894a826a0dcb780",
+    "Nullivance/Nullivance/RecognitionDemandReplay.lean": "b39acfdd1a953d50e55efa9854427111e5ecf51121535f7262f38c4732fa3697",
+    "Nullivance/Nullivance/RecognitionDestructiveAlpha.lean": "1e762e79d8423fce259d994685396a0695735c6453201f4c04f8a12a3136acee",
+    "Nullivance/Nullivance/RecognitionDestructiveGame.lean": "2f0fcaf9bc302a877827f8be7f67bbd541c82fc294b9cec1a33cb02c69a119fe",
+    "Nullivance/Nullivance/RecognitionDigestLimit.lean": "d38394b3bf06a8df71a69c236099bed4c05d2da1d5dab5fd7811d997c47f21ad",
+    "Nullivance/Nullivance/RecognitionDigitContactTest.lean": "b1c1b990b86ad1bc74b41827bd058dcf121cd7377a1579d9b9e998512e10a497",
+    "Nullivance/Nullivance/RecognitionDigitImportCost.lean": "0d53e04ae77c67027abc241a96d79c7d6339cd4e567212576bb2e529aff9ae4d",
+    "Nullivance/Nullivance/RecognitionDigitRowContract.lean": "ee4bc34b896442ebd8a673e9db9a80e7c92c0731b0111e5e213855dbc723c317",
+    "Nullivance/Nullivance/RecognitionEndpointClassifier.lean": "ddb976387a61007461f340e64469026535f81abbc70f22cd2d64f23a8f53200d",
+    "Nullivance/Nullivance/RecognitionEndpointCost.lean": "a0b7da4b9994ef11c2c6a226d9861011c6d11861cd25ea63d440ac1369875399",
+    "Nullivance/Nullivance/RecognitionEndpointSearch.lean": "c61cb566d3b65ca912fce4e54ba1aaadd4db1f7ad667dc73768b7945ebcc8316",
+    "Nullivance/Nullivance/RecognitionEndpointSourceBounds.lean": "98fab7b6a2e302bd5dbf7478e8a33e5aa237b89e8fa09d3e5e7982db05e5874e",
+    "Nullivance/Nullivance/RecognitionErrorResolutionDeadline.lean": "39813c5b37a4eca04d13bbd5ffc22f929938d73d2236025793717afaa2a3aae3",
+    "Nullivance/Nullivance/RecognitionEuclidLogCost.lean": "d7be238eb83816bb947ebcdc407341e53b1d631077eac9a0d269816c71e626a8",
+    "Nullivance/Nullivance/RecognitionEvidenceBoundary.lean": "532f8cf18a8b14418c9d9a0c9a6508944e35dfaceefc733c43eb796531ee2e8e",
+    "Nullivance/Nullivance/RecognitionExportCost.lean": "366e46d82ef6c3612276825314fee3c80dff1eca45f174b03efdceab8e540f2d",
+    "Nullivance/Nullivance/RecognitionExportLiveness.lean": "728c390b307cd8037af2ac5ba8447f2064871824af2a599b25c79eef14cc537a",
+    "Nullivance/Nullivance/RecognitionFeasibleDigestLimit.lean": "c8dd552378b6a21743488b8e5cd7214f5b086f740ee9f90fc014166b94bd6688",
+    "Nullivance/Nullivance/RecognitionFiniteContactGenerator.lean": "9e530f608ada74b866ad2443079dac57272e44e31efd4af49eea953e2d22ec02",
+    "Nullivance/Nullivance/RecognitionFiniteStopping.lean": "50f08a5b9c5ab4ed0676cb43a51d7b6341106021d66adb12b61f4c9d5466edbe",
+    "Nullivance/Nullivance/RecognitionFiniteThresholdLimit.lean": "de1724cdc6f25a0aec789455bf348302ddd58b1517297467a8f392d9e9df34f2",
+    "Nullivance/Nullivance/RecognitionFormulaBox.lean": "ba91d58870bc9c04c1cd0a152644a7ebf1495aa9cc69c32de56b34424b53f8f2",
+    "Nullivance/Nullivance/RecognitionFusedAcquisition.lean": "cbf6c54e9c2dbc2e3c35cad5d50cc58e3152ec8042c794a8a7e45a3ed3415b5d",
+    "Nullivance/Nullivance/RecognitionFusedDigits.lean": "e4534c64966ced18967f5680fb5d234a7b481eb14d28c22cdd8b7a01ca5579c4",
+    "Nullivance/Nullivance/RecognitionFusedReference.lean": "26f9ef258a9d45079d4352e93abeb46d88196bca16b4e48812cebd1c808db0ff",
+    "Nullivance/Nullivance/RecognitionGeneratorCertificate.lean": "c60a42d11270c41275cc9599bb5e9084f62547a68a81791571b4825dcf55b7a4",
+    "Nullivance/Nullivance/RecognitionGeneratorEquivalence.lean": "0b327f5d089411f0ace8bed71611db7d5443f33cbeb0bae6b8d4711567aa791e",
+    "Nullivance/Nullivance/RecognitionGuardedCycleSetup.lean": "d9462fa1e383b7097772451aea246b3d2abe069d3d5d8ea6a624a05907f12405",
+    "Nullivance/Nullivance/RecognitionGuardedRestore.lean": "363f553e231a8791ba4d188eb499348d9ffd490e16d5a36562926391ef9a751e",
+    "Nullivance/Nullivance/RecognitionHistory.lean": "eaab6306a72dfaa77c9d7e8c170d74c2190bb8d1bf40c8e2273166233f782e7e",
+    "Nullivance/Nullivance/RecognitionHistoryCompleteness.lean": "e742e6cfb959144ff154298844015090ac20c9ace9b89a6f730f05888035f8d1",
+    "Nullivance/Nullivance/RecognitionHistoryKnowledge.lean": "07cef9f62ecd22e2a383baae126cdaa5ea16f539dfdbcd846a708b7141efe4e5",
+    "Nullivance/Nullivance/RecognitionHistoryWitnesses.lean": "50693efb76b3be82dc0a69556304b3c0da21e5b77a4a0d171d7ad34592ed8185",
+    "Nullivance/Nullivance/RecognitionImportedSession.lean": "e3f26cc8e49377e482388a1073b96fda83beae1c9103b8f2f374baa573efbdca",
+    "Nullivance/Nullivance/RecognitionIncrementalResolution.lean": "4be875124e497ad105a0a7abb2d66da75fde86f5fcda7de47cda460e536c79ea",
+    "Nullivance/Nullivance/RecognitionIncrementalSearch.lean": "5c55894f20bb3cefb230f5a6d72bb83dfc301a1e363ace69c0168937516ad0bc",
+    "Nullivance/Nullivance/RecognitionIndexedAffirmation.lean": "b36e6c26cec2831a7b96fa6d97f9556aa14a8d90e7aea29560dc314033136170",
+    "Nullivance/Nullivance/RecognitionIndexedDedup.lean": "3748885054f3a4f7f9805d41edd11148baf19149e881d8e263bafb824933e931",
+    "Nullivance/Nullivance/RecognitionIndexedRefutationCost.lean": "af4034edd02b218e552a2b2c723908f12f27e0c374d6b808b4c95355631a8c7a",
+    "Nullivance/Nullivance/RecognitionInfiniteHistory.lean": "96292afe778e9c136b3005d5d516516c68684fbae5c15e3e8db6c6f3e60bfe8d",
+    "Nullivance/Nullivance/RecognitionInfiniteThresholdZero.lean": "d3fbb4aaac1d970812d4676d442364f2641fbd9f639f99d39e752bc90a1541c6",
+    "Nullivance/Nullivance/RecognitionInitEvidenceLimit.lean": "fbec643c11684d698a06fa3e3344570a50e0a58d3c9762aa6918668f99a0e7fd",
+    "Nullivance/Nullivance/RecognitionInputLimits.lean": "2eca814801b5f69bdf0cccc43aac38e8870c54288d013c3cf6dff05eaa1c2a5f",
+    "Nullivance/Nullivance/RecognitionIntervalAcceptance.lean": "60373ebba4f81134c938721e82e96df9579f2978241dd0a1c57edfac305478d6",
+    "Nullivance/Nullivance/RecognitionIntervals.lean": "48e673ec5a23e4fc9469b09f74b282615e8f5a79e9037ebdc268ef99d6897f2d",
+    "Nullivance/Nullivance/RecognitionIntervalVerdict.lean": "e52c678027c3604ceb139b90a392b7354e60698db0691a9167b8c43f8ce6488f",
+    "Nullivance/Nullivance/RecognitionIntervalWire.lean": "94f9046e603394b32232fee82f0872f608c0f729873169c3a0741cd34050a042",
+    "Nullivance/Nullivance/RecognitionJointAppend.lean": "d4923fe987ee2ff9e4305c6d2cf4c44582873c3d9fd46dd49a6c4959d69eefa2",
+    "Nullivance/Nullivance/RecognitionJointAppendBatch.lean": "68901af2ee644eb7e1ff11722be02b09346bfbc131c700d2fb65b53e012a20f8",
+    "Nullivance/Nullivance/RecognitionJointAppendHistory.lean": "635ff45a297b086a3752530e10208f3e82c14c2f7a90948f55fb648e971a8b98",
+    "Nullivance/Nullivance/RecognitionJointAppendSource.lean": "bd00e9a98809b75e4effcfaf43f6b0585946b968151995526de6b2d71cdda044",
+    "Nullivance/Nullivance/RecognitionJointCertificates.lean": "7dd1c0c9887c7ff49ac767aa185463148de87e5d7ed1c16306aa912c3d2a6802",
+    "Nullivance/Nullivance/RecognitionJointCheck.lean": "740111a16743742a3e0464afb8d086868df902cfb2c375e955fca8bb033f5ec0",
+    "Nullivance/Nullivance/RecognitionJointExtrema.lean": "601d923626604326d84e7bf651351b5f2963f655c3e0973b8189a39f7a1f7346",
+    "Nullivance/Nullivance/RecognitionJointRestore.lean": "992177a426e6d83582de997b85af6f2a444c7f7874e121fcf821e138ad8caecf",
+    "Nullivance/Nullivance/RecognitionJointSnapshot.lean": "dba5348f3687b26349bdc258b8efcce99acd4d6a26d6719a1a0311cb693074f9",
+    "Nullivance/Nullivance/RecognitionLassoCertificate.lean": "738d27c5f1d1df3ed0fc711fd20e42983d2d7a040a92e0ea7c951c5eaab67074",
+    "Nullivance/Nullivance/RecognitionLassoDiscovery.lean": "49e13dd315d1bdcbad307b91c08085ee78dfed8e42b904f36ad9b430753baa84",
+    "Nullivance/Nullivance/RecognitionLazyThresholdSearch.lean": "f67fce1141cbeb14e965d35db73ebbf14f7e4d4bef8859092424d39eef68b9b5",
+    "Nullivance/Nullivance/RecognitionMarkedDigits.lean": "7fda9dbb4818c4b6a8115080dfaa8647d6bd5464219820dc60503a6f1e5a0e85",
+    "Nullivance/Nullivance/RecognitionMixedThresholdStopping.lean": "894fbdf2ccaebf15490a878e911f25358ab79713939ecbd7f754aa27cebe26ac",
+    "Nullivance/Nullivance/RecognitionNoise.lean": "cc996fc696e6397e47d889e69afe035b9326c5355af6a80142f854ab90f7dc76",
+    "Nullivance/Nullivance/RecognitionPartialProbeLimit.lean": "1529eb8b4ae51e07f83f242f16a7d4d7f3b0a417041cc82eecf4def75b4d4a5c",
+    "Nullivance/Nullivance/RecognitionPartialReplayCost.lean": "cfc5c87da699ea14fc8178ab888569fb4af754c7b8e0a244e81e17d81c6fe7d6",
+    "Nullivance/Nullivance/RecognitionPartialThresholdSearch.lean": "77b89fc659cda4d85212a9b81de1d53a00da5676da3f4df79a2d32ad2723f22b",
+    "Nullivance/Nullivance/RecognitionPatternChecker.lean": "84932b9556f970347ef56e6b6421f38cc67a14ce2b7cae696a3d5441053c148e",
+    "Nullivance/Nullivance/RecognitionPeriodicContact.lean": "1e5b4bd85b992596924d9dc302dc787bbe8c2bca25851d2e0d1875135eaf5c76",
+    "Nullivance/Nullivance/RecognitionPeriodicQueryLimit.lean": "2d593694365cd238ecf3ea9cd3607fd9d02d96b3ebea19dd35d8a4fff1041bd2",
+    "Nullivance/Nullivance/RecognitionPhaseImport.lean": "de8bdc1243fd1664b653fb6b044f9ff3cff83867a7165156e39f7c50d5bf12ce",
+    "Nullivance/Nullivance/RecognitionPlane.lean": "40c25ec1803f02c7da7a641ac8f6aceff43a49d4182c99c40951cee688f2df6c",
+    "Nullivance/Nullivance/RecognitionPlaneBudget.lean": "be9613b40d1c03e0f58792ba0e2473cf104394919f47bd68e642889916f6c33e",
+    "Nullivance/Nullivance/RecognitionPlaneDecision.lean": "fa06d5469166b66e00916ab607e89e0cad40c2994b4a939f89ea26dc4d8675fe",
+    "Nullivance/Nullivance/RecognitionPlaneMix.lean": "21e8c1b0365bb2481132cb745322d72927edd59d281964f91906bb173e7958c5",
+    "Nullivance/Nullivance/RecognitionPlaneRetention.lean": "da99cc914eeafdbf586586151c1e313efdf0093dc576ae0d6c1139cd0c4e71cb",
+    "Nullivance/Nullivance/RecognitionPrefixBoot.lean": "571a5e57f9c9eac0d78bd2d77d2f4766351746c34f7fde52b2fa472c7e46f315",
+    "Nullivance/Nullivance/RecognitionProbes.lean": "6c133a391030ca9a6c9c846388753678ff253e6eef20a95fc3b704f514c98f20",
+    "Nullivance/Nullivance/RecognitionRationalSchedule.lean": "fb94f1da2b502970620c0a20b75ba1e032ff9a146fbd1e2db99454d5b128aad1",
+    "Nullivance/Nullivance/RecognitionReferenceImport.lean": "4830b126ab0ecef580ddb8bb0ebaac8fed6be39dc78a182a6e5939b44f886fe6",
+    "Nullivance/Nullivance/RecognitionRefutationCriteria.lean": "914de0c81996361909e146a77dbba068e6df4747727b1c2c59719f0cf204c916",
+    "Nullivance/Nullivance/RecognitionReplayEncodingCost.lean": "9ac7058f8e87858c9f4649d61c611249a18801753bf4086890163e2633f4838e",
+    "Nullivance/Nullivance/RecognitionReplaySuspension.lean": "2c75448a945013702dec9ceb698b209568eba885e1d6f31fa2e316311003d0aa",
+    "Nullivance/Nullivance/RecognitionResidueCycleCutoff.lean": "7fca654afa1d3cd96eeb0074656d06978a5599b2bf8a19e50a3395a4d8b77aca",
+    "Nullivance/Nullivance/RecognitionResidueTraceDecision.lean": "93fcfff3569d9019862cf766acf0113a09ffbf661e8793962b70307a561d01da",
+    "Nullivance/Nullivance/RecognitionResolutionComposition.lean": "67072baf9a82ea7ef396542288f243208c44cc31b34e47210bbdb665eff0e1bc",
+    "Nullivance/Nullivance/RecognitionResolutionReplay.lean": "d0a166ce2da9bba9619deac22be431e311d96ee126a94f6d731b8bf947bdc135",
+    "Nullivance/Nullivance/RecognitionReusedRestore.lean": "98c93b802d757eed8dc60611f14b3fb21e3dfa98f769cd496983769561fb2e0a",
+    "Nullivance/Nullivance/RecognitionRoutedAcquisition.lean": "5860c2981d16abcf9e6e5cfb17fef4abb537c61928916ea26a2db2c7c2661e9c",
+    "Nullivance/Nullivance/RecognitionRowCheckpoint.lean": "94655581f8de4e6591f13c4b070b9bd4c44c1c62b85dac077c5f2a18c164db65",
+    "Nullivance/Nullivance/RecognitionRowCheckpointCost.lean": "afcc3f30de51e160981807af08ffbb2328d5e6af32593d99938e857a198382e5",
+    "Nullivance/Nullivance/RecognitionRowRestoreCost.lean": "a2f2333a338d2819b7927bd6274f33ff5ca48de2ac7177622c1b9faa2024d486",
+    "Nullivance/Nullivance/RecognitionSearchCost.lean": "8cbdacb58c0c309f5a73322f223bd8b6de8e8aa5869c8eb7fbf7c036f19f9e15",
+    "Nullivance/Nullivance/RecognitionSeededImport.lean": "4a755b5b740386c35fe877c0f6cdd2bc600876042317ee02ee5c23b4180d32a9",
+    "Nullivance/Nullivance/RecognitionSelectiveCacheImport.lean": "8a5eb1dc85d6a81e3903b8d00ff210cdafdbba1106ef75c752c975b4f5e653c9",
+    "Nullivance/Nullivance/RecognitionSelectiveCacheLifecycle.lean": "2349894677b2cc018c9230754a072b63401b83ddbe6debabb89d98260a290ffd",
+    "Nullivance/Nullivance/RecognitionSelectiveProgress.lean": "0536eeebbb3f5ea1a546d59949431eae30f57a5a7948d9e1f060b731ee20932f",
+    "Nullivance/Nullivance/RecognitionSelectiveThresholdRefresh.lean": "2dddee1df3191cc10eebba0bc4c7f30f49f423a0313d69fb48efd5f5ff455e7f",
+    "Nullivance/Nullivance/RecognitionSeparationStopping.lean": "369ca99a5b2627831c6775a66894a2a4563b9d5d6456dfe8b716bfe4c8ae7cfc",
+    "Nullivance/Nullivance/RecognitionSharedExport.lean": "acddc91b3374ef2a1ce49c4a9d7b6b7cf51a3122e7821a583e4f4fbee67cd517",
+    "Nullivance/Nullivance/RecognitionSharedThresholdSummary.lean": "40d57dbdd0f84fae6a8ba9992c931bffaa40d715ccddcec0d4a06b1cc47f057f",
+    "Nullivance/Nullivance/RecognitionShortCircuitEquality.lean": "e7b4a6b59ac07a0e345ab46efeaeaaf9f6c094c5167d70f82c66e90c3ef7fa9b",
+    "Nullivance/Nullivance/RecognitionSourcedAffirmation.lean": "472aa242c9640d6cba2ad93bba3651ff1c6ec6379b9d835d1607fbf004fed5af",
+    "Nullivance/Nullivance/RecognitionSourcedConflict.lean": "4e4919c8aa06f1c918ddb8cea83455acbbdd30cac84ce79d7f8522cf9347959a",
+    "Nullivance/Nullivance/RecognitionSourcedHistory.lean": "1f39e193b85a3ab5a01002fe48a332626ba15056ef291bb1463dfa5524845d38",
+    "Nullivance/Nullivance/RecognitionSourcedRefutation.lean": "3a459dce0d7fa7cc02e1562e8f0b845fa4080f574bcf3f95a71df37f105fc3f7",
+    "Nullivance/Nullivance/RecognitionSourceStatus.lean": "6756c7054a994b4ace8716720c5df936a7557673f002c20576909da5fb0fb2da",
+    "Nullivance/Nullivance/RecognitionSteering.lean": "17c7dd8c44dffe7f2fc5817c0419ffcba2795ee4a41f94789915b7710840568a",
+    "Nullivance/Nullivance/RecognitionStreamingEncoding.lean": "bf794b8a32d9a801bc4d6a5a75a2301714e349fcedd9250b26359d3674ad28fc",
+    "Nullivance/Nullivance/RecognitionSummarySessions.lean": "a97045c3c56dca0b1b88709b5836384b7ee7ea5530a4bbbb02ba00f6b6ecb3da",
+    "Nullivance/Nullivance/RecognitionSymbolicGeneratorRelation.lean": "6ff7f2a8dc5297dbae541424be8fa14f0bbe814ee17a221b256e712656726377",
+    "Nullivance/Nullivance/RecognitionSymbolicLasso.lean": "7dd5a94329da87b23291be3b6661f49692bbd20e99b5334897daa55eab18dc87",
+    "Nullivance/Nullivance/RecognitionTableHull.lean": "2fd241b4b5003c61c28d65e5448a291e6cf03a53a3dd46e575638cf5f58271fb",
+    "Nullivance/Nullivance/RecognitionTableImport.lean": "1834f1c66c39befb62eeb843f6924e2b46d92cfc9995f7e62490d6f5942dba09",
+    "Nullivance/Nullivance/RecognitionTailDrain.lean": "36374e68de63cf207e4234bdb8fd6bb22c58bfca56f881f4c5cb432f56b4eee9",
+    "Nullivance/Nullivance/RecognitionThresholdBudget.lean": "902c402418be0ca4b526f9ec0d6fcb6a18ef48eca788677f88f5b665ff19ccf3",
+    "Nullivance/Nullivance/RecognitionThresholdCacheCheck.lean": "8ca8178fd9d0f06869d650c05bdf99d6b10d48ecaca846a7a2a93e52edd804e8",
+    "Nullivance/Nullivance/RecognitionThresholdCertificates.lean": "06b008ce58209d2598831efde06211346fb3e9c9d0131e6aa3d1699500ab2f72",
+    "Nullivance/Nullivance/RecognitionThresholdCheckedImport.lean": "1ae2f3223996c036d313fd87bcbdd85da82d2f3382b8680f7d130b392575e961",
+    "Nullivance/Nullivance/RecognitionThresholdCheckpointResume.lean": "dce26bed4791c9893a7cde12d509742b46addf484ae6d42e61ef52e55f3cba29",
+    "Nullivance/Nullivance/RecognitionThresholdConsumed.lean": "ba2feabf9658ef15ce39ee75c7334ddce4ed51f43b45d21032541cb6269d4a2a",
+    "Nullivance/Nullivance/RecognitionThresholdDelivery.lean": "e582d67ad4469fd3d040643607f0f1d93e881997539423a4ea83edf9ad4418dd",
+    "Nullivance/Nullivance/RecognitionThresholdEndpoint.lean": "e5992a33436cf8790f64a93206db7108cd1fa62e50f9c1ba4e37ae743702aa3a",
+    "Nullivance/Nullivance/RecognitionThresholdExactRefutation.lean": "9f4eec99e3d92ef54a7a558b9f0d223a011eb7e0d9fbf2ae58ce1f2c8396c3bf",
+    "Nullivance/Nullivance/RecognitionThresholdFirstHit.lean": "ff2fe7b7ab716d2b51c6ad62bfb2d745904db8f9281675220853065a965fe60d",
+    "Nullivance/Nullivance/RecognitionThresholdFullPrefix.lean": "bb7aa49edc6ebf936cf7c5314305fb7d404fbb4162569201a231c405fa2347a7",
+    "Nullivance/Nullivance/RecognitionThresholdHalfPrefix.lean": "fbddb747b89743779c5d64c7f663063f7317d3811b71b765368c025025b047e2",
+    "Nullivance/Nullivance/RecognitionThresholdImportedChunks.lean": "2475f46f2490c36f2517bdf205e4d65f406aa9241876812584f96876b2c707ba",
+    "Nullivance/Nullivance/RecognitionThresholdIncremental.lean": "98d929de2639c5003da1ec937f03c6f87d674f82ec0c1908c4ee94a163240467",
+    "Nullivance/Nullivance/RecognitionThresholdListCost.lean": "06c659b4f2c12145fd46e66c1b3780f2f8cbb75533c21e5af2337781d7d3ba29",
+    "Nullivance/Nullivance/RecognitionThresholdMargin.lean": "a9d97ff324414a3f098ee632ac9d1673921e0ffc0eefef744eac8d6bfc3286f9",
+    "Nullivance/Nullivance/RecognitionThresholdNeutralLimit.lean": "9138179e3d8f2d830129619033e94d54612bd1a8002513cfcb4e4c07eb7abd63",
+    "Nullivance/Nullivance/RecognitionThresholdOnlineTrace.lean": "2c3770e4584ddb49a2035eeddc43ca20c4698bbbdb24531915672a483938cc3e",
+    "Nullivance/Nullivance/RecognitionThresholdPartial.lean": "6d715d0c7329e742d967f35269317f9f4bb45eacdec59d335f3798b20f6c330c",
+    "Nullivance/Nullivance/RecognitionThresholdPatterns.lean": "2e14b8b5bb3fe09d47f82be1c20598b6ebfdf7ad39dcad79bd866ef4ba2ccd5f",
+    "Nullivance/Nullivance/RecognitionThresholdPrefixCompression.lean": "5ec6828c637ef3bae229c055925f4921871d9d53b71b969a31c4db0c355a0b7a",
+    "Nullivance/Nullivance/RecognitionThresholdPrefixLimit.lean": "8ce154fb2180d7920c7555df88991b28f26c3a00dd4df17452c5f3b203c95567",
+    "Nullivance/Nullivance/RecognitionThresholdSessionLedger.lean": "cf21b13584182733a0175ec0806d2cf02f72d6882bd4f3fd6577d3c72d30cfd0",
+    "Nullivance/Nullivance/RecognitionThresholdStopCheckpoint.lean": "547f96f83d4edc3031663f7ddc392d28ced3bc244f994fd03453679b45884b51",
+    "Nullivance/Nullivance/RecognitionThresholdStopResume.lean": "67c06cb16816248ebb6afea8fdfba677aa8d2de27c26036fb7c7de5b93a47167",
+    "Nullivance/Nullivance/RecognitionThresholdStructure.lean": "489d8d7bbda39918a6d50021d9fab79873aa9ff7b0f6b9de053911cf4a24cb49",
+    "Nullivance/Nullivance/RecognitionThresholdZeroSlice.lean": "1e4ecd1ef74401506e72f23c048256fc668ba91e01e23c3f7350b4667e751cf9",
+    "Nullivance/Nullivance/RecognitionTrustedImport.lean": "15ab6c6c7c96a6da39470909967f1e8f5d1c23f2b5456167fdaf36758b96810a",
+    "Nullivance/Nullivance/RecognitionTrustedResume.lean": "f28a5574325c62fc203f7af8a225bf5deca1e0fb5d768a6f67250c7832f74316",
+    "Nullivance/Nullivance/RecognitionTrustedSession.lean": "3b53d5378a154f4490a1e4a792bb8c00b21018cabb1a0c7167edfb19e870c8a4",
+    "Nullivance/Nullivance/RecognitionValidationCost.lean": "d1c4d3fd19673529d78c43b0b624b344ebbd12e3a6c7824f93216e03980f017f",
+    "Nullivance/Nullivance/RecognitionVerdictPersistence.lean": "cb14ea8b6bb09f235579e1984d817af0d03334d94f1d86c4cd3cc64514eaed9d",
+    "Nullivance/Nullivance/RecognitionWitnesses.lean": "973e3e6d7115c2ef7bd3dc9e2f7ddd3c75f9b95e9906e77af29446275ef40146",
+    "Nullivance/Nullivance/RelationalFO.lean": "59a877cb33ba99b78abea9f371c480cea2bf3489a0d78d3fbd24be1d94845c3a",
+    "Nullivance/Nullivance/ReplayGroundBoundary.lean": "be3c2ea76d109387ebf64f77bd7c1d905b437de5b3043d7a256e8420f17fb0f0",
+    "Nullivance/Nullivance/Semantics.lean": "dd03b73c0afc9d4b3686d18f907bb59ff5c491fc6b7b263d4278b9759937501c",
+    "Nullivance/Nullivance/Syntax.lean": "e3bc2e1a33f38b60a7dff94f52d05c5160403144fd6b4ba24a5cb5daeeb2a3f4",
+    "Nullivance/Nullivance/Tableau.lean": "c14e81bbbb6908391e990d6e880c44cf0b68d630f67035bde57c09c411fea087",
+    "Nullivance/Nullivance/TableauBounds.lean": "eca0b7933033b1e16efa28bb0b3caf82e41710421d33f6db05fd64ed16259a69",
+    "Nullivance/Nullivance.lean": "d50fc3bc9e3870bbb3391acd0d8e9339fa5378aa466482b38f6272f93c8bad99",
+    "Nullivance/ObservationImportValidation.lean": "531918d6f93f5d10e4eadcd9c16c6c7304baaa848adef642ccaac20232a646c3",
+    "Nullivance/PlaneRecognitionValidation.lean": "e1daf130f1b31ea22c81cd83b14f342a343b1222f411b6de951821640e3ce908",
+    "Nullivance/PublicationValidation.lean": "6cf9b37e8844f6315a720c962a4c05f8aa09bd802e46e713a682b420d9aaf05e",
+    "Nullivance/ReadArchiveHistory.lean": "d18d85b82df9af453b2ebd5b4afeff866d8690a7e393b3679524eda66bd795cb",
+    "Nullivance/ReadIntervalBytes.lean": "f26f3712d1b4240284ab6f69f2295f1ee5b9237ccfba7e1546a9a6f22c0d7af3",
+    "Nullivance/ReadJointMeasurements.lean": "ee2b614bd773ecf5ca7b0e3de232c2f2ed8443d9134998c047b378db49193378",
+    "Nullivance/ReadJointSnapshot.lean": "18cf80cb5a2675a084f83ce484db290c0545c7d9fdd97ffc8f83e7913357e773",
+    "Nullivance/ReadJointStream.lean": "94da8b062af74931a5f1ca33b1c66ca62792b3250b412528f3dbaec43df1802a",
+    "Nullivance/ReadObservationBytes.lean": "fbe4b4d7efbbcb1ef65b6ee03126dfdf513ab823fdf41eb37efbb237820a21e2",
+    "Nullivance/RecognitionValidation.lean": "c79fdfe8b26e7f0f6803a84a030cd6626cfebf42ef3b005312d8beb4008bbb74",
+    "Nullivance/ReferenceImportValidation.lean": "ac4e31e0566c072daa8ac6b1ea6fddfee7388d2205ae0ddc32a5c255de3142c4",
+    "Nullivance/ReplayEncodingCostValidation.lean": "e136a53bc4557339100d952fc01c521ffca4d8d95862a41f1946f060f1206896",
+    "Nullivance/ResearchValidation.lean": "1844dcdf0e2f66d57fb5497f0ef083a5e2cc9a201b9d56e14798358f6f77f66a",
+    "Nullivance/ReusedRestoreValidation.lean": "ea15579cb8a81fe5b1f26d646cf40a9c314a0af59a6204bc15e2834c83e4e479",
+    "Nullivance/RoutedAcquisitionValidation.lean": "d2338eedc53674695bb1bde297c435985b4cd4fcadea61fc71711e515d27916e",
+    "Nullivance/RowCheckpointCostValidation.lean": "5043af6cb004e80f8dcbf85e04061d1b417c10f80fb0a942810f6a11fcd5f919",
+    "Nullivance/RowCheckpointValidation.lean": "bd9ddbf718b149a2e77703548f83e8da83832a994b34e32d7e48ba8ad30df1b5",
+    "Nullivance/RowRestoreCostValidation.lean": "51ca865e8757dc089f83257d6abf028846feecf98d14255aa78790dcc0399f5d",
+    "Nullivance/SeededImportValidation.lean": "c35cc70f882b3059f0d007bab9c10019818dcdac4f020d612db857a1ce190178",
+    "Nullivance/SourceStatusValidation.lean": "235de43a0fc917c18b1d244d61e52ace14ead1ac584674f6eaf9e5470efd2d1c",
+    "Nullivance/StreamingEncodingValidation.lean": "45f6e1bcea865d5bb6f22667306491123aa8862bc790908f92d4a14f206c8f72",
+    "Nullivance/SymbolicLassoValidation.lean": "e21e6201636dd75b9d95eca8b63482354c92421443bc96e31036c6ff215e7343",
+    "Nullivance/TableHullValidation.lean": "334012493bf52944edfb4a6fbb1673d20b0c631321662cb786797f410bee6e8d",
+    "Nullivance/TailDrainValidation.lean": "0759a489c3bc13837450fab7572150392d334c38682d12f3857f07a9b16ad19b",
+    "Nullivance/ThresholdPatternValidation.lean": "53b6ac6c413ea1168f9e15f34db548d00fc84f24996a1b8508e6cb7dfeb733db",
+    "Nullivance/TwoStateValidation.lean": "a10f4eefd8047f1c14c6feebc6677a3f18a9eea1d49579b7873cdf47aff81382",
+    "scripts/LibraryNativeDependencies.txt": "7603746bf66a9578ea49e6deaf45c331c52fc8646fe4a551898c9071ac926333",
+    "scripts/Test-LeanResearchGate.py": "1366851c4da4fe76dd6f805e40887ed2639b3f44bdbc56af63a6facb47c5a0bf",
+    "scripts/Verify-LeanResearch.py": "f2cf68d59b5c8803fe4de3235d98e3862ca26ac003df2204f02d096c769eed7c"
+  },
+  "inventory": {
+    "modules": [
+      "Nullivance.Basic",
+      "Nullivance.BilatticeCollapse",
+      "Nullivance.BilatticePosition",
+      "Nullivance.BooleanROBDD",
+      "Nullivance.Classical",
+      "Nullivance.Compactness",
+      "Nullivance.Complexity",
+      "Nullivance.Continuous",
+      "Nullivance.Decidability",
+      "Nullivance.EqualityTheoryROBDD",
+      "Nullivance.FDE",
+      "Nullivance.FiniteFO",
+      "Nullivance.Generative",
+      "Nullivance.InfiniteFO",
+      "Nullivance.Metatheory",
+      "Nullivance.Operational",
+      "Nullivance.ProofTheory",
+      "Nullivance.QuantifiedEqualityCollisionCost",
+      "Nullivance.QuantifiedEqualityCompact",
+      "Nullivance.QuantifiedEqualityComplexity",
+      "Nullivance.QuantifiedEqualityDecision",
+      "Nullivance.QuantifiedEqualityDomainDecision",
+      "Nullivance.QuantifiedEqualityEncoding",
+      "Nullivance.QuantifiedEqualityExactOpen",
+      "Nullivance.QuantifiedEqualityHashCost",
+      "Nullivance.QuantifiedEqualityHashMemo",
+      "Nullivance.QuantifiedEqualityOpen",
+      "Nullivance.QuantifiedEqualityROBDD",
+      "Nullivance.Recognition",
+      "Nullivance.RecognitionAbstention",
+      "Nullivance.RecognitionAcceptedCostBoundary",
+      "Nullivance.RecognitionAccumulatorAcquisition",
+      "Nullivance.RecognitionAcquisitionCheck",
+      "Nullivance.RecognitionAcquisitionWorkDelta",
+      "Nullivance.RecognitionAdaptiveResolution",
+      "Nullivance.RecognitionAffineResidueChecker",
+      "Nullivance.RecognitionAffirmationCost",
+      "Nullivance.RecognitionAffirmationSchedule",
+      "Nullivance.RecognitionAllocationTrace",
+      "Nullivance.RecognitionAllowanceDigits",
+      "Nullivance.RecognitionAlternativeBoxes",
+      "Nullivance.RecognitionArchiveHistory",
+      "Nullivance.RecognitionAuthenticatedBox",
+      "Nullivance.RecognitionBoundaryContact",
+      "Nullivance.RecognitionBoundedPeriodObservation",
+      "Nullivance.RecognitionBoundedReceive",
+      "Nullivance.RecognitionByteArray",
+      "Nullivance.RecognitionByteSource",
+      "Nullivance.RecognitionByteTable",
+      "Nullivance.RecognitionByteWire",
+      "Nullivance.RecognitionCachedAffirmation",
+      "Nullivance.RecognitionCertificateSearch",
+      "Nullivance.RecognitionCheckedAffirmation",
+      "Nullivance.RecognitionCheckedCursor",
+      "Nullivance.RecognitionCheckedRefutation",
+      "Nullivance.RecognitionCheckpoint",
+      "Nullivance.RecognitionCheckpointBytes",
+      "Nullivance.RecognitionCheckpointDecodeCost",
+      "Nullivance.RecognitionCheckpointEnvelope",
+      "Nullivance.RecognitionChunkedCost",
+      "Nullivance.RecognitionChunkedReference",
+      "Nullivance.RecognitionCompactBoot",
+      "Nullivance.RecognitionCompactHistory",
+      "Nullivance.RecognitionCompatibleSet",
+      "Nullivance.RecognitionConflictExtraction",
+      "Nullivance.RecognitionContactPayload",
+      "Nullivance.RecognitionContactQueryLimit",
+      "Nullivance.RecognitionContactReduction",
+      "Nullivance.RecognitionCoordinateStopping",
+      "Nullivance.RecognitionCorrelatedFrame",
+      "Nullivance.RecognitionCountableThreshold",
+      "Nullivance.RecognitionCoupled",
+      "Nullivance.RecognitionCoupledRetention",
+      "Nullivance.RecognitionCrossActivation",
+      "Nullivance.RecognitionCrossSearch",
+      "Nullivance.RecognitionCursorAffirmation",
+      "Nullivance.RecognitionCursorFieldCost",
+      "Nullivance.RecognitionCursorRefutation",
+      "Nullivance.RecognitionCycleSetupCost",
+      "Nullivance.RecognitionDemandReplay",
+      "Nullivance.RecognitionDestructiveAlpha",
+      "Nullivance.RecognitionDestructiveGame",
+      "Nullivance.RecognitionDigestLimit",
+      "Nullivance.RecognitionDigitContactTest",
+      "Nullivance.RecognitionDigitImportCost",
+      "Nullivance.RecognitionDigitRowContract",
+      "Nullivance.RecognitionEndpointClassifier",
+      "Nullivance.RecognitionEndpointCost",
+      "Nullivance.RecognitionEndpointSearch",
+      "Nullivance.RecognitionEndpointSourceBounds",
+      "Nullivance.RecognitionErrorResolutionDeadline",
+      "Nullivance.RecognitionEuclidLogCost",
+      "Nullivance.RecognitionEvidenceBoundary",
+      "Nullivance.RecognitionExportCost",
+      "Nullivance.RecognitionExportLiveness",
+      "Nullivance.RecognitionFeasibleDigestLimit",
+      "Nullivance.RecognitionFiniteContactGenerator",
+      "Nullivance.RecognitionFiniteStopping",
+      "Nullivance.RecognitionFiniteThresholdLimit",
+      "Nullivance.RecognitionFormulaBox",
+      "Nullivance.RecognitionFusedAcquisition",
+      "Nullivance.RecognitionFusedDigits",
+      "Nullivance.RecognitionFusedReference",
+      "Nullivance.RecognitionGeneratorCertificate",
+      "Nullivance.RecognitionGeneratorEquivalence",
+      "Nullivance.RecognitionGuardedCycleSetup",
+      "Nullivance.RecognitionGuardedRestore",
+      "Nullivance.RecognitionHistory",
+      "Nullivance.RecognitionHistoryCompleteness",
+      "Nullivance.RecognitionHistoryKnowledge",
+      "Nullivance.RecognitionHistoryWitnesses",
+      "Nullivance.RecognitionImportedSession",
+      "Nullivance.RecognitionIncrementalResolution",
+      "Nullivance.RecognitionIncrementalSearch",
+      "Nullivance.RecognitionIndexedAffirmation",
+      "Nullivance.RecognitionIndexedDedup",
+      "Nullivance.RecognitionIndexedRefutationCost",
+      "Nullivance.RecognitionInfiniteHistory",
+      "Nullivance.RecognitionInfiniteThresholdZero",
+      "Nullivance.RecognitionInitEvidenceLimit",
+      "Nullivance.RecognitionInputLimits",
+      "Nullivance.RecognitionIntervalAcceptance",
+      "Nullivance.RecognitionIntervalVerdict",
+      "Nullivance.RecognitionIntervalWire",
+      "Nullivance.RecognitionIntervals",
+      "Nullivance.RecognitionJointAppend",
+      "Nullivance.RecognitionJointAppendBatch",
+      "Nullivance.RecognitionJointAppendHistory",
+      "Nullivance.RecognitionJointAppendSource",
+      "Nullivance.RecognitionJointCertificates",
+      "Nullivance.RecognitionJointCheck",
+      "Nullivance.RecognitionJointExtrema",
+      "Nullivance.RecognitionJointRestore",
+      "Nullivance.RecognitionJointSnapshot",
+      "Nullivance.RecognitionLassoCertificate",
+      "Nullivance.RecognitionLassoDiscovery",
+      "Nullivance.RecognitionLazyThresholdSearch",
+      "Nullivance.RecognitionMarkedDigits",
+      "Nullivance.RecognitionMixedThresholdStopping",
+      "Nullivance.RecognitionNoise",
+      "Nullivance.RecognitionPartialProbeLimit",
+      "Nullivance.RecognitionPartialReplayCost",
+      "Nullivance.RecognitionPartialThresholdSearch",
+      "Nullivance.RecognitionPatternChecker",
+      "Nullivance.RecognitionPeriodicContact",
+      "Nullivance.RecognitionPeriodicQueryLimit",
+      "Nullivance.RecognitionPhaseImport",
+      "Nullivance.RecognitionPlane",
+      "Nullivance.RecognitionPlaneBudget",
+      "Nullivance.RecognitionPlaneDecision",
+      "Nullivance.RecognitionPlaneMix",
+      "Nullivance.RecognitionPlaneRetention",
+      "Nullivance.RecognitionPrefixBoot",
+      "Nullivance.RecognitionProbes",
+      "Nullivance.RecognitionRationalSchedule",
+      "Nullivance.RecognitionReferenceImport",
+      "Nullivance.RecognitionRefutationCriteria",
+      "Nullivance.RecognitionReplayEncodingCost",
+      "Nullivance.RecognitionReplaySuspension",
+      "Nullivance.RecognitionResidueCycleCutoff",
+      "Nullivance.RecognitionResidueTraceDecision",
+      "Nullivance.RecognitionResolutionComposition",
+      "Nullivance.RecognitionResolutionReplay",
+      "Nullivance.RecognitionReusedRestore",
+      "Nullivance.RecognitionRoutedAcquisition",
+      "Nullivance.RecognitionRowCheckpoint",
+      "Nullivance.RecognitionRowCheckpointCost",
+      "Nullivance.RecognitionRowRestoreCost",
+      "Nullivance.RecognitionSearchCost",
+      "Nullivance.RecognitionSeededImport",
+      "Nullivance.RecognitionSelectiveCacheImport",
+      "Nullivance.RecognitionSelectiveCacheLifecycle",
+      "Nullivance.RecognitionSelectiveProgress",
+      "Nullivance.RecognitionSelectiveThresholdRefresh",
+      "Nullivance.RecognitionSeparationStopping",
+      "Nullivance.RecognitionSharedExport",
+      "Nullivance.RecognitionSharedThresholdSummary",
+      "Nullivance.RecognitionShortCircuitEquality",
+      "Nullivance.RecognitionSourceStatus",
+      "Nullivance.RecognitionSourcedAffirmation",
+      "Nullivance.RecognitionSourcedConflict",
+      "Nullivance.RecognitionSourcedHistory",
+      "Nullivance.RecognitionSourcedRefutation",
+      "Nullivance.RecognitionSteering",
+      "Nullivance.RecognitionStreamingEncoding",
+      "Nullivance.RecognitionSummarySessions",
+      "Nullivance.RecognitionSymbolicGeneratorRelation",
+      "Nullivance.RecognitionSymbolicLasso",
+      "Nullivance.RecognitionTableHull",
+      "Nullivance.RecognitionTableImport",
+      "Nullivance.RecognitionTailDrain",
+      "Nullivance.RecognitionThresholdBudget",
+      "Nullivance.RecognitionThresholdCacheCheck",
+      "Nullivance.RecognitionThresholdCertificates",
+      "Nullivance.RecognitionThresholdCheckedImport",
+      "Nullivance.RecognitionThresholdCheckpointResume",
+      "Nullivance.RecognitionThresholdConsumed",
+      "Nullivance.RecognitionThresholdDelivery",
+      "Nullivance.RecognitionThresholdEndpoint",
+      "Nullivance.RecognitionThresholdExactRefutation",
+      "Nullivance.RecognitionThresholdFirstHit",
+      "Nullivance.RecognitionThresholdFullPrefix",
+      "Nullivance.RecognitionThresholdHalfPrefix",
+      "Nullivance.RecognitionThresholdImportedChunks",
+      "Nullivance.RecognitionThresholdIncremental",
+      "Nullivance.RecognitionThresholdListCost",
+      "Nullivance.RecognitionThresholdMargin",
+      "Nullivance.RecognitionThresholdNeutralLimit",
+      "Nullivance.RecognitionThresholdOnlineTrace",
+      "Nullivance.RecognitionThresholdPartial",
+      "Nullivance.RecognitionThresholdPatterns",
+      "Nullivance.RecognitionThresholdPrefixCompression",
+      "Nullivance.RecognitionThresholdPrefixLimit",
+      "Nullivance.RecognitionThresholdSessionLedger",
+      "Nullivance.RecognitionThresholdStopCheckpoint",
+      "Nullivance.RecognitionThresholdStopResume",
+      "Nullivance.RecognitionThresholdStructure",
+      "Nullivance.RecognitionThresholdZeroSlice",
+      "Nullivance.RecognitionTrustedImport",
+      "Nullivance.RecognitionTrustedResume",
+      "Nullivance.RecognitionTrustedSession",
+      "Nullivance.RecognitionValidationCost",
+      "Nullivance.RecognitionVerdictPersistence",
+      "Nullivance.RecognitionWitnesses",
+      "Nullivance.RelationalFO",
+      "Nullivance.ReplayGroundBoundary",
+      "Nullivance.Semantics",
+      "Nullivance.Syntax",
+      "Nullivance.Tableau",
+      "Nullivance.TableauBounds"
+    ],
+    "audits": [
+      "AccumulatorAcquisitionValidation.lean",
+      "AcquisitionCheckValidation.lean",
+      "AcquisitionWorkDeltaValidation.lean",
+      "AllocationTraceValidation.lean",
+      "AllowanceDigitsValidation.lean",
+      "ArchiveHistoryValidation.lean",
+      "AxiomBoundaryValidation.lean",
+      "BoundedReceiveValidation.lean",
+      "ByteArrayValidation.lean",
+      "ByteSourceValidation.lean",
+      "ByteWireValidation.lean",
+      "ChunkedCostValidation.lean",
+      "ChunkedReferenceValidation.lean",
+      "CompanionValidation.lean",
+      "CompatibleSetValidation.lean",
+      "ContactPayloadValidation.lean",
+      "ContactReductionValidation.lean",
+      "CoupledRecognitionValidation.lean",
+      "CrossRecognitionValidation.lean",
+      "DestructiveRecognitionValidation.lean",
+      "DigitContactTestValidation.lean",
+      "DigitImportCostValidation.lean",
+      "DigitRowContractValidation.lean",
+      "ExportLivenessValidation.lean",
+      "FormulaBoxValidation.lean",
+      "FusedAcquisitionValidation.lean",
+      "FusedDigitsValidation.lean",
+      "FusedReferenceValidation.lean",
+      "GuardedRestoreValidation.lean",
+      "InputLimitsValidation.lean",
+      "IntervalWireValidation.lean",
+      "JointAppendValidation.lean",
+      "JointMeasurementValidation.lean",
+      "JointSnapshotValidation.lean",
+      "LassoDiscoveryValidation.lean",
+      "LassoValidation.lean",
+      "LibraryTrustValidation.lean",
+      "MarkedDigitsValidation.lean",
+      "ObservationImportValidation.lean",
+      "PlaneRecognitionValidation.lean",
+      "PublicationValidation.lean",
+      "ReadArchiveHistory.lean",
+      "ReadIntervalBytes.lean",
+      "ReadJointMeasurements.lean",
+      "ReadJointSnapshot.lean",
+      "ReadJointStream.lean",
+      "ReadObservationBytes.lean",
+      "RecognitionValidation.lean",
+      "ReferenceImportValidation.lean",
+      "ReplayEncodingCostValidation.lean",
+      "ResearchValidation.lean",
+      "ReusedRestoreValidation.lean",
+      "RoutedAcquisitionValidation.lean",
+      "RowCheckpointCostValidation.lean",
+      "RowCheckpointValidation.lean",
+      "RowRestoreCostValidation.lean",
+      "SeededImportValidation.lean",
+      "SourceStatusValidation.lean",
+      "StreamingEncodingValidation.lean",
+      "SymbolicLassoValidation.lean",
+      "TableHullValidation.lean",
+      "TailDrainValidation.lean",
+      "ThresholdPatternValidation.lean",
+      "TwoStateValidation.lean"
+    ]
+  },
+  "finished_utc": "2026-12-26T08:52:21.502710+00:00"
+}

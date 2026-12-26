@@ -1,0 +1,18 @@
+'Nullivance.Recognition.AccumulatorAcquisition.export_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AccumulatorAcquisition.prefix_attach' depends on axioms: [propext]
+'Nullivance.Recognition.AccumulatorAcquisition.prefix_drain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AccumulatorAcquisition.loop_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AccumulatorAcquisition.loop_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AccumulatorAcquisition.loop_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AccumulatorAcquisition.check_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AccumulatorAcquisition.check_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AccumulatorAcquisition.checked_payload_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.AccumulatorAcquisition.check_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AccumulatorAcquisition.run_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AccumulatorAcquisition.run_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AccumulatorAcquisition.restored_source_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.AccumulatorAcquisition.resume' depends on axioms: [propext, Classical.choice, Quot.sound]

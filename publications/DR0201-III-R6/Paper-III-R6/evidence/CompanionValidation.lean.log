@@ -1,0 +1,372 @@
+Nullivance.Continuous.B2_oplus (x : TruthObj) (hx : InSquare x) : oplus2 B2 x = x
+'Nullivance.Continuous.B2_oplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Boolean_reduction_correct (φ : Formula) (hφ : OplusFree φ) :
+  (∀ (b : ℕ → Bool), evalBool b φ = true) ↔ Consequence4 (Complexity.forcedQuery φ).1 (Complexity.forcedQuery φ).2
+'Nullivance.Boolean_reduction_correct' depends on axioms: [propext, Quot.sound]
+Nullivance.Boolean_reduction_linear_size (φ : Formula) :
+  Complexity.querySize (Complexity.forcedQuery φ).1 (Complexity.forcedQuery φ).2 ≤ 11 * Complexity.nodeCount φ + 1
+'Nullivance.Boolean_reduction_linear_size' depends on axioms: [propext, Quot.sound]
+Nullivance.Generative.Channel.Quasivant {F : GenFrame} (c : Channel F) : Prop
+'Nullivance.Generative.Channel.Quasivant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.ConsequenceCAt (τ : ℝ) (Γ : Branch) (sφ : SignedFormula) : Prop
+'Nullivance.Metatheory.ConsequenceCAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Dtau_prime (τ : ℝ) (hτ0 : 0 < τ) (hτ1 : τ ≤ 1) :
+  BilatticePosition.PrimeBifilterCriterion (BilatticePosition.DesignatedAt τ)
+'Nullivance.Dtau_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FDE.Formula.exists_embed_iff_oplusFree (φ : Formula) : (∃ ψ, ψ.embed = φ) ↔ OplusFree φ
+'Nullivance.FDE.Formula.exists_embed_iff_oplusFree' depends on axioms: [propext, Quot.sound]
+Nullivance.FDE.consequence_iff_npl (Γ : List FDE.Formula) (φ : FDE.Formula) :
+  FDE.Consequence Γ φ ↔ Consequence4 (FDE.embedUnsignedBranch Γ) (Sign.Tpos, φ.embed)
+'Nullivance.FDE.consequence_iff_npl' depends on axioms: [propext, Quot.sound]
+Nullivance.FDE.consequence_iff_npl_derives (Γ : List FDE.Formula) (φ : FDE.Formula) :
+  FDE.Consequence Γ φ ↔ DerivesU (List.map FDE.Formula.embed Γ) φ.embed
+'Nullivance.FDE.consequence_iff_npl_derives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FDE.eval_embed (v : ℕ → V4) (φ : FDE.Formula) : eval v φ.embed = FDE.eval v φ
+'Nullivance.FDE.eval_embed' depends on axioms: [propext]
+Nullivance.FiniteFO.Assignment (n : ℕ) : Type
+'Nullivance.FiniteFO.Assignment' does not depend on any axioms
+Nullivance.FiniteFO.GroundAtom (n : ℕ) : Type
+'Nullivance.FiniteFO.GroundAtom' does not depend on any axioms
+Nullivance.FiniteFO.QCloses {n : ℕ} : QBranch n → Prop
+'Nullivance.FiniteFO.QCloses' does not depend on any axioms
+Nullivance.FiniteFO.QClosesEq {n : ℕ} : QBranch n → Prop
+'Nullivance.FiniteFO.QClosesEq' does not depend on any axioms
+Nullivance.FiniteFO.QClosesExtCore {n : ℕ} : QBranch n → Prop
+'Nullivance.FiniteFO.QClosesExtCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.QClosesExtCore.complete_of_unsat {n : ℕ} {B : QBranch n} (h : ∀ (M : QModel n), ¬qsatBranch M B) :
+  QClosesExtCore B
+'Nullivance.FiniteFO.QClosesExtCore.complete_of_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.QClosesExtCore.unsat {n : ℕ} {B : QBranch n} (h : QClosesExtCore B) (M : QModel n) : ¬qsatBranch M B
+'Nullivance.FiniteFO.QClosesExtCore.unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.QFormula : Type
+'Nullivance.FiniteFO.QFormula' does not depend on any axioms
+Nullivance.FiniteFO.QModel (n : ℕ) : Type
+'Nullivance.FiniteFO.QModel' does not depend on any axioms
+Nullivance.FiniteFO.QModel.restrict_toRaw_agreeOn {n : ℕ} (sig : QSignature) (M : QModel n) :
+  QModel.AgreeOn sig (QModel.restrict sig M).toRaw M
+'Nullivance.FiniteFO.QModel.restrict_toRaw_agreeOn' depends on axioms: [propext, Quot.sound]
+Nullivance.FiniteFO.QSigModel (sig : QSignature) (n : ℕ) : Type
+'Nullivance.FiniteFO.QSigModel' does not depend on any axioms
+Nullivance.FiniteFO.QSigModel.eval {sig : QSignature} {n : ℕ} (M : QSigModel sig n) (ρ : Assignment n) (φ : QFormula)
+  (_hφ : QFormula.WellFormed sig φ) : V4
+'Nullivance.FiniteFO.QSigModel.eval' depends on axioms: [propext, Quot.sound]
+Nullivance.FiniteFO.QSigModel.satBranch {sig : QSignature} {n : ℕ} (M : QSigModel sig n) (B : QBranch n) : Prop
+'Nullivance.FiniteFO.QSigModel.satBranch' depends on axioms: [propext, Quot.sound]
+Nullivance.FiniteFO.QSigModel.satSigned {sig : QSignature} {n : ℕ} (M : QSigModel sig n) (sφ : QSigned n) : Bool
+'Nullivance.FiniteFO.QSigModel.satSigned' depends on axioms: [propext, Quot.sound]
+Nullivance.FiniteFO.QSigModel.toRaw_restrict {sig : QSignature} {n : ℕ} (M : QSigModel sig n) :
+  QModel.restrict sig M.toRaw = M
+'Nullivance.FiniteFO.QSigModel.toRaw_restrict' depends on axioms: [propext, Quot.sound]
+Nullivance.FiniteFO.QSignature : Type
+'Nullivance.FiniteFO.QSignature' does not depend on any axioms
+Nullivance.FiniteFO.QSigned (n : ℕ) : Type
+'Nullivance.FiniteFO.QSigned' does not depend on any axioms
+Nullivance.FiniteFO.ReplayClosesCoreMem.toCore {n : ℕ} {T : ReplayTrace n} (h : ReplayClosesCoreMem T) :
+  QClosesExtCore T.qBranch
+'Nullivance.FiniteFO.ReplayClosesCoreMem.toCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.ReplayItem.Admissible {n : ℕ} : ReplayItem n → Prop
+'Nullivance.FiniteFO.ReplayItem.Admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.ReplayTrace.flat_closes_to_replay {n : ℕ} (T : ReplayTrace n) (hAdm : T.Admissible)
+  (hsat : ∀ s ∈ T.qBranch, ReplayItem.q s ∈ T) (hclose : Closes T.flatBranch) : ReplayClosesCore T
+'Nullivance.FiniteFO.ReplayTrace.flat_closes_to_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.admissible_ground_replay_bridge_mem_verified {n : ℕ} (T : ReplayTrace n) (hAdm : T.Admissible)
+  (hclose : Closes T.groundBranch) : ReplayClosesCoreMem T
+'Nullivance.FiniteFO.admissible_ground_replay_bridge_mem_verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.FiniteFO.admissible_ground_replay_bridge_refuted :
+  ¬∀ {n : ℕ} (T : ReplayTrace n), T.Admissible → Closes T.groundBranch → ReplayClosesCore T
+'Nullivance.FiniteFO.admissible_ground_replay_bridge_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.finite_exact_projection {n : ℕ} (τ : ℝ) (hτ0 : 0 < τ) (hτ1 : τ ≤ 1) (M : QCModel n)
+  (ρ : Assignment n) (φ : QFormula) : proj τ (qevalC M ρ φ) = qeval (projectModel τ M) ρ φ
+'Nullivance.FiniteFO.finite_exact_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.ground {n : ℕ} (ρ : Assignment n) : QFormula → Formula
+'Nullivance.FiniteFO.ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.groundBranch_closes_to_core {n : ℕ} {B : QBranch n}
+  (h : Closes (rigidGroundConstraints n ++ groundBranch B)) : QClosesExtCore B
+'Nullivance.FiniteFO.groundBranch_closes_to_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.ground_truth {n : ℕ} (M : QModel n) (ρ : Assignment n) (φ : QFormula) :
+  eval (groundVal M) (ground ρ φ) = qeval M ρ φ
+'Nullivance.FiniteFO.ground_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.qconsequence4Sig_iff_qconsequence4 {n : ℕ} (sig : QSignature) {Γ : QBranch n} {sφ : QSigned n}
+  (hΓ : Γ.WellFormed sig) (hsφ : sφ.WellFormed sig) : QConsequence4Sig sig Γ sφ ↔ QConsequence4 Γ sφ
+'Nullivance.FiniteFO.qconsequence4Sig_iff_qconsequence4' depends on axioms: [propext, Quot.sound]
+Nullivance.FiniteFO.qeqRefl0_ground_not_consequence4 : ¬Consequence4 [] (groundSigned qeqRefl0)
+'Nullivance.FiniteFO.qeqRefl0_ground_not_consequence4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.qeqRefl0_valid : QConsequence4 [] qeqRefl0
+'Nullivance.FiniteFO.qeqRefl0_valid' depends on axioms: [propext, Quot.sound]
+Nullivance.FiniteFO.qeval {n : ℕ} (M : QModel n) (ρ : Assignment n) : QFormula → V4
+'Nullivance.FiniteFO.qeval' depends on axioms: [propext, Quot.sound]
+Nullivance.FiniteFO.qeval_eq_of_agreeOn {n : ℕ} {sig : QSignature} {M N : QModel n} (hMN : QModel.AgreeOn sig M N)
+  (ρ : Assignment n) (φ : QFormula) : QFormula.WellFormed sig φ → qeval M ρ φ = qeval N ρ φ
+'Nullivance.FiniteFO.qeval_eq_of_agreeOn' depends on axioms: [propext, Quot.sound]
+Nullivance.FiniteFO.qeval_neg_all {n : ℕ} (M : QModel n) (ρ : Assignment n) (x : Var) (φ : QFormula) :
+  qeval M ρ (QFormula.all x φ).neg = qeval M ρ (QFormula.ex x φ.neg)
+'Nullivance.FiniteFO.qeval_neg_all' depends on axioms: [propext, Quot.sound]
+Nullivance.FiniteFO.replayCascadeTrace_old_refuted_mem_verified :
+  ¬ReplayClosesCore replayCascadeTrace ∧ ReplayClosesCoreMem replayCascadeTrace
+'Nullivance.FiniteFO.replayCascadeTrace_old_refuted_mem_verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.FiniteFO.replayEmptyBadTailTrace_not_replayClosesCoreMem : ¬ReplayClosesCoreMem replayEmptyBadTailTrace
+'Nullivance.FiniteFO.replayEmptyBadTailTrace_not_replayClosesCoreMem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.FiniteFO.rigidGroundConstraints (n : ℕ) : Branch
+'Nullivance.FiniteFO.rigidGroundConstraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Fneg_not_prime (τ : ℝ) (hτ0 : 0 < τ) (hτ1 : τ ≤ 1) :
+  ¬BilatticePosition.PrimeBifilterCriterion (BilatticePosition.FnegAt τ)
+'Nullivance.Fneg_not_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Operational.ForestClosed (F : SearchForest) : Prop
+'Nullivance.Operational.ForestClosed' does not depend on any axioms
+Nullivance.Operational.ForestStep : SearchForest → SearchForest → Prop
+'Nullivance.Operational.ForestStep' does not depend on any axioms
+Nullivance.Operational.ForestTerminal (F : SearchForest) : Prop
+'Nullivance.Operational.ForestTerminal' does not depend on any axioms
+Nullivance.Generative.GenFrame : Type
+'Nullivance.Generative.GenFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Generative.GenState.init_mem {F : GenFrame} (s : GenState F) : InSquare s.init
+'Nullivance.Generative.GenState.init_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.LB_fragment_collapse (τ : ℝ) (hτ0 : 0 < τ) (hτ1 : τ ≤ 1) (Γ : List Formula) (φ : Formula) :
+  (BilatticeCollapse.continuousMatrix τ).Consequence Γ φ ↔ BilatticeCollapse.FourConsequence Γ φ
+'Nullivance.LB_fragment_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.Consequence4 (Γ : Branch) (sφ : SignedFormula) : Prop
+'Nullivance.Metatheory.Consequence4' does not depend on any axioms
+Nullivance.Metatheory.ConsequenceC (Γ : Branch) (sφ : SignedFormula) : Prop
+'Nullivance.Metatheory.ConsequenceC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.N2_le_k (x : TruthObj) (hx : InSquare x) : le_k N2 x
+'Nullivance.Continuous.N2_le_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.ND.sound_w (w : V4 → V4 → V4) (hw : ∀ (x y : V4), (w x y).t = (x.t && y.t)) {Γ : List Formula}
+  {φ : Formula} : ND Γ φ → ∀ (v : ℕ → V4), (∀ ψ ∈ Γ, (evalW w v ψ).t = true) → (evalW w v φ).t = true
+'Nullivance.Metatheory.ND.sound_w' depends on axioms: [propext]
+Nullivance.Continuous.SatC (τ : ℝ) (x : TruthObj) : Sign → Prop
+'Nullivance.Continuous.SatC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.TruthObj : Type
+'Nullivance.Continuous.TruthObj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.proj (τ : ℝ) (x : TruthObj) : V4
+'Nullivance.Continuous.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.ProofTheory.Closes : Branch → Prop
+'Nullivance.ProofTheory.Closes' does not depend on any axioms
+Nullivance.Semantics.V4 : Type
+'Nullivance.Semantics.V4' does not depend on any axioms
+Nullivance.Syntax.Formula : Type
+'Nullivance.Syntax.Formula' does not depend on any axioms
+Nullivance.Operational.run : Branch → Branch → List Branch
+'Nullivance.Operational.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.ProofTheory.ND : List Formula → Formula → Prop
+'Nullivance.ProofTheory.ND' does not depend on any axioms
+Nullivance.FiniteFO.QClosesExtCore.mono {n : ℕ} {B B' : QBranch n} (h : QClosesExtCore B) (hsub : ∀ x ∈ B, x ∈ B') :
+  QClosesExtCore B'
+'Nullivance.FiniteFO.QClosesExtCore.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.QConsequence4Sig {n : ℕ} (sig : QSignature) (Γ : QBranch n) (sφ : QSigned n) : Prop
+'Nullivance.FiniteFO.QConsequence4Sig' depends on axioms: [propext, Quot.sound]
+Nullivance.FiniteFO.QDerivesExtCore {n : ℕ} (Γ : QBranch n) (sφ : QSigned n) : Prop
+'Nullivance.FiniteFO.QDerivesExtCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.QDerivesExtCore.complete {n : ℕ} {Γ : QBranch n} {sφ : QSigned n} (h : QConsequence4 Γ sφ) :
+  QDerivesExtCore Γ sφ
+'Nullivance.FiniteFO.QDerivesExtCore.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.QFormula.WellFormed (sig : QSignature) : QFormula → Prop
+'Nullivance.FiniteFO.QFormula.WellFormed' does not depend on any axioms
+Nullivance.FiniteFO.ReplayClosesCore {n : ℕ} : ReplayTrace n → Prop
+'Nullivance.FiniteFO.ReplayClosesCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.ReplayClosesCoreMem {n : ℕ} : ReplayTrace n → Prop
+'Nullivance.FiniteFO.ReplayClosesCoreMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.ReplayClosesCoreMem.toCore {n : ℕ} {T : ReplayTrace n} (h : ReplayClosesCoreMem T) :
+  QClosesExtCore T.qBranch
+'Nullivance.FiniteFO.ReplayClosesCoreMem.toCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Tneg_not_prime (τ : ℝ) (hτ0 : 0 < τ) (hτ1 : τ ≤ 1) :
+  ¬BilatticePosition.PrimeBifilterCriterion (BilatticePosition.TnegAt τ)
+'Nullivance.Tneg_not_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Generative.canonFrame (d : ℕ) (hd : 0 < d) : GenFrame
+'Nullivance.Generative.canonFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.classical_closed (v : ℕ → V4) (hv : ∀ (n : ℕ), IsClassical (v n)) (φ : Formula) :
+  OplusFree φ → IsClassical (eval v φ)
+'Nullivance.Metatheory.classical_closed' does not depend on any axioms
+Nullivance.Metatheory.compactness_consequence4_set (Gamma : Set SignedFormula) (sphi : SignedFormula) :
+  Consequence4Set Gamma sphi ↔ ∃ Delta, (∀ spsi ∈ Delta, spsi ∈ Gamma) ∧ Consequence4Finset Delta sphi
+'Nullivance.Metatheory.compactness_consequence4_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.compactness_consequenceC_set (Gamma : Set SignedFormula) (sphi : SignedFormula) :
+  ConsequenceCSet Gamma sphi ↔ ∃ Delta, (∀ spsi ∈ Delta, spsi ∈ Gamma) ∧ ConsequenceCFinset Delta sphi
+'Nullivance.Metatheory.compactness_consequenceC_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.compactness_satisfiable4_set (Gamma : Set SignedFormula) :
+  Satisfiable4Set Gamma ↔ ∀ (Delta : Finset SignedFormula), (∀ sphi ∈ Delta, sphi ∈ Gamma) → Satisfiable4Finset Delta
+'Nullivance.Metatheory.compactness_satisfiable4_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.conj2_le_t_left (x y : TruthObj) : le_t (conj2 x y) x
+'Nullivance.Continuous.conj2_le_t_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.conj2_le_t_right (x y : TruthObj) : le_t (conj2 x y) y
+'Nullivance.Continuous.conj2_le_t_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.conj_oplus_interderivable (φ ψ : Formula) :
+  Derives [(Sign.Tpos, φ.conj ψ)] (Sign.Tpos, φ.oplus ψ) ∧ Derives [(Sign.Tpos, φ.oplus ψ)] (Sign.Tpos, φ.conj ψ)
+'Nullivance.Metatheory.conj_oplus_interderivable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.consequence4Bool_correct (Gamma : Branch) (sphi : SignedFormula) :
+  consequence4Bool Gamma sphi = true ↔ Consequence4 Gamma sphi
+'Nullivance.Metatheory.consequence4Bool_correct' depends on axioms: [propext, Quot.sound]
+Nullivance.Metatheory.consequenceCAt_iff_consequenceC (τ : ℝ) (h0 : 0 < τ) (h1 : τ ≤ 1) (Γ : Branch)
+  (sφ : SignedFormula) : ConsequenceCAt τ Γ sφ ↔ ConsequenceC Γ sφ
+'Nullivance.Metatheory.consequenceCAt_iff_consequenceC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.consistency_witness : ¬Derives [] (Sign.Tpos, Formula.atom 0)
+'Nullivance.Metatheory.consistency_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.decidableConsequenceC (Gamma : Branch) (sphi : SignedFormula) :
+  Decidable (ConsequenceC Gamma sphi)
+'Nullivance.Metatheory.decidableConsequenceC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.decidableDerives (Gamma : Branch) (sphi : SignedFormula) : Decidable (Derives Gamma sphi)
+'Nullivance.Metatheory.decidableDerives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.derivesSet_iff_consequenceCSet (Gamma : Set SignedFormula) (sphi : SignedFormula) :
+  DerivesSet Gamma sphi ↔ ConsequenceCSet Gamma sphi
+'Nullivance.Metatheory.derivesSet_iff_consequenceCSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.derives_iff_consequence4 (Γ : Branch) (sφ : SignedFormula) : Derives Γ sφ ↔ Consequence4 Γ sφ
+'Nullivance.Metatheory.derives_iff_consequence4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.derives_iff_consequenceC (Γ : Branch) (sφ : SignedFormula) : Derives Γ sφ ↔ ConsequenceC Γ sφ
+'Nullivance.Metatheory.derives_iff_consequenceC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.disj2_le_t {x y z : TruthObj} (h1 : le_t x z) (h2 : le_t y z) : le_t (disj2 x y) z
+'Nullivance.Continuous.disj2_le_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.disj2_le_t_left (x y : TruthObj) : le_t x (disj2 x y)
+'Nullivance.Continuous.disj2_le_t_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.disj2_le_t_right (x y : TruthObj) : le_t y (disj2 x y)
+'Nullivance.Continuous.disj2_le_t_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.disj_elim (Γ : Branch) (φ ψ χ : Formula) (h1 : Consequence4 ((Sign.Tpos, φ) :: Γ) (Sign.Tpos, χ))
+  (h2 : Consequence4 ((Sign.Tpos, ψ) :: Γ) (Sign.Tpos, χ)) : Consequence4 ((Sign.Tpos, φ.disj ψ) :: Γ) (Sign.Tpos, χ)
+'Nullivance.Metatheory.disj_elim' depends on axioms: [propext, Quot.sound]
+Nullivance.Continuous.evalC (v : ℕ → TruthObj) : Formula → TruthObj
+'Nullivance.Continuous.evalC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.eval_const_B (φ : Formula) : eval (fun x => V4.B) φ = V4.B
+'Nullivance.Metatheory.eval_const_B' does not depend on any axioms
+Nullivance.Continuous.eval_mem (v : ℕ → TruthObj) (hv : ∀ (n : ℕ), InSquare (v n)) (φ : Formula) : InSquare (evalC v φ)
+'Nullivance.Continuous.eval_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.exact_projection (τ : ℝ) (v : ℕ → TruthObj) (φ : Formula) :
+  proj τ (evalC v φ) = eval (fun n => proj τ (v n)) φ
+'Nullivance.Continuous.exact_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.existsV4 {n : ℕ} (f : Fin (n + 1) → V4) : V4
+'Nullivance.FiniteFO.existsV4' depends on axioms: [propext, Quot.sound]
+Nullivance.finite_countercertificate_bits (Γ : Branch) (sφ : SignedFormula) :
+  Complexity.certificateBitLength Γ sφ ≤ 2 * Complexity.querySize Γ sφ
+'Nullivance.finite_countercertificate_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.finite_countercertificate_exact (Γ : Branch) (sφ : SignedFormula) :
+  ¬Consequence4 Γ sφ ↔ ∃ c, Complexity.verifiesNonconsequence c = true
+'Nullivance.finite_countercertificate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.foldConj (n : ℕ) : List Formula → Formula
+'Nullivance.FiniteFO.foldConj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.foldDisj (n : ℕ) : List Formula → Formula
+'Nullivance.FiniteFO.foldDisj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.forallV4 {n : ℕ} (f : Fin (n + 1) → V4) : V4
+'Nullivance.FiniteFO.forallV4' depends on axioms: [propext, Quot.sound]
+Nullivance.Operational.forestStep_wellFounded : WellFounded fun F' F => ForestStep F F'
+'Nullivance.Operational.forestStep_wellFounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.groundAtomCode {n : ℕ} (a : GroundAtom n) : ℕ
+'Nullivance.FiniteFO.groundAtomCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.groundVal {n : ℕ} (M : QModel n) : ℕ → V4
+'Nullivance.FiniteFO.groundVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Generative.init_flip {F : GenFrame} (s : GenState F) : { pos := s.pos.flip, neg := s.neg.flip }.init = s.init
+'Nullivance.Generative.init_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Generative.init_not_injective : ∃ F s₁ s₂, s₁.Quasivant ∧ ¬s₂.Quasivant ∧ s₁.init = s₂.init
+'Nullivance.Generative.init_not_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Generative.init_surjective (F : GenFrame) (p : TruthObj) (hp : InSquare p) : ∃ s, s.init = p
+'Nullivance.Generative.init_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.latent_collapse (v : ℕ → TruthObj) (φ : Formula) :
+  evalC v (φ.oplus φ.neg) = (min (evalC v φ).1 (evalC v φ).2, min (evalC v φ).1 (evalC v φ).2)
+'Nullivance.Continuous.latent_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.le_k_B2 (x : TruthObj) (hx : InSquare x) : le_k x B2
+'Nullivance.Continuous.le_k_B2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.le_k_oplus2 {x y z : TruthObj} (h1 : le_k z x) (h2 : le_k z y) : le_k z (oplus2 x y)
+'Nullivance.Continuous.le_k_oplus2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.le_t_conj2 {x y z : TruthObj} (h1 : le_t z x) (h2 : le_t z y) : le_t z (conj2 x y)
+'Nullivance.Continuous.le_t_conj2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.modus_ponens_fails :
+  ¬Derives [(Sign.Tpos, Formula.atom 0), (Sign.Tpos, (Formula.atom 0).impl (Formula.atom 1))]
+      (Sign.Tpos, Formula.atom 1)
+'Nullivance.Metatheory.modus_ponens_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.nd_incomplete :
+  Consequence4 [(Sign.Tpos, ((Formula.atom 0).oplus (Formula.atom 1)).neg)]
+      (Sign.Tpos, (Formula.atom 0).neg.oplus (Formula.atom 1).neg) ∧
+    ¬ND [((Formula.atom 0).oplus (Formula.atom 1)).neg] ((Formula.atom 0).neg.oplus (Formula.atom 1).neg)
+'Nullivance.Metatheory.nd_incomplete' depends on axioms: [propext]
+Nullivance.Metatheory.nd_sound {Γ : List Formula} {φ : Formula} (h : ND Γ φ) :
+  Consequence4 (List.map (fun ψ => (Sign.Tpos, ψ)) Γ) (Sign.Tpos, φ)
+'Nullivance.Metatheory.nd_sound' depends on axioms: [propext, Quot.sound]
+Nullivance.Continuous.neg2_oplus2 (x y : TruthObj) : neg2 (oplus2 x y) = oplus2 (neg2 x) (neg2 y)
+'Nullivance.Continuous.neg2_oplus2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.non_explosion :
+  ¬Derives [(Sign.Tpos, Formula.atom 0), (Sign.Tpos, (Formula.atom 0).neg)] (Sign.Tpos, Formula.atom 1)
+'Nullivance.Metatheory.non_explosion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.ProofTheory.noncongruence_witness :
+  ((V4.B.conj V4.T).neg.designated, (V4.B.oplus V4.T).neg.designated) = (true, false)
+'Nullivance.ProofTheory.noncongruence_witness' does not depend on any axioms
+Nullivance.Continuous.oplus2_B2 (x : TruthObj) (hx : InSquare x) : oplus2 x B2 = x
+'Nullivance.Continuous.oplus2_B2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.oplus2_assoc (x y z : TruthObj) : oplus2 (oplus2 x y) z = oplus2 x (oplus2 y z)
+'Nullivance.Continuous.oplus2_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.oplus2_comm (x y : TruthObj) : oplus2 x y = oplus2 y x
+'Nullivance.Continuous.oplus2_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.oplus2_idem (x : TruthObj) : oplus2 x x = x
+'Nullivance.Continuous.oplus2_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.oplus2_le_k_left (x y : TruthObj) : le_k (oplus2 x y) x
+'Nullivance.Continuous.oplus2_le_k_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.oplus2_le_k_right (x y : TruthObj) : le_k (oplus2 x y) y
+'Nullivance.Continuous.oplus2_le_k_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.oplus_conj_Fpos_fails :
+  sat4 vTF (Sign.Fpos, (Formula.atom 0).conj (Formula.atom 1)) = true ∧
+    sat4 vTF (Sign.Fpos, (Formula.atom 0).oplus (Formula.atom 1)) = false
+'Nullivance.Metatheory.oplus_conj_Fpos_fails' does not depend on any axioms
+Nullivance.Metatheory.oplus_not_definable : ¬∃ φ, OplusFree φ ∧ ∀ (v : ℕ → V4), eval v φ = (v 0).oplus (v 1)
+'Nullivance.Metatheory.oplus_not_definable' does not depend on any axioms
+Nullivance.Generative.polar_kills_intensity {d : ℕ} (hd : 0 < d) (c : Channel (canonFrame d hd))
+  (k : Fin (canonFrame d hd).d) (hk : c.Θ k = 0 ∨ c.Θ k = 1) : c.eff = 0
+'Nullivance.Generative.polar_kills_intensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.qDerivesExtCore_iff_qconsequence4Sig {n : ℕ} (sig : QSignature) {Γ : QBranch n} {sφ : QSigned n}
+  (hΓ : Γ.WellFormed sig) (hsφ : sφ.WellFormed sig) : QDerivesExtCore Γ sφ ↔ QConsequence4Sig sig Γ sφ
+'Nullivance.FiniteFO.qDerivesExtCore_iff_qconsequence4Sig' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.qclosesExtCore_iff_unsat {n : ℕ} {B : QBranch n} :
+  QClosesExtCore B ↔ ∀ (M : QModel n), ¬qsatBranch M B
+'Nullivance.FiniteFO.qclosesExtCore_iff_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.qcompleteness_current_refuted :
+  ¬∀ {n : ℕ} (Γ : QBranch n) (sφ : QSigned n), QConsequence4 Γ sφ → QDerives Γ sφ
+'Nullivance.FiniteFO.qcompleteness_current_refuted' depends on axioms: [propext, Quot.sound]
+Nullivance.FiniteFO.qeqRefl0_ground_branch_not_closes : ¬Closes (groundBranch [qeqRefl0.opp])
+'Nullivance.FiniteFO.qeqRefl0_ground_branch_not_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.qeqRefl0_not_derivable : ¬QDerives [] qeqRefl0
+'Nullivance.FiniteFO.qeqRefl0_not_derivable' depends on axioms: [propext]
+Nullivance.FiniteFO.qeval_neg_ex {n : ℕ} (M : QModel n) (ρ : Assignment n) (x : Var) (φ : QFormula) :
+  qeval M ρ (QFormula.ex x φ).neg = qeval M ρ (QFormula.all x φ.neg)
+'Nullivance.FiniteFO.qeval_neg_ex' depends on axioms: [propext, Quot.sound]
+Nullivance.FiniteFO.qsatBranch {n : ℕ} (M : QModel n) (B : QBranch n) : Prop
+'Nullivance.FiniteFO.qsatBranch' depends on axioms: [propext, Quot.sound]
+Nullivance.FiniteFO.qsatSigned {n : ℕ} (M : QModel n) (sφ : QSigned n) : Bool
+'Nullivance.FiniteFO.qsatSigned' depends on axioms: [propext, Quot.sound]
+Nullivance.Generative.quasivant_projects_N {F : GenFrame} (s : GenState F) (τ : ℝ) (hτ : 0 < τ) (h : s.Quasivant) :
+  proj τ s.init = V4.N
+'Nullivance.Generative.quasivant_projects_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Operational.refStep_wellFounded : WellFounded fun W' W => RefStep W W'
+'Nullivance.Operational.refStep_wellFounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Operational.referenceCloses (B : Branch) : Bool
+'Nullivance.Operational.referenceCloses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Operational.referenceCloses_false_countermodel {B : Branch} (hfail : referenceCloses B = false) :
+  ∃ L ∈ run B [], ¬BranchClosed L ∧ satBranch (canonicalVal L) L ∧ satBranch (canonicalVal L) B
+'Nullivance.Operational.referenceCloses_false_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Operational.referenceCloses_iff_closes (B : Branch) : referenceCloses B = true ↔ Closes B
+'Nullivance.Operational.referenceCloses_iff_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Operational.satBranch_constraints_iff_run (v : ℕ → V4) (todo lits : Branch) :
+  satBranch v (todo ++ lits) ↔ ∃ L ∈ run todo lits, satBranch v L
+'Nullivance.Operational.satBranch_constraints_iff_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.satBranch_groundVal_rigid {n : ℕ} (M : QModel n) :
+  satBranch (groundVal M) (rigidGroundConstraints n)
+'Nullivance.FiniteFO.satBranch_groundVal_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.sat_projection (τ : ℝ) (v : ℕ → TruthObj) (φ : Formula) (S : Sign) :
+  SatC τ (evalC v φ) S ↔ (eval (fun n => proj τ (v n)) φ).sat S = true
+'Nullivance.Continuous.sat_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.satisfiable_iff_four (B : Branch) :
+  (∃ v τ, (∀ (n : ℕ), InSquare (v n)) ∧ 0 < τ ∧ τ ≤ 1 ∧ satBranchC v τ B) ↔ ∃ w, satBranch w B
+'Nullivance.Metatheory.satisfiable_iff_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.signs_not_internalizable :
+  ¬∃ ψ, ∀ (v : ℕ → V4), sat4 v (Sign.Tpos, ψ) = sat4 v (Sign.Tneg, Formula.atom 0)
+'Nullivance.Metatheory.signs_not_internalizable' does not depend on any axioms
+Nullivance.Operational.terminal_outputs_agree {B : Branch} {F G : SearchForest} (hF : ForestReach (initialForest B) F)
+  (hFt : ForestTerminal F) (hG : ForestReach (initialForest B) G) (hGt : ForestTerminal G) :
+  ForestClosed F ↔ ForestClosed G
+'Nullivance.Operational.terminal_outputs_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Operational.terminal_reachable_closed_iff_closes {B : Branch} {F : SearchForest}
+  (hreach : ForestReach (initialForest B) F) (hterminal : ForestTerminal F) : ForestClosed F ↔ Closes B
+'Nullivance.Operational.terminal_reachable_closed_iff_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.unsigned_NPL_eq_FOUR (τ : ℝ) (hτ0 : 0 < τ) (hτ1 : τ ≤ 1) (Γ : List Formula) (φ : Formula) :
+  ConsequenceCAt τ (List.map (fun ψ => (Sign.Tpos, ψ)) Γ) (Sign.Tpos, φ) ↔
+    Consequence4 (List.map (fun ψ => (Sign.Tpos, ψ)) Γ) (Sign.Tpos, φ)
+'Nullivance.unsigned_NPL_eq_FOUR' depends on axioms: [propext, Classical.choice, Quot.sound]

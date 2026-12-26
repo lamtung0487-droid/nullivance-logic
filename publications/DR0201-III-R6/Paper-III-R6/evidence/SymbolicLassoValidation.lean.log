@@ -1,0 +1,12 @@
+'Nullivance.Recognition.symbolicLasso_mark_tail' depends on axioms: [propext]
+'Nullivance.Recognition.symbolicLasso_cutoff' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.symbolicLasso_contact_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.abstractContactCounted_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.abstractContactCounted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.symbolicLasso_pipeline_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.symbolicLasso_finite_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.symbolicLasso_pipeline_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.residueSymbolicLasso_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.symbolicLasso_alternating_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.symbolicLasso_strict_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.symbolicLasso_missing_relation' does not depend on any axioms

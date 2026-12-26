@@ -1,0 +1,5 @@
+'Nullivance.Recognition.ExportLiveness.result_eq' does not depend on any axioms
+'Nullivance.Recognition.ExportLiveness.released_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.ExportLiveness.pinned_peak' depends on axioms: [propext, Quot.sound]
+'Nullivance.Recognition.ExportLiveness.fresh_export' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.ExportLiveness.pinned_not_less' depends on axioms: [propext, Classical.choice, Quot.sound]

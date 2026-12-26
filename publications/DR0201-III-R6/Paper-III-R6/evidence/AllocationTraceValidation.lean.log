@@ -1,0 +1,7 @@
+'Nullivance.Recognition.AllocationTrace.matched_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AllocationTrace.loop_made' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AllocationTrace.check_made' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AllocationTrace.rejected_made' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AllocationTrace.verified_made' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AllocationTrace.loop_verified_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.AllocationTrace.verified_twice' depends on axioms: [propext, Classical.choice, Quot.sound]

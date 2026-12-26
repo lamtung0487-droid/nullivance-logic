@@ -1,0 +1,27 @@
+'Nullivance.Recognition.CompatibleSet.known_iff_forces' does not depend on any axioms
+'Nullivance.Recognition.CompatibleSet.forces_image_iff' does not depend on any axioms
+'Nullivance.Recognition.CompatibleSet.forces_box_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.CompatibleSet.box_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.CompatibleSet.lower_cut_exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.CompatibleSet.upper_cut_exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.CompatibleSet.lower_formula_exact_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.CompatibleSet.upper_formula_exact_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.CorrelatedFrame.balanced_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.CorrelatedFrame.balanced_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.CorrelatedFrame.valuation_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.CorrelatedFrame.neither_corner_in_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.CorrelatedFrame.balanced_forces_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.CorrelatedFrame.balanced_forces_negative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.CorrelatedFrame.positive_known' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.CorrelatedFrame.box_misses_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.CorrelatedFrame.box_misses_negative' depends on axioms: [propext, Classical.choice, Quot.sound]

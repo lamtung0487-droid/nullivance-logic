@@ -1,0 +1,14 @@
+'Nullivance.Recognition.streamEncoded_sample_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.streamEncodedScan_eq_counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.streamEncodedScan_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.generator_scan_encoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.streamEncodedScan_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.streamEncodedScan_clock_irrelevant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.streamEncodedScan_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.streamEncodedPipeline_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.streamEncodedPipeline_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.streamEncodedPipeline_finite_negative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nullivance.Recognition.streamEncodedScan_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.streamEncodedPipeline_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
