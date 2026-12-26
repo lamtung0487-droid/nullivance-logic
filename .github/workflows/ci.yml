@@ -27,7 +27,24 @@ jobs:
         run: python3 scripts/Test-LeanResearchGate.py
       - name: Verify all current Lean research and validation entry points
         run: python3 scripts/Verify-LeanResearch.py
-      - name: Verify the complete research collection
+      - name: Cross-check active recognition models
+        run: |
+          python3 scripts/Test-DestructiveRecognition.py
+          python3 scripts/Test-CrossActivation.py
+          python3 scripts/Test-CoupledRecognition.py
+          python3 scripts/Test-PlaneRecognition.py
+      # The archived gate binds its three PDFs to its own CITATION.cff.
+      # Check that immutable edition, never relabel the current Lean tree.
+      - uses: actions/checkout@v7
+        with:
+          ref: 3933c596cc103f26791f3df38642bbad6abba210
+          path: archive-dr0149
+          persist-credentials: false
+      - name: Fetch pinned collection dependencies
+        working-directory: archive-dr0149/Nullivance
+        run: lake exe cache get
+      - name: Verify the complete DR0149-r3 research collection
+        working-directory: archive-dr0149
         run: python3 scripts/Verify-ResearchPublication.py
       - uses: actions/upload-artifact@v7
         if: always()
@@ -36,7 +53,7 @@ jobs:
           if-no-files-found: warn
           path: |
             output/lean-research/
-            output/publication-dr0149/
-            papers/npl-core/main.pdf
-            papers/npl-finite-fo/main.pdf
-            papers/npl-research-2026/main.pdf
+            archive-dr0149/output/publication-dr0149/
+            archive-dr0149/papers/npl-core/main.pdf
+            archive-dr0149/papers/npl-finite-fo/main.pdf
+            archive-dr0149/papers/npl-research-2026/main.pdf
