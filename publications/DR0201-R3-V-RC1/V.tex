@@ -1,0 +1,519 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=28mm]{geometry}
+\usepackage{xurl,hyperref}
+\definecolor{sea}{HTML}{00655E}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdfauthor={Trinh Tung Lam}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\code}[1]{\textcolor{sea}{\nolinkurl{#1}}}
+\newcommand{\source}{\href{https://github.com/lamtung0487-droid/nullivance-logic/tree/55bc55003e7e7aa652fbe6ceb21f2c67f5b55e1a}{Nullivance Lean 4 repository}}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}{\mathbb N}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\author{Trinh Tung Lam}
+\setlength{\emergencystretch}{2em}
+
+\title{Recognizing an Initial Property from State-Changing Measurements:\\Sharp Budgets and Retention under Bounded Errors}
+\date{Nullivance Series, Paper V \quad 26 December 2026 \quad Preprint candidate}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controller reads one coordinate at a time; every reading updates the
+specimen. We ask for the original value of a binary predicate under
+worst-case observation and transition errors. For a gain-and-permutation
+system on a square we characterize success by two distinct times with a strictly positive separation margin. The second such time determines the minimum worst-case number
+of queries. A second theorem characterizes when every pair of distinct
+originals can also be kept distinct along common observation histories.
+For mixing by an invertible matrix we derive inner and outer tests,
+not a complete decision rule. At a specified nonzero mixing weight and
+positive error radii they certify a sharp four-query budget for the label
+and exclude full retention for every finite budget. Smaller destructive
+devices isolate when feedback is essential. The principal claims are
+formalized in Lean 4.
+\end{abstract}
+\section{Which information must survive?}
+Two specimens with different starting states can reach the same state.
+If a recorded observation has already separated them, this need not
+impede classification. Even if they shared every observation, the merger
+can be harmless when their original labels agree. These distinctions
+matter when an intervention is both an information source and a cause
+of information loss.
+
+The question is about a label, not recovery of every coordinate.
+In a deterministic finite setting this is already the task-separating
+tree problem of Zhang and Xu~\cite[Sec.~3.1]{zhang}. We study a
+specific continuous-state system with set-valued successors. In the unblended case,
+symmetry lets us replace tree search with a count of time indices.
+Section~\ref{sec:literature} compares objectives and prior work.
+
+We work with a prior $D$, a predicate $Q$ on initial states, and policies
+of finite depth at most $k\in\mathbb N$, including zero. A leaf outputs a Boolean. A node selects an
+action $q$, receives a real reply $y$, and follows a child indexed by $y$.
+The actual successor is not disclosed. A path is legal if every reply
+and successor satisfies the device relations. There is no sampling
+distribution or reset. An action is charged even if its reply is ignored.
+
+A policy wins if every path from each $s_0\in D$ returns $Q(s_0)$.
+In particular, the same policy must work for all initial states and
+all allowed errors. No leaf is required to interpret an impossible
+history. For a history $h$ maintain conceptually a set of pairs
+$(s_0,s)$, initially the diagonal of $D$. Update it after a query by
+\[
+ B_{hqy}=\{(s_0,t):\exists s,\ (s_0,s)\in B_h,\
+                 y\in Y(s,q),\ t\in T(s,q)\}.
+\]
+In a winning tree a feasible leaf must have a constant initial label.
+Conversely a tree with this property can be labelled correctly by the
+common value at each feasible leaf and arbitrarily elsewhere. This specification
+does not provide an effective representation of arbitrary real sets.
+
+\paragraph{Retention.}
+Along any common reply history, including after the final transition,
+require different original states to have different current states for
+every pair of allowed evolutions. Call winning under this extra condition
+\emph{strong winning}. This does not require a decoder of the original
+state from replies. Ordinary winning already forbids a merger of
+oppositely labelled originals along a common history: continue from the
+shared state with identical legal outcomes until a leaf. Our systems
+always have at least one reply and successor. The converse need not
+hold: two different states can remain distinct yet observationally
+indistinguishable within budget.
+
+\section{Two latent degrees of freedom}
+Write $C=1/2$. In our scalar model of two sources of evidence,
+each side has intensity and structure $(\alpha,\theta)$. The target
+requires zero intensity and nonneutral structure $\theta\ne C$ on
+both sides. This definition encodes the question of whether both
+intensities vanish while neither structure is neutral. It is a modelling
+choice, not an inference from observing zero. Fix the positive side at $(0,0)$ and put the negative
+side at $(a,C-b)$. For $0<\delta\le C$ the plane and prior are
+\[
+ S=[0,C]^2,\quad D=(\{0\}\cup[\delta,C])^2,\qquad
+ Q(a,b)\iff a=0\ \land\ b\ne0 .
+\]
+The embedding is injective. For $\delta<C$ the prior contains a square
+of positive area, although the positive label lies on the boundary.
+Neither coordinate decides the label: compare $(0,\delta)$ with
+$(0,0)$ and $(\delta,\delta)$. The label is a specialization of a
+generative predicate. The control proofs below do not require the
+four-valued propositional calculus.
+
+\paragraph{Read, then move.}
+Port $q=0$ reads $a$, port $q=1$ reads $b$, with
+$|y-s_q|\le\eps$ and $\eps\ge0$. Replies are not clipped. Put
+$G(x)=\min(2x,1/4+x/2)$. Apply $G$ to both coordinates, preserving
+order for port zero and swapping for port one. Denote the result by $v$.
+Every $t\in S$ with $\abs{t_i-v_i}\le\rho$ for each $i$ is an allowed
+successor, where $\rho\ge0$. Errors may depend on the entire past.
+The nominal step is bijective: $G^{-1}(y)$ is $y/2$ up to $1/3$ and
+$2y-1/2$ thereafter. In this section the action changes the routing;
+simultaneous blending is treated separately.
+
+\section{An exact decision criterion}
+Index readings from $n=0$. Define
+\begin{align*}
+ L_0&=0,& H_0&=\delta,\\
+ L_{n+1}&=\min(C,G(L_n)+\rho),&
+ H_{n+1}&=\max(L_{n+1},G(H_n)-\rho).
+\end{align*}
+Time $n$ is \emph{clear} when $H_n-L_n>2\eps$. Equality is not enough:
+closed reply intervals then meet.
+
+\begin{lemma}[Adversarial paths]
+The two sequences are realizable coordinate paths, ordered $L_n\le H_n$.
+Once equal they remain equal. A coordinate starting at zero stays at most
+$L_n$; one starting positive stays at least $H_n$ whenever $L_n<H_n$.
+Here the coordinate is tracked through known port permutations.
+\end{lemma}
+\begin{proof}
+The low step is attainable by upward perturbation with clipping. The
+high step is at least $G(H_n)-\rho$ and at most $G(H_n)+\rho$ by
+monotonicity and the low recurrence; it is in the square. If the paths
+meet then the next maximum selects the low step. Induction bounds every
+zero path from above. If the next gap is positive, the preceding gap
+was positive and the next high value is $G(H_n)-\rho$, giving the
+lower bound by induction. After contact the high path is an adversary's
+choice, not necessarily a lower bound.
+\end{proof}
+
+\begin{theorem}[Budget]\label{th:budget}
+There is a winning policy of depth at most $k$ iff two clear indices
+$i<j<k$ exist. In particular the optimal budget is the second clear
+index plus one, or infinity when no such index exists.
+\end{theorem}
+
+\begin{proof}
+At a clear time a reply at most $L_n+\eps$ means the tracked coordinate
+started at zero; every positive start gives a strictly larger reply.
+Use port zero for waiting. At $i$ read port one. If the original $b$
+was zero return false. Otherwise the swap puts the path from $a$ at
+port one. Wait with port zero, then read port one at $j$ and accept iff
+the original $a$ was zero.
+
+For necessity, take the three initial points above and route each
+zero or $\delta$ according to the low or high path respectively.
+At every nonclear time $L_n+\eps$ is common to both levels, so these
+specimens can return the same answer regardless of the action. If the
+tree stops here it fails. At a first clear query the positive specimen
+shares the selected coordinate with one of the two negative specimens,
+since all have undergone the same permutation. Return that common
+value and retain this opposite pair. If no index was clear, the original three already give a contradiction.
+With no second clear time, all
+further queries admit common replies by the same construction. Even
+a tree branching over all real replies must give that pair the same
+answer. This also rules out budgets zero and one.
+\end{proof}
+The initial choice to wait and the two useful ports can be scheduled
+in advance. Feedback permits early termination here; this theorem
+does not establish an advantage over predetermined schedules.
+
+\paragraph{Finite search and its limits.}
+For $\rho>0$, $G(x)\ge x$ yields $L_n\ge\min(C,n\rho)$. It suffices
+to check $k=\lceil C/\rho\rceil$: no index at or beyond that value is
+clear. If $\rho=0$, eventual success is equivalent to $2\eps<C$.
+Indeed, $L_n=0$ and while $H_n\le2\eps<C$ its increase is at least
+$\min(\delta,(C-2\eps)/2)>0$. After crossing, the next time is also
+clear. Necessity follows from $H_n\le C$.
+For rational parameters the verified scan stores the two endpoints
+and a flag for a previous clear time. It stops at the second hit or at
+budget exhaustion. At most $k$ gap checks are needed by inspection,
+not a bit-complexity or elapsed-time theorem.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(310,117)
+\put(28,17){\line(1,0){268}}\put(28,17){\line(0,1){94}}
+\put(3,101){\small 28}\put(3,61){\small 16}
+\put(28,65){\color{red!65!black}\line(1,0){264}}
+\multiput(48,14)(38,0){7}{\line(0,1){3}}
+\put(45,2){0}\put(83,2){1}\put(121,2){2}\put(159,2){3}
+\put(197,2){4}\put(235,2){5}\put(273,2){6}
+\linethickness{7pt}
+\put(48,17){\line(0,1){24}}\put(86,17){\line(0,1){36}}
+{\color{sea}\put(124,17){\line(0,1){60}}\put(162,17){\line(0,1){87}}\put(200,17){\line(0,1){64.5}}}
+\put(238,17){\line(0,1){20.25}}
+\put(257,71){\small $2\eps$}
+\end{picture}
+\caption{Base device, $\delta=\eps=1/16$, $\rho=1/64$. Gaps in units of
+$1/128$ at indices 0--6 are $8,12,20,29,21.5,6.75,0$.
+Only indices 2--4 exceed 16. Starting useful reads at index 4 is too late.}
+\end{figure}
+
+\section{Retention of all distinctions}
+\begin{theorem}\label{th:strong}
+A strongly winning policy exists iff the budget criterion holds and
+either $\rho=0$ or $\delta=C$.
+\end{theorem}
+\begin{proof}
+In the deterministic case, common histories impose common actions, each
+injective, so the winning policy suffices. Suppose $\rho>0$ and
+$\delta<C$. A winning policy cannot start with a leaf. Whichever port
+it selects, set its value to zero in two specimens. On the other port
+use $m=\max(\delta,C-\rho)$ and $C$. These are distinct positive
+prior values. The answer zero is common. Since $m\le G(m)\le C=G(C)$,
+both can move to the nominal successor of the second specimen.
+Indeed the difference in the unobserved coordinate after gain is
+$C-G(m)\le C-m\le\rho$; permutation only changes its location.
+The two labels are the same, but full retention has already failed.
+
+If $\delta=C$, the prior comprises four points. The gap at time zero
+is maximal and every later positive gap is at most $C-2\rho$,
+attained at time one whenever positive. Thus two clear times imply
+times zero and one are clear. Read $b$ then, if needed, the routed
+$a$. Equal first replies imply equal original $b$. Distinct original
+$a$ values must still be separated after the first transition since
+the next read is clear. This also covers an early stop. If the second
+read occurs, distinct surviving originals cannot share that reply.
+Hence the last transition cannot violate retention on a common history.
+\end{proof}
+
+\section{Both outputs depend on both inputs}
+Replace $v$ before perturbation by
+\[
+ z=M_w v,\qquad M_w=\begin{pmatrix}1-w&w\\w&1-w\end{pmatrix},
+ \quad 0<w<1/2 .
+\]
+Each output varies strictly with either input at fixed action. The
+determinant $1-2w$ is positive. The inverse gives
+$v_i=((1-w)z_i-wz_{1-i})/(1-2w)$, which is in $[0,C]$ throughout
+$[wC,(1-w)C]^2$ by substitution of the extreme corners. Nominal
+bijectivity before blending now shows that the image of the whole
+state square contains that smaller square. This is not an assertion
+of reachability from every prior. At $w=1/2$ the coordinates coincide.
+
+\begin{theorem}[Comparison]\label{th:sandwich}
+Winning at base radius $\rho+wC$ suffices for mixed winning at $\rho$.
+If $\rho\ge wC$, mixed winning requires base winning at $\rho-wC$.
+Both implications also hold for strong winning.
+\end{theorem}
+\begin{proof}
+Since $\abs{z_i-v_i}=w\abs{v_{1-i}-v_i}\le wC$, the triangle inequality
+gives
+\[
+ T^{\rm base}_{\rho-wC}\subseteq T^{\rm mix}_\rho
+ \subseteq T^{\rm base}_{\rho+wC}
+\]
+pointwise, with the first inclusion only for nonnegative inner radius.
+Reply sets at a given point and port are unchanged. Induct over the
+same policy: restricting allowed successors preserves correctness, and
+also restricts the pairs of paths tested for retention.
+\end{proof}
+In particular, if $\rho>wC$ and $\delta<C$, strong winning is impossible.
+The inner inclusion is not guaranteed even with a zero inner radius when $\rho<wC$.
+Indeed with $v=(0,C)$ the base zero-error successor is then
+at distance $wC$ from the mixed centre in each coordinate.
+
+\paragraph{Why the sufficient test is not necessary.}
+The bounds can disagree: e.g., take $\delta=C$, $w=1/4$, $\rho=1/8$,
+$\eps=0$. The inner radius is zero and the outer radius $1/4$, giving
+opposite base answers at budget two: the inner gaps are both $1/2$;
+the outer gaps are $1/2$ and zero. Thus the outer test fails, yet
+two queries suffice here. Read $b$ exactly. Reject if $b=0$.
+Otherwise $b=1/2$; after the swap and blend the nominal value at
+port one is $1/8+3a/4$. Its next reading is at most $1/4$ for
+$a=0$ and at least $3/8$ for $a=1/2$, including process error.
+The outer model allows extra transitions even after conditioning on the
+first reply. Its failure is not an impossibility result for the mixed device. The supplement
+\texttt{MixedGap.lean} proves \texttt{Gap.not\_necessary} for this instance.
+
+\paragraph{A sharp instance.}
+Set $\delta=\eps=1/16$, $\rho=1/64$, $w=1/128$. In units of $1/256$
+the inner and outer radii are 3 and 5, and the test is gap $>32$.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Time index & 0 & 1 & 2 & 3\\\midrule
+Inner gap &16&26&46&67.5\\
+Outer gap &16&22&34&48.5\\
+\bottomrule
+\end{tabular}
+\end{center}
+At most one of the first three indices clears the inner test.
+The outer test has two clear times by the fourth query. Thus the exact
+budget is four. Ignore two port-zero replies, then read port one.
+Reject if the third reading is at most $31/256$; otherwise read port
+one again and accept iff the fourth reading is at most $51/256$.
+Strong winning is impossible at every finite budget by the positive
+inner radius. These numerical thresholds implement a sufficient
+strategy; uniqueness is not asserted. To check them, the outer low path
+in the same units is $0,5,15,35$. Adding the observation radius $16$
+at indices 2 and 3 gives $31$ and $51$. The supplement
+\code{PrintedPolicy.lean} states correctness of this particular policy.
+
+\section{When is feedback essential?}
+These comparisons change the device, not just its parameters. They
+control for a misleading inference from Theorem~\ref{th:budget}:
+a fixed worst-case schedule there does not make feedback redundant in
+general. In this section $\eta=2\eps$. All observations precede their
+updates, transitions are deterministic, and a direct read erases
+the negative side in the first device and both sides in the next two.
+Erasure sets a side to $(0,1/2)$. A tag reads the current positive
+structure; later tags read $1/2$ after it is erased. All replies have
+additive error of magnitude at most $\eps$. A predetermined schedule
+is a fixed list of actions; a policy may stop early but cannot change
+the next entry on the basis of replies. In the last comparison,
+retention is required only
+\emph{before} that erasure.
+
+\subsection{Destructive choice of channel}
+Take $\alpha_+=0$ and $0<\delta\le 1/2$. A tag reads $\theta_+$ and
+neutralizes the positive side. Two direct actions read $a=\alpha_-$
+or $\theta_-$. They leave the positive side intact; later tag queries
+cannot undo a wrong choice within a class. Write $d=|\theta_- -1/2|$. Assume one of:
+\[
+ \begin{array}{lll}
+ \theta_+\le1/2-\delta & d>0 & a=0\ \text{or}\ a\ge\delta,\\
+ \theta_+\ge1/2+\delta & a=0 & d=0\ \text{or}\ d\ge\delta .
+ \end{array}
+\]
+Winning is equivalent to $k\ge2$ and $\eta<\delta$. Read the tag,
+then in the low class accept for $a$-reply below $\delta/2$; in
+the high class accept for a structure reply farther than $\delta/2$
+from $1/2$. For necessity, the low tag zero with $(a,\theta_-)=(0,0)$
+or $(1,0)$ requires an intensity read. The high tag one with
+$(a,\theta_-)=(0,1/2-\delta)$ or $(0,1/2)$ requires a structure
+read. The high pair can share a midpoint if $\eta\ge\delta$.
+A wrong terminal read is irreversible. No predetermined finite schedule
+works, since the first terminal action cannot serve both classes and
+tag answers alone cannot distinguish either pair.
+
+\subsection{Pulses on the unread side}
+Keep the two priors of Section~6.1, setting the initial tags to
+zero and one respectively. The initial labels are unchanged. Each tag action now
+also replaces $(a,\theta_-)$ by $(F(a),1/2-J(d))$ for nondecreasing,
+zero-preserving laws on $\mathbb R$, bounded above by $1/2$
+(hence nonnegative on nonnegative arguments).
+Additional tag queries still apply the laws. For $U=F,J$ let
+$t(U)$ be the first positive iterate number with $U^{t(U)}(\delta)>\eta$,
+or infinity if absent. The minimum is
+$1+\max(t(F),t(J))$. Indeed, finite hits imply $\eta<1/2$, hence the
+first tag routes correctly. Iterate to the branch hit and read its
+required coordinate. Accept in the low class for an intensity report
+at most $\eps$, and in the high class for a structure report below
+$1/2-\eps$. At the hit the respective nonzero deviation exceeds
+$2\eps$ by monotonicity. Conversely a terminal read before routing fails
+on one class. Within each class vary the required coordinate between
+zero and its initial gap $\delta$, keeping the other fixed. Tags agree,
+and before a hit the required read admits a shared midpoint; the wrong
+read is identical. The proof works separately for each class. Failure
+within a finite chosen horizon alone does not prove permanent loss.
+
+\subsection{Correct orientation versus saturation}
+Let $c=1/4$, $0<\delta\le c$, $x\in\{0\}\cup[\delta,c]$.
+With sign $b\in\{+1,-1\}$ the positive side is $(0,(1-b)/2)$,
+the negative side $(x,c-bx)$. The original label is $x=0$.
+Listening reads $\theta_+$ and neutralizes the positive side. Pulsing
+with sign $u$ does the same but also maps the negative side to
+$(z,c-z)$ with $z=\min(c,|a+u(c-\theta_-)|)$. A matching pulse
+doubles amplitude up to $c$; a mismatched pulse maps both labels
+to the same state. Terminal reads are as above. Winning is equivalent to
+\[
+ (k\ge1\land\eta<\delta)\quad\lor\quad
+ (k\ge2\land\eta<c\land\eta<2^{k-2}\delta).
+\]
+Read intensity directly in the first regime, accepting for $y\le\eps$. Otherwise, one must listen first:
+immediate terminal reads admit a common reply on the pair $0,\delta$
+of one orientation, and either initial pulse fails on the other.
+After listening, choose the matching pulse then positive pulses,
+ending with the same intensity test.
+With $n$ pulses the largest attainable separation of that pair is
+$\min(c,2^n\delta)$, and the terminal read consumes one more step.
+Listening distinguishes orientations whenever the second regime holds.
+Retention through preparation requires the direct regime: otherwise
+the first pulse on a common positive-orientation history merges
+$\max(c/2,\delta)$ and $c$ by saturation or cancellation. They are
+distinct since winning without direct separation requires $\delta<c$.
+Until the first pulse the same history can be chosen for the hard
+pair $0,\delta$: listening alone gives no amplitude information.
+A terminal read at that point would fail on the pair, so the pulse
+on this common history is unavoidable. This coupling collapses
+to a curve, unlike the invertible mixture of Theorem~\ref{th:sandwich}.
+
+\section{Related work and limits}\label{sec:literature}
+
+\paragraph{What counts as a successful experiment?}
+Sontag's Example~6.1.7~\cite{sontag} separates pairwise
+distinguishability from the existence of a single universal input
+sequence. An adaptive tree is not a single input word. State
+identification by adaptive tests is studied, for example, by
+van den Bos and Vaandrager~\cite{vdb}. Saboori and
+Hadjicostis~\cite{opacity} study whether membership in a set of
+initial states remains opaque under projected observations. Failure
+of opacity need not give a policy that classifies every initial state.
+
+The closest comparison in our search is Zhang and Xu~\cite{zhang}.
+Their Theorem~3.1 uses finite configurations of initial labels and
+propagated states, deterministic transitions and observations, and
+pure leaves. On a finite deterministic restriction with unit costs
+this also describes our ordinary objective. For retention, replacing
+$s_0$ by $Q(s_0)$ in $B_h$ would erase the identities needed to
+test collisions between equally labelled specimens. Their noisy
+analysis concerns transcript laws; our quantifiers range over all
+legal replies and successors, with no probability law or abstention.
+
+\paragraph{Bounded uncertainty.}
+Scott et al.~\cite{scott} design inputs to discriminate switched
+linear models under bounded disturbances and measurement errors.
+Ni et al.~\cite{ni} address active model discrimination in nonlinear
+continuous-time systems. We do not claim priority for active sensing,
+two sources of error, or minimax trees. Our result is the reduction
+to two clear times for the stated gain and routing, its stronger
+retention condition, and the separate bounds for a specified mixture.
+Neither the four-valued calculus nor a physical implementation is
+required by these proofs.
+
+\paragraph{What remains open (paper argument).}
+Failure of the two bounds to agree is not undecidability.
+For fixed rational parameters, including a fixed mixing weight,
+and a fixed finite budget, there is a general decision procedure in
+principle. With a fixed action word, write a history as a tuple of
+real replies. The defining relation for $B_h$ uses only Boolean
+combinations of linear inequalities and existential quantification
+over intermediate states: split each minimum into its two cases.
+Define $U(h)$ to exclude any two members of $B_h$ with different
+initial labels. For ordinary winning put $R(h)=\mathrm{true}$;
+for strong winning let $R(h)$ exclude two members with distinct
+initial states but identical current state. Then
+\[
+ W_0(h)=R(h)\land U(h),\qquad
+ W_{d+1}(h)=R(h)\land\left(U(h)\lor
+  \bigvee_{q=0,1}\ \forall y\in\mathbb R\ W_d(hqy)\right).
+\]
+Both tests are vacuous on impossible histories. Induct on $d$:
+a nonuniform feasible node must choose a single port before the
+reply; after each reply a suitable subtree can be selected separately.
+Conversely such subtrees assemble into a policy. The guard at depth
+zero includes the transition following the last read. At the empty
+history this gives a closed linear real arithmetic sentence, decidable
+by quantifier elimination~\cite{qe}. This observation is not a Lean
+implementation. What is missing is a compact, verified test comparable
+to the scan of Section~3 for mixing, not a finite-horizon logical
+encoding. No uniform stopping bound for the mixed case follows.
+
+\section{Formal evidence and reproducibility}
+The \source{} at commit \texttt{55bc550} is the source for the definitions
+and library theorems. From the repository root run
+\code{python -B scripts/Verify-LeanResearch.py --jobs 1}.
+The separately supplied review archive includes the exact source,
+supplementary proofs, commands and resulting type and dependency logs.
+All names below are relative to \code{Nullivance.Recognition.Destructive};
+in the table the common prefix \code{Plane.} is omitted.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.28\linewidth}p{.66\linewidth}@{}}
+\toprule
+Claim & Lean declarations\\\midrule
+State and gain & \code{target_iff}, \code{embed_inj}, \code{gain_strict}, \code{plane_bijective}\\
+Path lemma & \code{low_path}, \code{high_path}, \code{stuck}, \code{tracks_step}, \code{read_ok}\\
+Budget & \code{necessary}, \code{strategy_ok}, \code{exact_budget}, \code{cutoff}, \code{clean_possible}\\
+Retention & \code{label_intact}, \code{early}, \code{strong_iff}\\
+Mixing & \code{mixed_inj}, \code{square}, \code{outer_step}, \code{inner_step}, \code{mixed_label}\\
+Comparison & \code{sufficient}, \code{required}, \code{strong_sufficient}, \code{strong_required}\\
+Four reads & \code{demo_exact}, \code{demo_not_full}\\
+Supplements & \code{Gap.not_necessary}, \code{Review.printed_wins}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the three deterministic devices see \code{Alpha.exact_budget},
+\code{Cross.exact_budget}, \code{Cross.minimum},
+\code{Coupled.exact_budget} and \code{Coupled.strong_iff};
+their respective \code{no_fixed} results concern predetermined schedules.
+In the pulse model Lean indexes a first hit by the number of
+\emph{additional} pulses, so $t(U)$ in Section~6.2 is that index plus one.
+The rational scan theorem \code{Plane.check_spec} assumes valid inputs.
+The library tests \code{scripts/Test-PlaneRecognition.py} compare
+294 parameter choices at budgets zero through eight. The figure and
+gap table can be recomputed with exact fractions. Neither this
+cross-check nor name matching verifies prose, novelty or physical
+applicability. AI assisted the analysis, formalization and writing.
+This is a manuscript for review, not a report of external peer review.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{zhang} L. Zhang and C. Xu (2026).
+Certified Task-Conditioned Active Observability.
+\href{https://arxiv.org/abs/2609.28520}{arXiv:2609.28520}, Secs.~3.1--3.2.
+\bibitem{sontag} E. D. Sontag (1998).
+\emph{Mathematical Control Theory: Deterministic Finite Dimensional Systems},
+2nd ed., Springer, \href{https://sontaglab.org/FTPDIR/sontag_mathematical_control_theory_springer98.pdf#page=277}{Example 6.1.7}.
+\bibitem{vdb} P. van den Bos and F. Vaandrager (2019).
+State Identification for Labeled Transition Systems with Inputs and Outputs.
+\href{https://arxiv.org/abs/1907.11034}{arXiv:1907.11034}.
+\bibitem{opacity} A. Saboori and C. N. Hadjicostis (2013).
+Verification of initial-state opacity in security applications of discrete event systems.
+\href{https://doi.org/10.1016/j.ins.2013.05.033}{\emph{Information Sciences} 246, 115--132}.
+\bibitem{scott} J. K. Scott, R. Findeisen, R. D. Braatz and D. M. Raimondo (2014).
+Input design for guaranteed fault diagnosis using zonotopes.
+\href{https://doi.org/10.1016/j.automatica.2014.03.016}{\emph{Automatica} 50(6), 1580--1589}.
+\bibitem{ni} X. Ni, M. Ornik, G. Chou and S. Coogan (2026).
+Safe, Real-Time Active Model Discrimination and Fault Diagnosis for
+Nonlinear Systems via Differentiable Reachability.
+\href{https://arxiv.org/abs/2606.19590}{arXiv:2606.19590}.
+\bibitem{qe} D. Monniaux (2008).
+A Quantifier Elimination Algorithm for Linear Real Arithmetic.
+\href{https://arxiv.org/abs/0803.1575}{arXiv:0803.1575}.
+\end{thebibliography}
+\end{document}

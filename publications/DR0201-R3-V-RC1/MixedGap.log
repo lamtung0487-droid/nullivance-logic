@@ -1,0 +1,2 @@
+Nullivance.Recognition.Destructive.Plane.Gap.not_necessary : MixedGoal cfg mix 2 ∧ ¬Goal (outer cfg mix) 2
+'Nullivance.Recognition.Destructive.Plane.Gap.not_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]

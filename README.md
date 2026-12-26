@@ -5,11 +5,22 @@
 Nullivance is a research programme in mathematical logic with a Lean 4
 formalization. The repository contains a propositional two-channel logic, a
 finite-domain quantified extension, canonical mathematical documentation, and
-two foundational manuscripts and a subsequent research synthesis.
+manuscripts on foundations, threshold certificates and active recognition.
+
+## Foundations R3 and Paper V · DR-0201
+
+[Vietnamese monograph (PDF)](publications/DR0201-R3-V-RC1/Nen-tang-Nullivance.pdf) ·
+[Paper V (PDF)](publications/DR0201-R3-V-RC1/V.pdf) ·
+[Lean proofs and verification evidence](publications/DR0201-R3-V-RC1/README.md) ·
+[Reproduction archive](publications/DR0201-R3-V-RC1/Nullivance-R3-V-RC1.zip)
+
+These preprints share results on state-changing measurements. Their
+verification bundle pins the Lean library at `55bc550` and includes four
+supplemental Lean files. The DR0149-r3 DOI above is an earlier collection.
 
 ## DR-0201 · Active recognition under bounded errors
 
-The current Lean tree goes beyond the papers below. It asks for a property
+The current Lean tree asks for a property
 of the **original** state even when reading changes the state. Start with
 [the noisy plane](docs/decisions/DR-0201-noisy-plane.md) and its
 [Lean audit](Nullivance/PlaneRecognitionValidation.lean). The two-clear-time
@@ -28,7 +39,7 @@ python -B scripts/Test-DestructiveRecognition.py
 python -B scripts/Test-CrossActivation.py
 python -B scripts/Test-CoupledRecognition.py
 python -B scripts/Test-PlaneRecognition.py
-python -B scripts/Verify-LeanResearch.py --jobs 5
+python -B scripts/Verify-LeanResearch.py --jobs 1
 ```
 
 The last command runs the build and top-level audits, producing a

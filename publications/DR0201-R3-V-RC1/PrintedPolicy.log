@@ -1,0 +1,11 @@
+Nullivance.Recognition.Destructive.Plane.Review.cuts :
+  ↑(low (outer demo weight) 2) + demo.ε = 31 / 256 ∧
+    ↑(low (outer demo weight) 3) + demo.ε = 51 / 256 ∧ Clear (outer demo weight) 2 ∧ Clear (outer demo weight) 3
+'Nullivance.Recognition.Destructive.Plane.Review.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.Review.printed_eq : printed = strategy (outer demo weight) 2 3 4 0
+'Nullivance.Recognition.Destructive.Plane.Review.printed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.Review.printed_wins (s : Point) (h : prior demo s) :
+  MixedRobust demo weight printed s (target s)
+'Nullivance.Recognition.Destructive.Plane.Review.printed_wins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

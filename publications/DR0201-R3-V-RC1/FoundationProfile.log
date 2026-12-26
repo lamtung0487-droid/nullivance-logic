@@ -1,0 +1,377 @@
+Nullivance.Continuous.eval_mem (v : ℕ → Nullivance.Continuous.TruthObj)
+  (hv : ∀ (n : ℕ), Nullivance.Continuous.InSquare (v n)) (φ : Nullivance.Syntax.Formula) :
+  Nullivance.Continuous.InSquare (Nullivance.Continuous.evalC v φ)
+'Nullivance.Continuous.eval_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.exact_projection (τ : ℝ) (v : ℕ → Nullivance.Continuous.TruthObj)
+  (φ : Nullivance.Syntax.Formula) :
+  Nullivance.Continuous.proj τ (Nullivance.Continuous.evalC v φ) =
+    Nullivance.Semantics.eval (fun n => Nullivance.Continuous.proj τ (v n)) φ
+'Nullivance.Continuous.exact_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.sat_projection (τ : ℝ) (v : ℕ → Nullivance.Continuous.TruthObj) (φ : Nullivance.Syntax.Formula)
+  (S : Nullivance.Semantics.Sign) :
+  Nullivance.Continuous.SatC τ (Nullivance.Continuous.evalC v φ) S ↔
+    (Nullivance.Semantics.eval (fun n => Nullivance.Continuous.proj τ (v n)) φ).sat S = true
+'Nullivance.Continuous.sat_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Continuous.latent_collapse (v : ℕ → Nullivance.Continuous.TruthObj) (φ : Nullivance.Syntax.Formula) :
+  Nullivance.Continuous.evalC v (φ.oplus φ.neg) =
+    (min (Nullivance.Continuous.evalC v φ).1 (Nullivance.Continuous.evalC v φ).2,
+      min (Nullivance.Continuous.evalC v φ).1 (Nullivance.Continuous.evalC v φ).2)
+'Nullivance.Continuous.latent_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.derives_iff_consequence4 (Γ : Nullivance.ProofTheory.Branch)
+  (sφ : Nullivance.ProofTheory.SignedFormula) :
+  Nullivance.ProofTheory.Derives Γ sφ ↔ Nullivance.Metatheory.Consequence4 Γ sφ
+'Nullivance.Metatheory.derives_iff_consequence4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.derives_iff_consequenceC (Γ : Nullivance.ProofTheory.Branch)
+  (sφ : Nullivance.ProofTheory.SignedFormula) :
+  Nullivance.ProofTheory.Derives Γ sφ ↔ Nullivance.Metatheory.ConsequenceC Γ sφ
+'Nullivance.Metatheory.derives_iff_consequenceC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.consequenceCAt_iff_consequence4 (τ : ℝ) (h0 : 0 < τ) (h1 : τ ≤ 1)
+  (Γ : Nullivance.ProofTheory.Branch) (sφ : Nullivance.ProofTheory.SignedFormula) :
+  Nullivance.Metatheory.ConsequenceCAt τ Γ sφ ↔ Nullivance.Metatheory.Consequence4 Γ sφ
+'Nullivance.Metatheory.consequenceCAt_iff_consequence4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.compactness_consequenceC_set (Gamma : Set Nullivance.ProofTheory.SignedFormula)
+  (sphi : Nullivance.ProofTheory.SignedFormula) :
+  Nullivance.Metatheory.ConsequenceCSet Gamma sphi ↔
+    ∃ Delta, (∀ spsi ∈ Delta, spsi ∈ Gamma) ∧ Nullivance.Metatheory.ConsequenceCFinset Delta sphi
+'Nullivance.Metatheory.compactness_consequenceC_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.non_explosion :
+  ¬Nullivance.ProofTheory.Derives
+      [(Nullivance.Semantics.Sign.Tpos, Nullivance.Syntax.Formula.atom 0),
+        (Nullivance.Semantics.Sign.Tpos, (Nullivance.Syntax.Formula.atom 0).neg)]
+      (Nullivance.Semantics.Sign.Tpos, Nullivance.Syntax.Formula.atom 1)
+'Nullivance.Metatheory.non_explosion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.signs_not_internalizable :
+  ¬∃ ψ,
+      ∀ (v : ℕ → Nullivance.Semantics.V4),
+        Nullivance.ProofTheory.sat4 v (Nullivance.Semantics.Sign.Tpos, ψ) =
+          Nullivance.ProofTheory.sat4 v (Nullivance.Semantics.Sign.Tneg, Nullivance.Syntax.Formula.atom 0)
+'Nullivance.Metatheory.signs_not_internalizable' does not depend on any axioms
+Nullivance.Metatheory.oplus_not_definable :
+  ¬∃ φ,
+      Nullivance.Metatheory.OplusFree φ ∧
+        ∀ (v : ℕ → Nullivance.Semantics.V4), Nullivance.Semantics.eval v φ = (v 0).oplus (v 1)
+'Nullivance.Metatheory.oplus_not_definable' does not depend on any axioms
+Nullivance.Metatheory.nd_incomplete :
+  Nullivance.Metatheory.Consequence4
+      [(Nullivance.Semantics.Sign.Tpos,
+          ((Nullivance.Syntax.Formula.atom 0).oplus (Nullivance.Syntax.Formula.atom 1)).neg)]
+      (Nullivance.Semantics.Sign.Tpos,
+        (Nullivance.Syntax.Formula.atom 0).neg.oplus (Nullivance.Syntax.Formula.atom 1).neg) ∧
+    ¬Nullivance.ProofTheory.ND [((Nullivance.Syntax.Formula.atom 0).oplus (Nullivance.Syntax.Formula.atom 1)).neg]
+        ((Nullivance.Syntax.Formula.atom 0).neg.oplus (Nullivance.Syntax.Formula.atom 1).neg)
+'Nullivance.Metatheory.nd_incomplete' depends on axioms: [propext]
+Nullivance.Metatheory.NDO.complete (Γ : List Nullivance.Syntax.Formula) (φ : Nullivance.Syntax.Formula) :
+  Nullivance.Metatheory.Consequence4 (List.map (fun ψ => (Nullivance.Semantics.Sign.Tpos, ψ)) Γ)
+      (Nullivance.Semantics.Sign.Tpos, φ) →
+    Nullivance.ProofTheory.NDO Γ φ
+'Nullivance.Metatheory.NDO.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.consequence4OnClassical_iff_bool (Γ : List Nullivance.Syntax.Formula)
+  (φ : Nullivance.Syntax.Formula) (hΓ : ∀ ψ ∈ Γ, Nullivance.Metatheory.OplusFree ψ)
+  (hφ : Nullivance.Metatheory.OplusFree φ) :
+  Nullivance.Metatheory.Consequence4OnClassical Γ φ ↔ Nullivance.Metatheory.ConsequenceBool Γ φ
+'Nullivance.Metatheory.consequence4OnClassical_iff_bool' depends on axioms: [propext, Quot.sound]
+Nullivance.FDE.consequence_iff_npl (Γ : List Nullivance.FDE.Formula) (φ : Nullivance.FDE.Formula) :
+  Nullivance.FDE.Consequence Γ φ ↔
+    Nullivance.Metatheory.Consequence4 (Nullivance.FDE.embedUnsignedBranch Γ) (Nullivance.Semantics.Sign.Tpos, φ.embed)
+'Nullivance.FDE.consequence_iff_npl' depends on axioms: [propext, Quot.sound]
+Nullivance.FDE.signedConsequence_iff_npl (Γ : Nullivance.FDE.Branch) (sφ : Nullivance.FDE.SignedFormula) :
+  Nullivance.FDE.SignedConsequence Γ sφ ↔
+    Nullivance.Metatheory.Consequence4 (Nullivance.FDE.embedBranch Γ) (Nullivance.FDE.embedSigned sφ)
+'Nullivance.FDE.signedConsequence_iff_npl' depends on axioms: [propext, Quot.sound]
+Nullivance.Dtau_prime (τ : ℝ) (hτ0 : 0 < τ) (hτ1 : τ ≤ 1) :
+  Nullivance.BilatticePosition.PrimeBifilterCriterion (Nullivance.BilatticePosition.DesignatedAt τ)
+'Nullivance.Dtau_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Tneg_not_prime (τ : ℝ) (hτ0 : 0 < τ) (hτ1 : τ ≤ 1) :
+  ¬Nullivance.BilatticePosition.PrimeBifilterCriterion (Nullivance.BilatticePosition.TnegAt τ)
+'Nullivance.Tneg_not_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Fneg_not_prime (τ : ℝ) (hτ0 : 0 < τ) (hτ1 : τ ≤ 1) :
+  ¬Nullivance.BilatticePosition.PrimeBifilterCriterion (Nullivance.BilatticePosition.FnegAt τ)
+'Nullivance.Fneg_not_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Generative.init_surjective (F : Nullivance.Generative.GenFrame) (p : Nullivance.Continuous.TruthObj)
+  (hp : Nullivance.Continuous.InSquare p) : ∃ s, s.init = p
+'Nullivance.Generative.init_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Generative.init_flip {F : Nullivance.Generative.GenFrame} (s : Nullivance.Generative.GenState F) :
+  { pos := s.pos.flip, neg := s.neg.flip }.init = s.init
+'Nullivance.Generative.init_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Generative.quasivant_projects_N {F : Nullivance.Generative.GenFrame} (s : Nullivance.Generative.GenState F)
+  (τ : ℝ) (hτ : 0 < τ) (h : s.Quasivant) : Nullivance.Continuous.proj τ s.init = Nullivance.Semantics.V4.N
+'Nullivance.Generative.quasivant_projects_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Generative.polar_kills_intensity {d : ℕ} (hd : 0 < d)
+  (c : Nullivance.Generative.Channel (Nullivance.Generative.canonFrame d hd))
+  (k : Fin (Nullivance.Generative.canonFrame d hd).d) (hk : c.Θ k = 0 ∨ c.Θ k = 1) : c.eff = 0
+'Nullivance.Generative.polar_kills_intensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.recognizable_iff_fiber_constant.{u, v} {S : Type u} {O : Type v} (observe : S → O)
+  (P : S → Prop) : Nullivance.Recognition.Recognizable observe P ↔ ∀ (s t : S), observe s = observe t → (P s ↔ P t)
+'Nullivance.Recognition.recognizable_iff_fiber_constant' depends on axioms: [propext]
+Nullivance.Recognition.every_frame_silent_ambiguity (F : Nullivance.Generative.GenFrame) :
+  ∃ s t, s.Quasivant ∧ ¬t.Quasivant ∧ s.init = t.init
+'Nullivance.Recognition.every_frame_silent_ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.quasivance_not_recognizable_after_processing.{u} (F : Nullivance.Generative.GenFrame)
+  {R : Type u} (process : Nullivance.Continuous.TruthObj → R) :
+  ¬Nullivance.Recognition.Recognizable (process ∘ Nullivance.Generative.GenState.init)
+      Nullivance.Generative.GenState.Quasivant
+'Nullivance.Recognition.quasivance_not_recognizable_after_processing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.Recognition.stable_history_no_recognition.{u, v} {S : Type u} {O : Type v} (observe : S → O) (step : S → S)
+  (hs : Nullivance.Recognition.ObservationStable observe step) (P : S → Prop) (s t : S) (he : observe s = observe t)
+  (hp : P s) (hn : ¬P t) :
+  ¬Nullivance.Recognition.Recognizable (fun s n => observe (Nullivance.Recognition.evolve step n s)) P
+'Nullivance.Recognition.stable_history_no_recognition' depends on axioms: [propext, Quot.sound]
+Nullivance.Recognition.passive_impossible_active_possible :
+  ¬Nullivance.Recognition.Recognizable Nullivance.Generative.GenState.init Nullivance.Generative.GenState.Quasivant ∧
+    Nullivance.Recognition.Recognizable Nullivance.Recognition.activeProbeSignature
+      Nullivance.Generative.GenState.Quasivant
+'Nullivance.Recognition.passive_impossible_active_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.activeProbeSignature_injective : Function.Injective Nullivance.Recognition.activeProbeSignature
+'Nullivance.Recognition.activeProbeSignature_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.sequential_neutralization_erases_structure
+  (s : Nullivance.Generative.GenState Nullivance.Recognition.scalarProbeFrame) :
+  (Nullivance.Recognition.structureExperiment (Nullivance.Recognition.intensityExperiment s)).init = (1 / 2, 1 / 2)
+'Nullivance.Recognition.sequential_neutralization_erases_structure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.Recognition.historyForces_iff_exists_known (rs : List Nullivance.Recognition.ProbeObservation)
+  (P : Nullivance.Generative.GenState Nullivance.Recognition.scalarProbeFrame → Prop) :
+  Nullivance.Recognition.HistoryForces rs P ↔
+    ∃ s,
+      Nullivance.Recognition.HistoryFits rs s ∧
+        Nullivance.Recognition.Known (Nullivance.Recognition.historyMembershipObservation rs) P s
+'Nullivance.Recognition.historyForces_iff_exists_known' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.classifyHistory_complete (rs : List Nullivance.Recognition.ProbeObservation) :
+  Nullivance.Recognition.ExactHistoryVerdict rs (Nullivance.Recognition.classifyHistory rs)
+'Nullivance.Recognition.classifyHistory_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.stream_zero_clamp_iff_attained (r : Nullivance.Recognition.ProbeStream) (i : Fin 4)
+  (hf : Nullivance.Recognition.StreamForces r fun s => Nullivance.Recognition.realStateCoordinates s i = 0) :
+  Nullivance.Recognition.StreamZeroClamp r i ↔ ∃ n, Nullivance.Recognition.readoutCoordinates (r n).2 i + (r n).1 = 0
+'Nullivance.Recognition.stream_zero_clamp_iff_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.boundary_ready_iff_contact (rs : List Nullivance.Recognition.ProbeObservation) (τ : ℚ)
+  (ht : 0 < τ) (s : Nullivance.Generative.GenState Nullivance.Recognition.scalarProbeFrame)
+  (hs : Nullivance.Recognition.HistoryFits rs s) (he : max s.pos.α s.neg.α = ↑τ) :
+  Nullivance.Recognition.resolutionReady rs [τ] = true ↔ ∃ a ∈ rs, Nullivance.Recognition.intensityFloor a = τ
+'Nullivance.Recognition.boundary_ready_iff_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.scanObservedContact_boundary (r : Nullivance.Recognition.ProbeStream)
+  (s : Nullivance.Generative.GenState Nullivance.Recognition.scalarProbeFrame)
+  (hs : Nullivance.Recognition.StreamFits r s) (τ : ℚ) (ht : 0 < τ) (he : max s.pos.α s.neg.α = ↑τ) (B : ℕ)
+  (hb : Nullivance.Recognition.ContactPeriodBound r τ B) :
+  Nullivance.Recognition.scanObservedContact r τ B = none ↔
+    ¬∃ fuel n, Nullivance.Recognition.findResolvedPrefix r [τ] 0 fuel = some n
+'Nullivance.Recognition.scanObservedContact_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.scanObservedContact_cutoff_sharp (N : ℕ) :
+  have r := Nullivance.Recognition.periodicContactStream (Nullivance.Recognition.latePeriodicCounter N);
+  Nullivance.Recognition.ContactPeriodBound r (1 / 2) (N + 1) ∧
+    Nullivance.Recognition.scanObservedContact r (1 / 2) N = none ∧
+      Nullivance.Recognition.scanObservedContact r (1 / 2) (N + 1) = some N ∧
+        (Nullivance.Recognition.scanObservedContactCounted r (1 / 2) (N + 1)).2 = (N + 1, N)
+'Nullivance.Recognition.scanObservedContact_cutoff_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.qDerivesExtCore_iff_qconsequence4Sig {n : ℕ} (sig : Nullivance.FiniteFO.QSignature)
+  {Γ : Nullivance.FiniteFO.QBranch n} {sφ : Nullivance.FiniteFO.QSigned n} (hΓ : Γ.WellFormed sig)
+  (hsφ : sφ.WellFormed sig) : Nullivance.FiniteFO.QDerivesExtCore Γ sφ ↔ Nullivance.FiniteFO.QConsequence4Sig sig Γ sφ
+'Nullivance.FiniteFO.qDerivesExtCore_iff_qconsequence4Sig' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FiniteFO.ReplayGroundBoundary.unrestricted_ground_soundness_refuted :
+  ¬∀ (T : Nullivance.FiniteFO.ReplayTrace 0),
+      T.Admissible → Nullivance.FiniteFO.ReplayClosesCore T → Nullivance.ProofTheory.Closes T.groundBranch
+'Nullivance.FiniteFO.ReplayGroundBoundary.unrestricted_ground_soundness_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Nullivance.InfiniteFO.formula_projection_counterexample
+  (rho : Nullivance.InfiniteFO.Assignment Nullivance.InfiniteFO.UnitBelowOne) :
+  Nullivance.Continuous.proj 1
+      (Nullivance.InfiniteFO.qevalC Nullivance.InfiniteFO.approachingOneModel rho
+        (Nullivance.FiniteFO.QFormula.ex 0 (Nullivance.FiniteFO.QFormula.pred 0 [0]))) ≠
+    Nullivance.InfiniteFO.qeval (Nullivance.InfiniteFO.projectModel 1 Nullivance.InfiniteFO.approachingOneModel) rho
+      (Nullivance.FiniteFO.QFormula.ex 0 (Nullivance.FiniteFO.QFormula.pred 0 [0]))
+'Nullivance.InfiniteFO.formula_projection_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.InfiniteFO.checkedFiniteOpenEquality_sound.{u} {D : Type u} [Fintype D] [Nonempty D] [DecidableEq D]
+  (M : Nullivance.InfiniteFO.QModel D) (domain : List D) (rho : Nullivance.InfiniteFO.Assignment D)
+  (phi : Nullivance.FiniteFO.QFormula) (b : Bool)
+  (h : Nullivance.InfiniteFO.checkedFiniteOpenEquality domain rho phi = some b) :
+  Nullivance.InfiniteFO.QFormula.QuantifiedEqualityFragment phi ∧
+    Nullivance.InfiniteFO.qeval M rho phi = if b = true then Nullivance.Semantics.V4.T else Nullivance.Semantics.V4.F
+'Nullivance.InfiniteFO.checkedFiniteOpenEquality_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.FormulaBox.certifies_iff (b : Nullivance.Recognition.FormulaBox.Box) (τ : ℝ)
+  (s : Nullivance.Semantics.Sign) (φ : Nullivance.Syntax.Formula) :
+  Nullivance.Recognition.FormulaBox.Certifies b τ s φ ↔
+    Nullivance.Recognition.FormulaBox.Holds τ s
+      (Nullivance.Continuous.evalC (Nullivance.Recognition.FormulaBox.endpoint b s) φ)
+'Nullivance.Recognition.FormulaBox.certifies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.ThresholdPatterns.exact_iff_patterns {τ : ℝ} {A : List ℕ}
+  {C : Set Nullivance.Recognition.FormulaBox.Valuation} {b : Nullivance.Recognition.FormulaBox.Box} (hC : C.Nonempty)
+  (fits : ∀ v ∈ C, Nullivance.Recognition.FormulaBox.Fits b v) :
+  Nullivance.Recognition.ThresholdPatterns.Exact τ A C b ↔
+    (∃ v ∈ C, Nullivance.Recognition.ThresholdPatterns.Match τ A v b.lower) ∧
+      ∃ v ∈ C, Nullivance.Recognition.ThresholdPatterns.Match τ A v b.upper
+'Nullivance.Recognition.ThresholdPatterns.exact_iff_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.PatternChecker.run_valid {τ : ℚ} {A : List ℕ} {lo up : Nullivance.Recognition.PatternChecker.Row}
+  {rs : List Nullivance.Recognition.PatternChecker.Row} {b : Nullivance.Recognition.FormulaBox.Box}
+  (fit : ∀ v ∈ Nullivance.Recognition.PatternChecker.states rs, Nullivance.Recognition.FormulaBox.Fits b v)
+  (hl : Nullivance.Recognition.PatternChecker.liftRow lo = b.lower)
+  (hu : Nullivance.Recognition.PatternChecker.liftRow up = b.upper) :
+  Nullivance.Recognition.PatternChecker.Valid τ A rs b (Nullivance.Recognition.PatternChecker.run τ A lo up rs).1
+'Nullivance.Recognition.PatternChecker.run_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.TableHull.least (n : ℕ) (f : Nullivance.Recognition.TableHull.Raw)
+  (rs : List Nullivance.Recognition.TableHull.Raw) (other : Nullivance.Recognition.FormulaBox.Box)
+  (h :
+    ∀ v ∈ Nullivance.Recognition.PatternChecker.states (Nullivance.Recognition.TableHull.rows n (f :: rs)),
+      Nullivance.Recognition.FormulaBox.Fits other v) :
+  Nullivance.Recognition.FormulaBox.Below other.lower
+      (Nullivance.Recognition.PatternChecker.liftRow
+        (Nullivance.Recognition.TableHull.lowRow (Nullivance.Recognition.TableHull.build n f rs))) ∧
+    Nullivance.Recognition.FormulaBox.Below
+      (Nullivance.Recognition.PatternChecker.liftRow
+        (Nullivance.Recognition.TableHull.upRow (Nullivance.Recognition.TableHull.build n f rs)))
+      other.upper
+'Nullivance.Recognition.TableHull.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.JointMeasurements.run_spec (bs : Nullivance.Recognition.ByteTable.Bytes) :
+  Nullivance.Recognition.JointMeasurements.FileSpec bs (Nullivance.Recognition.JointMeasurements.run bs).1
+'Nullivance.Recognition.JointMeasurements.run_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.JointAppend.update_rebuild {n : ℕ} (h : Nullivance.Recognition.JointAppend.History)
+  {p : Nullivance.Recognition.ByteTable.Bytes} (hp : Nullivance.Recognition.JointAppend.GoodFrame n p) :
+  (Nullivance.Recognition.JointAppend.update (Nullivance.Recognition.JointAppend.rebuild n h) p).1 =
+      Nullivance.Recognition.JointAppend.rebuild n (h ++ [p]) ∧
+    (Nullivance.Recognition.JointAppend.update (Nullivance.Recognition.JointAppend.rebuild n h) p).2.1 =
+      (Nullivance.Recognition.JointAppend.report (Nullivance.Recognition.JointAppend.rebuild n (h ++ [p]))).1
+'Nullivance.Recognition.JointAppend.update_rebuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.JointSnapshot.save_inj {n : ℕ} : Function.Injective Nullivance.Recognition.JointSnapshot.save
+'Nullivance.Recognition.JointSnapshot.save_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.JointSnapshot.restore_resume {n : ℕ} {rows : Nullivance.Recognition.JointAppend.History}
+  {wire : List UInt8} {s : Nullivance.Recognition.JointAppend.State n}
+  (ok : (Nullivance.Recognition.JointSnapshot.restore n rows wire).1 = some s)
+  (later : Nullivance.Recognition.JointAppend.History) (p : Nullivance.Recognition.ByteTable.Bytes) :
+  Nullivance.Recognition.JointAppend.update
+      (List.foldl (fun t a => (Nullivance.Recognition.JointAppend.update t a).1) s later) p =
+    Nullivance.Recognition.JointAppend.update (Nullivance.Recognition.JointAppend.Current n (rows ++ later)) p
+'Nullivance.Recognition.JointSnapshot.restore_resume' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.ArchiveHistory.feasible_collision :
+  ∃ l r,
+    Nullivance.Recognition.ArchiveHistory.summary l = Nullivance.Recognition.ArchiveHistory.summary r ∧
+      ↑l ≠ ↑r ∧
+        ∃ x,
+          Nullivance.Recognition.JointAppend.CommonFrames 1 (↑l) x ∧
+            Nullivance.Recognition.JointAppend.CommonFrames 1 (↑r) x
+'Nullivance.Recognition.ArchiveHistory.feasible_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.ArchiveHistory.no_decoder :
+  ¬∃ decode,
+      ∀ (h : Nullivance.Recognition.ArchiveHistory.Archive),
+        decode (Nullivance.Recognition.ArchiveHistory.summary h) = ↑h
+'Nullivance.Recognition.ArchiveHistory.no_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.ArchiveHistory.accepted_iff (a b : Nullivance.Recognition.JointAppend.History) :
+  (Nullivance.Recognition.ArchiveHistory.compareRows a b).1 = none ↔ a = b
+'Nullivance.Recognition.ArchiveHistory.accepted_iff' depends on axioms: [propext, Quot.sound]
+Nullivance.FoundationsI.profile_eq_iff (D : Set ℝ) (v w : Nullivance.FoundationsI.Val) :
+  Nullivance.FoundationsI.profile D v = Nullivance.FoundationsI.profile D w ↔
+    ∀ r ∈ D, ∀ (n : ℕ), Nullivance.Continuous.proj r (v n) = Nullivance.Continuous.proj r (w n)
+'Nullivance.FoundationsI.profile_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.recover_scalar {D : Set ℝ} (hd : Nullivance.FoundationsI.Separates D) {x y : ℝ}
+  (hx : Nullivance.Continuous.InUnit x) (hy : Nullivance.Continuous.InUnit y) (h : ∀ r ∈ D, r ≤ x ↔ r ≤ y) : x = y
+'Nullivance.FoundationsI.recover_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.faithful_iff (D : Set ℝ) :
+  (∀ (v w : Nullivance.FoundationsI.Val),
+      Nullivance.FoundationsI.Bounded v →
+        Nullivance.FoundationsI.Bounded w →
+          Nullivance.FoundationsI.profile D v = Nullivance.FoundationsI.profile D w → v = w) ↔
+    Nullivance.FoundationsI.Separates D
+'Nullivance.FoundationsI.faithful_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.allCuts : Nullivance.FoundationsI.Separates (Set.Ioc 0 1)
+'Nullivance.FoundationsI.allCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.rationalCuts : Nullivance.FoundationsI.Separates {r | r ∈ Set.Ioc 0 1 ∧ ∃ q, ↑q = r}
+'Nullivance.FoundationsI.rationalCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.passive_iff (F : Nullivance.Generative.GenFrame) {D : Set ℝ}
+  (hd : Nullivance.FoundationsI.Separates D) (s t : ℕ → Nullivance.Generative.GenState F) :
+  Nullivance.FoundationsI.passive F D s = Nullivance.FoundationsI.passive F D t ↔ ∀ (n : ℕ), (s n).init = (t n).init
+'Nullivance.FoundationsI.passive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.latent_loss (F : Nullivance.Generative.GenFrame) (D : Set ℝ) (k : ℕ) :
+  ¬Nullivance.Recognition.Recognizable (Nullivance.FoundationsI.passive F D) fun s => (s k).Quasivant
+'Nullivance.FoundationsI.latent_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.finite_loss {D : Set ℝ} (hf : D.Finite) : ¬Nullivance.FoundationsI.Separates D
+'Nullivance.FoundationsI.finite_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.complementary_obstruction (τ x y : ℝ) : ¬((τ ≤ x ∧ τ ≤ 1 - x) ∧ y < τ ∧ 1 - y < τ)
+'Nullivance.FoundationsI.complementary_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Metatheory.NDO.truthCore_equiv (φ : Nullivance.Syntax.Formula) :
+  Nullivance.Metatheory.OplusFree (Nullivance.Metatheory.truthCore φ) ∧
+    Nullivance.ProofTheory.NDO [φ] (Nullivance.Metatheory.truthCore φ) ∧
+      Nullivance.ProofTheory.NDO [Nullivance.Metatheory.truthCore φ] φ
+'Nullivance.Metatheory.NDO.truthCore_equiv' depends on axioms: [propext]
+Nullivance.Metatheory.truthCore_oplusFree (φ : Nullivance.Syntax.Formula) :
+  Nullivance.Metatheory.OplusFree (Nullivance.Metatheory.truthCore φ)
+'Nullivance.Metatheory.truthCore_oplusFree' does not depend on any axioms
+Nullivance.Recognition.boxWitnessCandidates_length (b : Nullivance.Recognition.ProbeBox) :
+  (Nullivance.Recognition.boxWitnessCandidates b).length = 81
+'Nullivance.Recognition.boxWitnessCandidates_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.ArchiveHistory.byte_spec (a b : Nullivance.Recognition.ByteTable.Bytes) :
+  match Nullivance.Recognition.ArchiveHistory.compareBytes a b with
+  | (none, w) => a = b ∧ w = Array.size a + 1
+  | (some d, w) => Nullivance.Recognition.ArchiveHistory.ByteAt a b 0 d ∧ w = d.offset + 1
+'Nullivance.Recognition.ArchiveHistory.byte_spec' depends on axioms: [propext, Quot.sound]
+Nullivance.Recognition.ArchiveHistory.history_spec (a b : Nullivance.Recognition.JointAppend.History) :
+  Nullivance.Recognition.ArchiveHistory.Spec a b (Nullivance.Recognition.ArchiveHistory.compareRows a b)
+'Nullivance.Recognition.ArchiveHistory.history_spec' depends on axioms: [propext, Quot.sound]
+Nullivance.FoundationsI.silent {F : Nullivance.Generative.GenFrame} {s : Nullivance.Generative.GenState F}
+  (h : s.Quasivant) : s.init = (0, 0)
+'Nullivance.FoundationsI.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.local_passive {F : Nullivance.Generative.GenFrame} (D : Set ℝ) (k : ℕ)
+  (s : ℕ → Nullivance.Generative.GenState F) :
+  ¬Nullivance.Recognition.Known (Nullivance.FoundationsI.passive F D) (fun u => (u k).Quasivant) s ∧
+    (Nullivance.Recognition.Known (Nullivance.FoundationsI.passive F D) (fun u => ¬(u k).Quasivant) s ↔
+      ¬∀ r ∈ D, Nullivance.Continuous.proj r (s k).init = Nullivance.Continuous.proj r (0, 0))
+'Nullivance.FoundationsI.local_passive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.probe_eq {F : Nullivance.Generative.GenFrame} (c : Nullivance.Generative.Channel F) :
+  ((Nullivance.Recognition.intensityProbe c).eff, (Nullivance.FoundationsI.half c).eff) =
+    Nullivance.FoundationsI.readSide c
+'Nullivance.FoundationsI.probe_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.active_iff (F : Nullivance.Generative.GenFrame) :
+  Nullivance.Recognition.Recognizable Nullivance.FoundationsI.readBoth Nullivance.Generative.GenState.Quasivant ↔
+    Nullivance.FoundationsI.neutralOnly F
+'Nullivance.FoundationsI.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.full_iff (F : Nullivance.Generative.GenFrame) :
+  Function.Injective Nullivance.FoundationsI.readBoth ↔
+    Set.InjOn (Nullivance.FoundationsI.g F) {x | Nullivance.FoundationsI.FitsShape F x}
+'Nullivance.FoundationsI.full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.flat_fails :
+  ¬Nullivance.Recognition.Recognizable Nullivance.FoundationsI.readBoth Nullivance.Generative.GenState.Quasivant
+'Nullivance.FoundationsI.flat_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.folded_read (x : Nullivance.FoundationsI.Shape Nullivance.FoundationsI.folded)
+  (hx : Nullivance.FoundationsI.FitsShape Nullivance.FoundationsI.folded x) :
+  Nullivance.FoundationsI.g Nullivance.FoundationsI.folded x = |2 * x ⟨0, ⋯⟩ - 1|
+'Nullivance.FoundationsI.folded_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.strict_gap :
+  Nullivance.Recognition.Recognizable Nullivance.FoundationsI.readBoth Nullivance.Generative.GenState.Quasivant ∧
+    ¬Function.Injective Nullivance.FoundationsI.readBoth
+'Nullivance.FoundationsI.strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.noise_iff {S I : Type} (o : S → I → ℝ) (P : S → Prop) (ε : ℝ) (_he : 0 ≤ ε) :
+  Nullivance.FoundationsI.robust o P ε ↔ ∀ (s t : S), P s → ¬P t → ∃ i, 2 * ε < |o s i - o t i|
+'Nullivance.FoundationsI.noise_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.noisy_fails (F : Nullivance.Generative.GenFrame) (ε : ℝ) (hε : 0 < ε) :
+  ¬Nullivance.FoundationsI.robust Nullivance.FoundationsI.readings Nullivance.Generative.GenState.Quasivant ε
+'Nullivance.FoundationsI.noisy_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.pairwise (s t : Nullivance.FoundationsI.Hidden) :
+  s ≠ t → ∃ q, Nullivance.FoundationsI.reply s q ≠ Nullivance.FoundationsI.reply t q
+'Nullivance.FoundationsI.pairwise' does not depend on any axioms
+Nullivance.FoundationsI.erased : ¬∃ p, Nullivance.FoundationsI.solves (fun x x_1 => Nullivance.FoundationsI.Hidden.A) p
+'Nullivance.FoundationsI.erased' does not depend on any axioms
+Nullivance.FoundationsI.preserved : ∃ p, Nullivance.FoundationsI.solves (fun s x => s) p
+'Nullivance.FoundationsI.preserved' does not depend on any axioms
+Nullivance.FoundationsI.init_range (F : Nullivance.Generative.GenFrame) (v : Nullivance.FoundationsI.Val) :
+  Nullivance.FoundationsI.Bounded v ↔ ∃ s, ∀ (n : ℕ), (s n).init = v n
+'Nullivance.FoundationsI.init_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.local_eval (v : Nullivance.FoundationsI.Val) (p : Nullivance.Syntax.Formula) :
+  ∃ N, ∀ m ≥ N, Nullivance.Continuous.evalC (Nullivance.FoundationsI.truncateV v m) p = Nullivance.Continuous.evalC v p
+'Nullivance.FoundationsI.local_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.infinite_gap (τ : ℝ) (hp : 0 < τ) (hu : τ ≤ 1) :
+  (∀ (p : Nullivance.Syntax.Formula) (s : Nullivance.Semantics.Sign),
+      (∀ v ∈ Nullivance.FoundationsI.finiteTail,
+          Nullivance.Recognition.FormulaBox.Holds τ s (Nullivance.Continuous.evalC v p)) ↔
+        Nullivance.Recognition.FormulaBox.Certifies Nullivance.FoundationsI.cube τ s p) ∧
+    ¬∃ v ∈ Nullivance.FoundationsI.finiteTail, ∀ (n : ℕ), τ ≤ (v n).1 ↔ τ ≤ (Nullivance.FoundationsI.cube.upper n).1
+'Nullivance.FoundationsI.infinite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.no_simulation (F : Nullivance.Generative.GenFrame) (h : Nullivance.FoundationsI.neutralOnly F) :
+  ¬∃ f, ∀ (s : Nullivance.Generative.GenState F), f s.init = Nullivance.FoundationsI.readBoth s
+'Nullivance.FoundationsI.no_simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.side_gap {F : Nullivance.Generative.GenFrame} {ε : ℝ} {a b : Nullivance.Generative.Channel F}
+  (ma : Nullivance.FoundationsI.margin ε a) (mb : Nullivance.FoundationsI.margin ε b) (ha : a.Quasivant)
+  (hb : ¬b.Quasivant) :
+  2 * ε < |a.α - b.α| ∨ 2 * ε < |Nullivance.FoundationsI.g F a.Θ - Nullivance.FoundationsI.g F b.Θ|
+'Nullivance.FoundationsI.side_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.FoundationsI.margin_suffices (F : Nullivance.Generative.GenFrame) (ε : ℝ) (he : 0 ≤ ε) :
+  Nullivance.FoundationsI.robust (fun s => Nullivance.FoundationsI.readings ↑s) (fun s => (↑s).Quasivant) ε
+'Nullivance.FoundationsI.margin_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]

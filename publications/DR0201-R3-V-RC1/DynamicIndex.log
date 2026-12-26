@@ -1,0 +1,119 @@
+Nullivance.Recognition.Destructive.Alpha.exact_budget (r : Alpha.Setting) (k : ℕ) :
+  (∃ t, Alpha.Wins r t) ↔ 2 ≤ k ∧ 2 * r.ε < r.δ
+'Nullivance.Recognition.Destructive.Alpha.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.no_fixed (r : Alpha.Setting) {k : ℕ} {t : Policy Alpha.Test ℝ k}
+  (l : List Alpha.Test) (f : Follows l t) : ¬Alpha.Wins r t
+'Nullivance.Recognition.Destructive.Alpha.no_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Alpha.unrestricted (r : Alpha.Setting) (k : ℕ) :
+  ¬∃ t, Safe (Alpha.meter r) Alpha.Q (start fun x => True) t
+'Nullivance.Recognition.Destructive.Alpha.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.exact_budget (r : Alpha.Setting) (u : Cross.Link) (k : ℕ) :
+  Win (Cross.device r u) Alpha.Q (start (Cross.prior r)) k ↔ Cross.Reach r u.amp k ∧ Cross.Reach r u.dev k
+'Nullivance.Recognition.Destructive.Cross.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.minimum (r : Alpha.Setting) (u : Cross.Link) {i j : ℕ}
+  (a : Cross.First r u.amp i) (b : Cross.First r u.dev j) (k : ℕ) :
+  Win (Cross.device r u) Alpha.Q (start (Cross.prior r)) k ↔ max i j + 2 ≤ k
+'Nullivance.Recognition.Destructive.Cross.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Cross.no_fixed (r : Alpha.Setting) (u : Cross.Link) {k : ℕ} {l : List Alpha.Test}
+  {t : Policy Alpha.Test ℝ k} (g : Follows l t) : ¬Cross.Good r u t
+'Nullivance.Recognition.Destructive.Cross.no_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.exact_budget (r : Coupled.Config) (k : ℕ) :
+  Coupled.Goal r k ↔ 1 ≤ k ∧ 2 * r.ε < ↑r.δ ∨ 2 ≤ k ∧ Coupled.Hit r (k - 2)
+'Nullivance.Recognition.Destructive.Coupled.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.strong_iff (r : Coupled.Config) (k : ℕ) :
+  Coupled.Strong r k ↔ 1 ≤ k ∧ 2 * r.ε < ↑r.δ
+'Nullivance.Recognition.Destructive.Coupled.strong_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Coupled.no_fixed (r : Coupled.Config) {l : List Coupled.Action} {k : ℕ}
+  {t : Policy Coupled.Action ℝ k} (small : ↑r.δ ≤ 2 * r.ε) (f : Follows l t) :
+  ¬Safe (Steering.dev (Coupled.sensor r)) Alpha.Q (start (Coupled.prior r)) t
+'Nullivance.Recognition.Destructive.Coupled.no_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.target_iff (s : Plane.Point) : Plane.target s ↔ ↑(s false) = 0 ∧ ↑(s true) ≠ 0
+'Nullivance.Recognition.Destructive.Plane.target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.plane_bijective (q : Bool) : Function.Bijective fun s => Plane.nominal s q
+'Nullivance.Recognition.Destructive.Plane.plane_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.exact_budget (r : Plane.Config) (k : ℕ) : Plane.Goal r k ↔ Plane.Window r k
+'Nullivance.Recognition.Destructive.Plane.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.cutoff (r : Plane.Config) {N : ℕ} (bound : 1 / 2 ≤ ↑N * r.ρ) :
+  (∃ k, Plane.Goal r k) ↔ Plane.Goal r N
+'Nullivance.Recognition.Destructive.Plane.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.clean_possible (r : Plane.Config) (p : r.ρ = 0) :
+  (∃ k, Plane.Goal r k) ↔ 2 * r.ε < 1 / 2
+'Nullivance.Recognition.Destructive.Plane.clean_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.strong_iff (r : Plane.Config) (k : ℕ) :
+  Plane.Strong r k ↔ Plane.Window r k ∧ (r.ρ = 0 ∨ ↑r.δ = 1 / 2)
+'Nullivance.Recognition.Destructive.Plane.strong_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.check_spec (r : Plane.Config) (δ ε ρ : ℚ) (k : ℕ) (hd : ↑δ = ↑r.δ)
+  (he : ↑ε = r.ε) (hp : ↑ρ = r.ρ) :
+  ((Plane.check δ ε ρ k).1 = true ↔ Plane.Goal r k) ∧ ((Plane.check δ ε ρ k).2 = true ↔ Plane.Strong r k)
+'Nullivance.Recognition.Destructive.Plane.check_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.mixed_inj (m : Plane.Mixing) (q : Bool) :
+  Function.Injective fun s => Plane.mixed m s q
+'Nullivance.Recognition.Destructive.Plane.mixed_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.square (m : Plane.Mixing) (q : Bool) (z : Plane.Point)
+  (lo : ∀ (i : Bool), m.w / 2 ≤ ↑(z i)) (hi : ∀ (i : Bool), ↑(z i) ≤ (1 - m.w) / 2) : ∃ s, Plane.mixed m s q = z
+'Nullivance.Recognition.Destructive.Plane.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.sufficient (r : Plane.Config) (m : Plane.Mixing) {k : ℕ}
+  (w : Plane.Window (Plane.outer r m) k) : Plane.MixedGoal r m k
+'Nullivance.Recognition.Destructive.Plane.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.required (r : Plane.Config) (m : Plane.Mixing) (g : m.w / 2 ≤ r.ρ) {k : ℕ}
+  (w : Plane.MixedGoal r m k) : Plane.Window (Plane.inner r m g) k
+'Nullivance.Recognition.Destructive.Plane.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.strong_required (r : Plane.Config) (m : Plane.Mixing) (g : m.w / 2 ≤ r.ρ)
+  {k : ℕ} (w : Plane.MixedStrong r m k) : Plane.Strong (Plane.inner r m g) k
+'Nullivance.Recognition.Destructive.Plane.strong_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.demo_exact (k : ℕ) : Plane.MixedGoal Plane.demo Plane.weight k ↔ 4 ≤ k
+'Nullivance.Recognition.Destructive.Plane.demo_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.demo_not_full (k : ℕ) : ¬Plane.MixedStrong Plane.demo Plane.weight k
+'Nullivance.Recognition.Destructive.Plane.demo_not_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.strong_sufficient (r : Plane.Config) (m : Plane.Mixing) {k : ℕ}
+  (w : Plane.Strong (Plane.outer r m) k) : Plane.MixedStrong r m k
+'Nullivance.Recognition.Destructive.Plane.strong_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.embed_inj : Function.Injective Plane.embed
+'Nullivance.Recognition.Destructive.Plane.embed_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.gain_strict : StrictMono Plane.gain
+'Nullivance.Recognition.Destructive.Plane.gain_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.low_path (r : Plane.Config) (n : ℕ) :
+  |↑(Plane.low r (n + 1)) - ↑(Plane.gain (Plane.low r n))| ≤ r.ρ
+'Nullivance.Recognition.Destructive.Plane.low_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.high_path (r : Plane.Config) (n : ℕ) :
+  |↑(Plane.high r (n + 1)) - ↑(Plane.gain (Plane.high r n))| ≤ r.ρ
+'Nullivance.Recognition.Destructive.Plane.high_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.stuck (r : Plane.Config) {n : ℕ} (h : Plane.high r n = Plane.low r n) :
+  Plane.high r (n + 1) = Plane.low r (n + 1)
+'Nullivance.Recognition.Destructive.Plane.stuck' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.tracks_step (r : Plane.Config) {n : ℕ} {x : Plane.V} {p : Prop} {z : Plane.V}
+  (h : Plane.Tracks r n x p) (e : |↑z - ↑(Plane.gain x)| ≤ r.ρ) : Plane.Tracks r (n + 1) z p
+'Nullivance.Recognition.Destructive.Plane.tracks_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.read_ok (r : Plane.Config) {n : ℕ} {x : Plane.V} {p : Prop} {y : ℝ}
+  (h : Plane.Tracks r n x p) (g : Plane.Clear r n) (e : |y - ↑x| ≤ r.ε) : ↑(Plane.low r n) + r.ε < y ↔ p
+'Nullivance.Recognition.Destructive.Plane.read_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.necessary (r : Plane.Config) {k : ℕ} {t : Policy Bool ℝ k}
+  (h : Plane.SafeQ r t) : Plane.Window r k
+'Nullivance.Recognition.Destructive.Plane.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.strategy_ok (r : Plane.Config) (i j k n : ℕ) (hi : Plane.Clear r i)
+  (hj : Plane.Clear r j) (l : n ≤ i) (m : i < j) (u : j < n + k) (s : Plane.Point) (a b : Prop)
+  (ha : Plane.Tracks r n (s false) a) (hb : Plane.Tracks r n (s true) b) :
+  Plane.Robust r (Plane.strategy r i j k n) s (¬a ∧ b)
+'Nullivance.Recognition.Destructive.Plane.strategy_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.label_intact (r : Plane.Config) {k : ℕ} {t : Policy Bool ℝ k}
+  {s z : Plane.Point} (a : Plane.Robust r t s True) (b : Plane.Robust r t z False) : Plane.Apart r t s z
+'Nullivance.Recognition.Destructive.Plane.label_intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.early (r : Plane.Config) (d : ↑r.δ = 1 / 2) {k : ℕ} (w : Plane.Window r k) :
+  Plane.Clear r 0 ∧ Plane.Clear r 1
+'Nullivance.Recognition.Destructive.Plane.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.mixed_label (r : Plane.Config) (m : Plane.Mixing) {k : ℕ} {t : Policy Bool ℝ k}
+  {s z : Plane.Point} (a : Plane.MixedRobust r m t s True) (b : Plane.MixedRobust r m t z False) :
+  Plane.MixedApart r m t s z
+'Nullivance.Recognition.Destructive.Plane.mixed_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.outer_step (r : Plane.Config) (m : Plane.Mixing) {s : Plane.Point} {q : Bool}
+  {t : Plane.Point} (h : Plane.MixedNext r m s q t) : Plane.Next (Plane.outer r m) s q t
+'Nullivance.Recognition.Destructive.Plane.outer_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.inner_step (r : Plane.Config) (m : Plane.Mixing) (g : m.w / 2 ≤ r.ρ)
+  {s : Plane.Point} {q : Bool} {t : Plane.Point} (h : Plane.Next (Plane.inner r m g) s q t) : Plane.MixedNext r m s q t
+'Nullivance.Recognition.Destructive.Plane.inner_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.floor_growth (r : Plane.Config) (n : ℕ) :
+  min (1 / 2) (↑n * r.ρ) ≤ ↑(Plane.low r n)
+'Nullivance.Recognition.Destructive.Plane.floor_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nullivance.Recognition.Destructive.Plane.before (r : Plane.Config) {n N : ℕ} (g : Plane.Clear r n)
+  (bound : 1 / 2 ≤ ↑N * r.ρ) : n < N
+'Nullivance.Recognition.Destructive.Plane.before' depends on axioms: [propext, Classical.choice, Quot.sound]

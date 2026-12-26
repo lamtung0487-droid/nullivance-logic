@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "V.tex": "79e7892ee52c4707e8939a2b0054c9ea51078b4d1f3847e9a4f61e59cd0cb0b3",
+    "Nen-tang-Nullivance.md": "fbf9495a68d824005249b877156ca4e42f446925793c2500993de9f0441d1a97",
+    "audit.py": "10c00e5bd5ecd0b3da5f7056c5fc406ce777fc3957c9c6c142b48994179f1ba0",
+    "PrintedPolicy.lean": "37c70def72400c3c47ef4392ffd3ec4a3d6a8fbd03c257fd897e504c26e1671a",
+    "MixedGap.lean": "6e3cc1dbcac455721b0f087c71b1828a75bb03a62f7cfb08b90ef9e2580c8efe",
+    "DynamicIndex.lean": "c6e376bfbe02a88a02cd284fdc2e38e159b584f5cb1a2ca753a7964658f19b5e",
+    "FoundationProfile.lean": "20fcf61cf77dcbf3afa269188314424b256e3d6ef753aad2e3d3ddf9756b2e6a"
+  },
+  "output": {
+    "PrintedPolicy.log": "941547765f757f0cc0a0d7fbabaa5cc3ed2d68a2a08279bcebc71eb846100fd1",
+    "MixedGap.log": "6f5ace668a6bcc49f8658c874356a61cbc07997196cc44d47c365acae6c311b1",
+    "DynamicIndex.log": "a907e1a5a436790bc2fea1b110d0f1ed4fc77162a0d25fd051d542a0786137ee",
+    "FoundationProfile.log": "403899b9332949e6fb4587beb5887b686ddabebdd5cdc84a63dd31ee6e607158"
+  },
+  "reports": {
+    "PrintedPolicy": 3,
+    "MixedGap": 1,
+    "DynamicIndex": 40,
+    "FoundationProfile": 84
+  }
+}
