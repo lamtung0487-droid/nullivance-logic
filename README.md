@@ -1,6 +1,6 @@
 # Nullivance Logic (NPL)
 
-[![Paper III R6, R3 (EN/VI) and Paper V](https://zenodo.org/badge/DOI/10.5281/zenodo.25652938.svg)](https://doi.org/10.5281/zenodo.25652938)
+[![Paper IV v3, Paper III R6, R3 (EN/VI) and Paper V](https://zenodo.org/badge/DOI/10.5281/zenodo.25659162.svg)](https://doi.org/10.5281/zenodo.25659162)
 
 Nullivance is a research programme in mathematical logic with a Lean 4
 formalization. The repository contains a propositional two-channel logic, a
@@ -68,6 +68,7 @@ are finite cross-checks. Neither they nor Lean establish physical validity.
 ## Paper IV · DR-0197 · Exact threshold certificates and measurement histories
 
 [alphaXiv v3](https://www.alphaxiv.org/abs/2612.nullivance-logic-threshold-certificatesv3) ·
+[Zenodo archive](https://doi.org/10.5281/zenodo.25659162) ·
 [Read the English v3 PDF](publications/DR0197-v3/Nullivance-DR0197-v3.pdf) ·
 [v3 materials and examples](publications/DR0197-v3/) ·
 [v3 bundle](publications/DR0197-v3/Nullivance-v3-materials.zip) ·
