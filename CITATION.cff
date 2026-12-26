@@ -1,19 +1,18 @@
 cff-version: 1.2.0
 message: >-
-  Cite this source revision and the linked alphaXiv preprint for DR-0197.
+  Cite the source commit for DR-0201. The alphaXiv paper covers DR-0197.
   The separate public Zenodo record 10.5281/zenodo.24058589 covers DR0149-r3.
-title: "Nullivance Logic: Lean 4 formalization through DR-0197"
+title: "Nullivance Logic: Lean 4 formalization through DR-0201"
 type: software
 authors:
   - family-names: Trinh
     given-names: Tung Lam
     email: lamtung0481@gmail.com
-version: DR0197
-commit: "0fc2734159f0e3219fc9e3179788e9a2ab45ea1c"
-date-released: 2026-12-20
+version: DR0201
+date-released: 2026-12-26
 license: CC-BY-4.0
 repository-code: "https://github.com/lamtung0487-droid/nullivance-logic"
-url: "https://www.alphaxiv.org/abs/2612.nullivance-logic-threshold-certificates"
+url: "https://github.com/lamtung0487-droid/nullivance-logic"
 keywords:
   - nullivance logic
   - paraconsistent logic
@@ -23,4 +22,5 @@ keywords:
 abstract: >-
   Two-channel logic, finite-domain reasoning and certified recognition,
   including threshold patterns, interval measurements, restart and
-  source-history comparisons in Lean 4.
+  source-history comparisons, destructive measurements and robust
+  recognition of initial properties under bounded errors in Lean 4.

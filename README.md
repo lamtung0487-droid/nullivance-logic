@@ -7,6 +7,34 @@ formalization. The repository contains a propositional two-channel logic, a
 finite-domain quantified extension, canonical mathematical documentation, and
 two foundational manuscripts and a subsequent research synthesis.
 
+## DR-0201 · Active recognition under bounded errors
+
+The current Lean tree goes beyond the papers below. It asks for a property
+of the **original** state even when reading changes the state. Start with
+[the noisy plane](docs/decisions/DR-0201-noisy-plane.md) and its
+[Lean audit](Nullivance/PlaneRecognitionValidation.lean). The two-clear-time
+criterion is exact for gain and permutation; simultaneous mixing has bounds
+and a sharp four-read example, not a general solution. See also
+[destructive tests](docs/decisions/DR-0198-destructive-recognition.md),
+[cross-activation](docs/decisions/DR-0199-cross-activation.md),
+[coupled steering](docs/decisions/DR-0200-coupled-steering.md) and
+[limitations](docs/audits/DR-0200-referee-vi.md).
+
+From the repository root with Python 3 and the pinned Lean toolchain:
+
+```sh
+python -B scripts/Test-LeanResearchGate.py
+python -B scripts/Test-DestructiveRecognition.py
+python -B scripts/Test-CrossActivation.py
+python -B scripts/Test-CoupledRecognition.py
+python -B scripts/Test-PlaneRecognition.py
+python -B scripts/Verify-LeanResearch.py --jobs 5
+```
+
+The last command runs the build and top-level audits, producing a
+source-bound receipt in `output/lean-research/`. The numerical comparisons
+are finite cross-checks. Neither they nor Lean establish physical validity.
+
 ## DR-0197 · Exact threshold certificates and measurement histories
 
 [alphaXiv article](https://www.alphaxiv.org/abs/2612.nullivance-logic-threshold-certificates) ·
