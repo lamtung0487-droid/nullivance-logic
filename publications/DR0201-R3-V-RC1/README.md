@@ -2,6 +2,12 @@
 
 Trinh Tung Lam · 26 December 2026 · DR-0201 · RC1 · Preprints, not externally peer-reviewed
 
+**Cite this collection:** [Zenodo DOI 10.5281/zenodo.25647540](https://doi.org/10.5281/zenodo.25647540)
+
+- [R3 on alphaXiv](https://www.alphaxiv.org/abs/2612.nullivance-foundations) — Nền tảng của Nullivance: Từ hai kênh bằng chứng đến phép đo làm đổi trạng thái.
+- [Paper V on alphaXiv](https://www.alphaxiv.org/abs/2612.nullivance-state-changing-measurements) — Recognizing an Initial Property from State-Changing Measurements: Sharp Budgets and Retention under Bounded Errors.
+- [Frozen publication files](https://github.com/lamtung0487-droid/nullivance-logic/tree/9465b597722ac5105b761da0e7f5d20b0b2ce097/publications/DR0201-R3-V-RC1). The PDFs on GitHub, Zenodo and alphaXiv were compared byte for byte. The ZIP on GitHub and Zenodo had the same SHA-256 at publication. The PDFs have descriptive filenames on Zenodo.
+
 [Chuyên khảo nền tảng (tiếng Việt, 47 trang)](Nen-tang-Nullivance.pdf) · [Paper V (English, 8 pages)](V.pdf) · [Full reproducibility ZIP](Nullivance-R3-V-RC1.zip) · [Claim-by-claim review (Vietnamese)](PHAN-BIEN.md)
 
 **What survives a measurement?** The monograph separates support and opposition, hidden structure, and the observations actually available. Paper V asks whether an initial label can still be identified when reading changes the specimen. The budget criterion is exact in the gain-and-permutation model. For simultaneous mixing, it gives comparison bounds and a sharp example, not a general decision rule. Sections 20–28 of the monograph and Paper V share results. They are not independent replications.

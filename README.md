@@ -1,6 +1,6 @@
 # Nullivance Logic (NPL)
 
-[![Public archive through DR-0149](https://zenodo.org/badge/DOI/10.5281/zenodo.24058589.svg)](https://doi.org/10.5281/zenodo.24058589)
+[![DR-0201: R3 and Paper V](https://zenodo.org/badge/DOI/10.5281/zenodo.25647540.svg)](https://doi.org/10.5281/zenodo.25647540)
 
 Nullivance is a research programme in mathematical logic with a Lean 4
 formalization. The repository contains a propositional two-channel logic, a
@@ -9,6 +9,10 @@ manuscripts on foundations, threshold certificates and active recognition.
 
 ## Foundations R3 and Paper V · DR-0201
 
+[Zenodo archive](https://doi.org/10.5281/zenodo.25647540) ·
+[R3 on alphaXiv](https://www.alphaxiv.org/abs/2612.nullivance-foundations) ·
+[Paper V on alphaXiv](https://www.alphaxiv.org/abs/2612.nullivance-state-changing-measurements)
+
 [Vietnamese monograph (PDF)](publications/DR0201-R3-V-RC1/Nen-tang-Nullivance.pdf) ·
 [Paper V (PDF)](publications/DR0201-R3-V-RC1/V.pdf) ·
 [Lean proofs and verification evidence](publications/DR0201-R3-V-RC1/README.md) ·
@@ -16,7 +20,7 @@ manuscripts on foundations, threshold certificates and active recognition.
 
 These preprints share results on state-changing measurements. Their
 verification bundle pins the Lean library at `55bc550` and includes four
-supplemental Lean files. The DR0149-r3 DOI above is an earlier collection.
+supplemental Lean files. The earlier DR0149-r3 collection remains available below.
 
 ## DR-0201 · Active recognition under bounded errors
 
