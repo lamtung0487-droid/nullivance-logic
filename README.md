@@ -65,12 +65,14 @@ The last command runs the build and top-level audits, producing a
 source-bound receipt in `output/lean-research/`. The numerical comparisons
 are finite cross-checks. Neither they nor Lean establish physical validity.
 
-## DR-0197 · Exact threshold certificates and measurement histories
+## Paper IV · DR-0197 · Exact threshold certificates and measurement histories
 
-[alphaXiv article](https://www.alphaxiv.org/abs/2612.nullivance-logic-threshold-certificates) ·
-[Read the v2 PDF](publications/DR0197-v2/Nullivance-DR0197-v2.pdf) ·
+[alphaXiv v3](https://www.alphaxiv.org/abs/2612.nullivance-logic-threshold-certificatesv3) ·
+[Read the English v3 PDF](publications/DR0197-v3/Nullivance-DR0197-v3.pdf) ·
+[v3 materials and examples](publications/DR0197-v3/) ·
+[v3 bundle](publications/DR0197-v3/Nullivance-v3-materials.zip) ·
 [Download verified sources (ZIP)](https://github.com/lamtung0487-droid/nullivance-logic/archive/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c.zip) ·
-[Proof guide and logs](publications/DR0197-v2/README.md)
+[Original proof guide, logs and previous edition](publications/DR0197-v2/README.md)
 
 When can we discard correlations without changing a threshold decision?
 For a fixed threshold and finite vocabulary, two attainable **bit patterns**

@@ -1,0 +1,1359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,fancyhdr}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{18344A}
+\definecolor{accent}{HTML}{086963}
+\usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent]{hyperref}
+\hypersetup{pdftitle={Nullivance Logic: Exact Threshold Certificates and the Limits of Measurement Summaries},pdfauthor={Trinh Tung Lam},pdfsubject={Research synthesis through DR-0197 v3; AI Track preprint}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{ink}NULLIVANCE LOGIC\quad / \quad CERTIFIED RECOGNITION}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}DR-0197 \quad / \quad v3}
+\fancyfoot[L]{\sffamily\footnotesize Trinh Tung Lam\quad / \quad AI Track preprint}
+\fancyfoot[R]{\sffamily\footnotesize\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.065}\selectfont
+\raggedbottom
+\newcommand{\secx}[1]{\section*{\color{ink}\sffamily #1}}
+\newcommand{\subx}[1]{\par\medskip{\color{accent}\sffamily\bfseries #1}\par}
+\newcommand{\nm}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sq}{\hfill\(\square\)}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\id}[1]{\textsf{\color{accent}#1}}
+\newcommand{\plot}[3]{\par\medskip\noindent\includegraphics[width=\linewidth]{#2.pdf}\par
+{\small\color{ink}\textbf{Figure #1.} #3\par}\medskip}
+\newcommand{\src}[2]{\href{https://github.com/lamtung0487-droid/nullivance-logic/blob/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c/Nullivance/Nullivance/#1.lean}{\textsf{#2}}}
+\newcommand{\pathref}[2]{\href{https://github.com/lamtung0487-droid/nullivance-logic/blob/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c/#1}{#2}}
+\newcommand{\barlink}[2]{\href{#1}{\colorbox{accent}{\strut\hspace{4pt}\color{white}\sffamily\small\bfseries #2\hspace{4pt}}}}
+\begin{document}
+{\LARGE\bfseries\sffamily\color{ink}Nullivance Logic: Exact Threshold Certificates and the Limits of Measurement Summaries\par}
+\medskip
+{\large Trinh Tung Lam}\par
+{\sffamily\small Research synthesis through DR-0197 \quad / \quad Version 3 \quad / \quad December 2026}
+\subx{Abstract}
+How much of the evidence behind a conclusion can we discard without changing the answer? Nullivance represents support for and against a claim separately. Applying a threshold gives four possibilities: neither, support alone, opposition alone, or both. We connect this logic to recognition by asking what holds in every state compatible with an observation.
+
+For a fixed threshold $\tau$ and a finite vocabulary, we prove that replacing a nonempty set of valuations by an enclosing box preserves every universal signed propositional test exactly when the set realizes both endpoint bit patterns. The numerical corners need not occur. For finite tables we return witness rows or a separating formula. For repeated measurements of one state, we instead compute the intersection or exhibit conflicting rows. Finally, we show why a summary that suffices to resume a computation can fail to identify its history. Lean 4 checks the principal formal results.
+
+\subx{1 \quad One observation, three questions}
+Suppose that two records describe a switch. One is entirely for the claim
+$p$ that it is on, the other entirely against. At threshold $1/2$ consider
+three readings.
+\begin{enumerate}
+\item \textbf{Evidence.} Both reports count. If recorded as $(1,1)$ they
+support both $p$ and $\neg p$. This says nothing about an unrelated switch.
+\item \textbf{Alternatives.} The possible valuations are $(1,0)$ and $(0,1)$.
+Neither supports both, yet each supports $p\lor\neg p$. Keeping only the range
+of each channel admits $(0,0)$ and loses that guarantee.
+\item \textbf{Joint constraints.} If both points must describe one fixed
+pair exactly, no pair fits. An empty model of the data is not a discovery
+about the switch.
+\end{enumerate}
+Which reading is justified depends on the measurement protocol. The logic
+does not silently choose one. This example will return as a proof, a
+geometric test and a file-level diagnostic.
+
+\medskip
+\barlink{https://github.com/lamtung0487-droid/nullivance-logic}{GitHub repository}\quad
+\barlink{https://github.com/lamtung0487-droid/nullivance-logic/archive/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c.zip}{Lean source ZIP}\quad
+\barlink{https://github.com/lamtung0487-droid/nullivance-logic/tree/5d5b735b8ad399bb55355f356af332278e081cbf/publications/DR0197-v2}{Verification logs}\quad
+\barlink{https://zenodo.org/records/24058589}{Earlier papers}
+
+{\small\textbf{Scope.} This AI Track preprint synthesizes DR-0001 through DR-0197.
+The public Zenodo collection [1] ends at DR-0149. Appendix C indexes the
+research records. The three papers in [1] supply the longer foundational proofs.}
+
+\newpage
+\secx{1.1 \quad Why four answers arise from two channels}
+A negative answer to \emph{Is there enough evidence for $p$?} does
+not tell us whether anyone has evidence \emph{against} $p$. A single yes/no
+field cannot distinguish an empty file from a file with strong objections.
+Two independent yes/no fields can. In the continuous model we first store
+degrees and then ask the two questions at a chosen cutoff.
+
+\plot{1}{four}{One proposition at threshold $1/2$. The vertical line belongs
+to the right half; the horizontal line belongs to the upper half. The bit
+order is always (for, against). The examples are constructed, not measurements.}
+
+\subx{Four signs, four values, four possible verdicts}
+\begin{tabular}{@{}p{.20\linewidth}p{.30\linewidth}p{.425\linewidth}@{}}
+\toprule
+Level & Object under study & What the four labels mean\\\midrule
+Sign & One question about one channel & $T^+,T^-,F^+,F^-$ test passing or missing the threshold on either channel.\\[4pt]
+Value & One pair of channel bits & $N=(0,0)$, $T=(1,0)$, $F=(0,1)$, $B=(1,1)$ are possible joint answers.\\[4pt]
+Verdict & A property over all compatible states & All satisfy it, all fail it, witnesses exist on both sides, or the data are infeasible.\\\bottomrule
+\end{tabular}
+
+At point A, $T^+$ and $F^+$ are true together. At point C, $T^-$ and
+$F^-$ are true together. But $T^+$ and $T^-$ can never be true together
+at a fixed state and cut. The difference matters in a proof by contradiction:
+one must close on complementary tests of the \emph{same} channel.
+
+In the scalar latent model below there are also four hidden numbers:
+two intensities and two structure coordinates. Those are not four
+independent truth channels. Confusing these counts leads to different
+predictions about which measurements suffice.
+
+{\small\textbf{Reading path.} Sections 2--2.3 explain the proof system.
+Sections 3--4 study losses under compression. Sections 5--7 follow the
+evidence from a hidden state to an archived byte. Sections 8--9 delimit
+the claims and their relation to prior work.}
+
+\newpage
+\secx{2 \quad From evidence to signed assertions}
+Let $A$ be a finite vocabulary. A valuation assigns each atom a pair
+$(t,f)\in[0,1]^2$ of support for and against. No relation such as $t+f=1$
+is imposed unless stated as an observation constraint. For $v(p)=(t,f)$,
+$v(q)=(u,w)$, recursively evaluate
+\[
+\begin{array}{ll}
+ \neg p=(f,t),&p\land q=(\min(t,u),\max(f,w)),\\
+ p\lor q=(\max(t,u),\min(f,w)),&
+ p\oplus q=(\min(t,u),\min(f,w)).
+\end{array}
+\]
+Here $\oplus$ is the project notation for the \emph{meet} in the information
+order, often written $\otimes$ elsewhere. It is not knowledge join. The
+information order compares both coordinates upwards. Negation preserves
+that order, even though it interchanges the roles of the channels.
+
+For a fixed real $\tau$ (ordinarily $0<\tau\leq1$), put $h(x)=[x\geq\tau]$.
+The signs $T^+,T^-,F^+,F^-$ test $t\geq\tau,t<\tau,f\geq\tau,f<\tau$,
+respectively. In particular $T^-$ is not $F^+$. Projecting both channels
+gives four patterns: neither, support only, opposition only, or both.
+This recovers the familiar Belnap--Dunn fragment [2,3].
+It does not encode probabilities or identify logically conflicting evidence
+with a malformed input.
+
+\subx{Projection and proof theory}
+Both output coordinates of every finite formula are terms in the literal
+coordinates using only min and max: swap merely exchanges the two terms.
+A monotone map of chains preserves binary min and max. Structural induction
+therefore commutes threshold projection with evaluation. This is a special
+case of elementary lattice reasoning; compare [4]. No primitive implication,
+arithmetic connective or truth constant is being silently added.
+Two-dimensional fuzzy calculi and constrained tableaux predate this
+development [5,6].
+
+In particular, a threshold test on an isolated channel is not the same
+as choosing one designated filter for all assertions. This distinction
+matters when transferring comparisons from [6].
+
+The project proves soundness and completeness of its propositional closure
+calculus and separately verifies progressing search. The equivalence between
+\nm{TableauCloses} and \nm{Closes} translates inductive propositions, not
+a serialized tree with a checked parser. The semantic reduction and size
+bounds for the complexity argument do not make the entire coNP-completeness
+classification a kernel-checked theorem.
+
+\subx{Non-vacuous certification}
+For a set $C$ and signed assertion $s\varphi$, define
+\[
+ C\Vdash s\varphi \quad\Longleftrightarrow\quad C\ne\varnothing
+ \ \text{and}\ \forall v\in C,\ s\varphi\ \text{holds at}\ v .
+\]
+A failed certificate on a nonempty set means a counterexample is possible,
+not that the actual state violates the assertion. Sound application to the
+actual state requires it to lie in $C$.
+
+\newpage
+\secx{2.1 \quad What follows from a contradiction?}
+Let $p$ mean the switch is on and $q$ that the backup is available. Put
+$v(p)=(0.8,0.7)$ and $v(q)=(0.2,0.3)$. At cut $0.5$, both $T^+p$
+and $T^+\neg p$ hold, but $T^+q$ does not. Thus the inference from a
+contradiction to an arbitrary claim fails. This is \emph{paraconsistency};
+it neither eliminates the disagreement nor prescribes a physical action.
+
+\subx{Why keep consensus as a separate operation?}
+For these values the following calculation uses the unrounded inputs.
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Expression & For & Against & Bits & Interpretation at the cut\\\midrule
+$p\land q$ & 0.2 & 0.7 & 01 & Either objection suffices.\\
+$p\lor q$ & 0.8 & 0.3 & 10 & Both objections are needed.\\
+$p\oplus q$ & 0.2 & 0.3 & 00 & Only shared evidence survives.\\
+$p\oplus\neg p$ & 0.7 & 0.7 & 11 & Both survive in this example.\\
+\bottomrule
+\end{tabular}
+\end{center}
+In general $p\oplus\neg p=(m,m)$ with $m=\min(t,f)$. It projects to $N$
+only when $m<\tau$; at equality and above it projects to $B$. Equal
+channels do not mean zero evidence. This qualification matters when
+reading the shorter description of latent collapse in [1, Part II].
+
+Conjunction and consensus always agree on support alone, but swapping
+them under a negation exposes their distinct opposition coordinates.
+In fact consensus cannot be defined by any term using just swap,
+conjunction and disjunction: inputs on the line $f=1-t$ remain on that
+line under those three operations, yet $(1,0)\oplus(0,1)=(0,0)$.
+This is a statement about both coordinates, not merely designated truth.
+
+\subx{What classical reasoning does and does not recover}
+The core has countably many atoms and finite formulas. Material implication
+abbreviates $\neg p\lor q$. In our example its support is
+$\max(0.7,0.2)=0.7$. Thus $T^+p$ and $T^+(p\Rightarrow q)$ need
+not give $T^+q$. A software branch can still implement any one threshold
+test. What needs justification is the inference between tests.
+On the two classical values $T,F$ the swap and the ordinary lattice
+connectives recover the Boolean operations. Consensus need not preserve
+that two-element subset.
+
+{\small\textbf{Source.} \src{Continuous}{Continuous semantics} and
+\src{Metatheory}{metatheory}: \nm{non_explosion},
+\nm{oplus_not_definable}. The numerical illustrations are hand calculations.}
+
+\newpage
+\secx{2.2 \quad From tests to proofs}
+The signed consequence relation asks whether every valuation and every
+admitted cut satisfying the signed premises also satisfies the signed
+conclusion. The unsigned relation restricts premises and conclusion to
+$T^+$; its designated values are $T$ and $B$. A changing cut can change
+the answer at a particular valuation. It does not change which inferences
+are valid over \emph{all} valuations at a fixed admitted cut.
+
+\subx{Why a four-valued search can be exact}
+Write $\pi_\tau(t,f)=(h(t),h(f))$. For every finite propositional formula,
+\[
+ \pi_\tau(\operatorname{eval}_v\varphi)=
+ \operatorname{eval}^{4}_{\pi_\tau\circ v}\varphi .
+\]
+Section 2 gives the induction step. Conversely a Boolean pair interpreted
+as two real numbers projects back to itself for $0<\tau\le 1$. Hence a
+countervaluation transfers in either direction. The converse uses the
+restriction on the cut: at zero there are no low bits in the unit square.
+
+\subx{A tableau by hand}
+To prove that $T^+(p\lor q)$ and $T^-p$ entail $T^+q$, add the complementary
+test $T^-q$ and try to satisfy all three. The maximum in the disjunction
+must pass. There are two alternatives:
+\[
+\begin{array}{c}
+ T^+(p\lor q),\quad T^-p,\quad T^-q\\[3pt]
+ \swarrow\hspace{38mm}\searrow\\[-1pt]
+ \underbrace{T^+p,\ T^-p,\ T^-q}_{\text{closed on }p}
+ \qquad\underbrace{T^+q,\ T^-p,\ T^-q}_{\text{closed on }q}.
+\end{array}
+\]
+Replacing $T^-p$ by $F^+p$ breaks the argument: put $p=B,q=N$.
+The left branch then remains possible. Classical disjunctive syllogism
+does not license a change of sign.
+
+\subx{Scope of the metatheory}
+Soundness follows because the decompositions preserve satisfiability
+along some branch and a complementary pair has no model. Completeness
+uses the converse construction from consistent literals. For $n$ atoms,
+enumeration of $4^n$ valuations is also a finite decision procedure.
+Propositional compactness gives a finite witnessing subset even for a
+valid consequence from an infinite premise set; it is not an algorithm
+for accessing an arbitrary infinite premise set.
+
+The original natural deduction rules are incomplete for consensus.
+The separate strengthened calculus \nm{NDO.complete} concerns unsigned
+truth consequence. Neither result is a gap in signed tableau completeness.
+
+{\small\src{Metatheory}{Proof anchors}:
+\nm{derives_iff_consequenceC}, \nm{nd_incomplete};\\
+\src{Compactness}{compactness}: \nm{compactness_consequenceC_set}.}
+
+\newpage
+\secx{2.3 \quad Quantifiers and the missing witness}
+A quantified claim changes the question. Instead of comparing two named
+reports we may ask whether \emph{some} object passes a test, or whether
+\emph{all} do. Let $(t_a,f_a)$ be the evaluation with $x$ assigned $a$.
+On a fixed nonempty finite domain the clauses are
+\[
+ \forall x\,P(x)=(\min_a t_a,\max_a f_a),\qquad
+ \exists x\,P(x)=(\max_a t_a,\min_a f_a).
+\]
+For two objects with values $(0.7,0.8)$ and $(0.2,0.1)$, the existential
+value is $(0.7,0.1)$ and the universal value is $(0.2,0.8)$. Different
+objects can supply the two extrema; neither displayed output need occur
+as the value of one object. Finite minima and maxima commute with the cut.
+
+\subx{Why the proof system needed repair}
+Part III of [1] fixes a function-free signature and crisp equality.
+A ground instance records what an atom denotes under an assignment.
+Two differently written instances denoting the same predicate tuple
+must agree. Treating them as independent propositional variables may
+create a spurious open branch. The repaired extensional core accounts
+for such identifications and for equality constraints. In its scope
+\nm{qDerivesExtCore_iff_qconsequence4Sig} gives both directions.
+A trace used to replay a search has its own semantics; Section 8
+explains why closure of an arbitrary trace cannot replace that theorem.
+
+\subx{When infinity changes the answer}
+At cut $1$ take $t_n=1-1/(n+2)$ for $n=0,1,\ldots$. Every individual
+bit is zero, yet $h(\sup_n t_n)=1$. The supremum exists but no object
+passes. This mathematical example illustrates the same obstruction as
+the formal counterexample on $[0,1)$ in Section 8. A sufficient repair
+is to ensure attainment of the relevant suprema at all required
+subformulas. An unsuccessful sufficient test is inconclusive.
+
+\subx{A restricted exact alternative}
+For pure equality it is the pattern of coincidences that matters.
+For instance $\exists y\,\neg(y=x)$ requires a fresh object and fails
+on a singleton. A search may try existing equality classes and a fresh
+class only if capacity permits. The checked finite procedure validates
+a complete duplicate-free enumeration; compact procedures use proved
+freshness conditions. These results do not decide arbitrary predicates.
+
+{\small\textbf{Source.} DR-0007--0026; [1, Parts I and III].
+See \nm{decideFiniteOpenEquality_correct} and \nm{checkedFiniteOpenEquality_sound}.}
+
+\newpage
+\secx{3 \quad Two realizable patterns are necessary and sufficient}
+Let $\B=[L,U]$ be a nonempty coordinate box, and
+$\varnothing\ne C\subseteq\B$. Write $\beta(v)$ for the $2|A|$ bits obtained
+by applying $h$ to every literal coordinate in $A$. Set
+$\ell=\beta(L)$, $u=\beta(U)$ and $S=\beta(C)$. Coordinates not in $A$ are
+irrelevant. The box need not be least; $C$ need not be finite or closed.
+
+\subx{Proposition 1 \quad Fixed-threshold exactness (DR-0190)}
+For all formulas over $A$ and all four signs, $C\Vdash s\varphi$ iff
+$\B\Vdash s\varphi$, pointwise, exactly when
+\[
+                         \ell\in S \quad\text{and}\quad u\in S.
+\]
+The two witnesses may differ and may depend on the threshold.
+
+\textit{Proof.} Each projected output is a monotone Boolean function of the
+literal bits by Section 2. Positive signs on the box are decided at $L$,
+negative signs at $U$. A match for the corresponding vector transfers
+the test at that endpoint to a member of $C$. Thus if all members pass, the
+box passes. The converse follows from inclusion.
+
+For necessity use one literal $a_i$ per coordinate: the atom for truth,
+its swap negation for falsity. If $\ell$ is missing, each member of $S$
+has a 1 somewhere that $\ell$ has a 0, since $S\subseteq[\ell,u]$.
+Consequently
+\[
+                 T^+\left(\bigvee_{i:\ell_i=0}a_i\right)
+\]
+is forced on $C$ but fails at $L$. Dually, if $u$ is missing, each member
+lacks some 1 of $u$. The assertion
+\[
+                 T^-\left(\bigwedge_{i:u_i=1}a_i\right)
+\]
+is forced on $C$ but fails at $U$. The corresponding index set cannot be
+empty in a failure case: if it were, containment and nonemptiness would
+supply a match. No nullary connective is required. \sq
+
+\subx{Which stronger claim fails?}
+Take two valuations constant across atoms, $(0,1)$ and $(1/4,3/4)$.
+Their tight box has neither numerical corner as a member of this pair.
+At any one threshold, at most one of the two coordinates varies in bit
+value, since the two ranges of variation are disjoint. Both endpoint
+patterns therefore occur at every threshold. Requiring actual corner states
+would reject an exact abstraction. Conversely the crossing pair in Section 1
+misses both patterns. These are static observations, not a theorem about the
+time evolution of a latent system.
+
+\newpage
+\secx{3.1 \quad Seeing the two witnesses}
+For one atom the horizontal axis is support $t$ and the vertical axis is
+opposition $f$. Put $\tau=1/2$. Each green dot is a possible state.
+The shaded rectangle is the smallest independent range containing all
+dots. Red squares mark its numerical lower and upper corners.
+
+\plot{2}{patterns}{Grid lines mark 0, $1/2$ and 1. In A the pair occupies
+opposite off-diagonal quadrants. In B the two required quadrants are occupied
+although neither marked corner is a dot.}
+
+\subx{A \quad A lost conclusion is a concrete formula}
+At $(1,0)$ and $(0,1)$ the bits are 10 and 01. The lower corner 00 is
+absent. The two low literals at that corner are $p$ and $\neg p$.
+Their disjunction passes at both dots, but fails at the lower corner.
+The missing upper pattern 11 gives a second witness:
+$T^-(p\land\neg p)$ holds at both dots but fails at the upper corner.
+Thus simply knowing the range of each coordinate is insufficient.
+
+\subx{B \quad Exactness is weaker than recovering the states}
+Now use $(0.15,0.29),(0.30,0.12),(0.76,0.84),(0.90,0.72)$.
+The extrema are $L=(0.15,0.12)$ and $U=(0.90,0.84)$.
+Rows 0 and 2 give patterns 00 and 11 respectively. Proposition 1 proves
+agreement for every signed formula on this atom at the chosen cut, even
+though the box contains infinitely many extra pairs.
+
+Change the cut to $0.2$. Neither of the first two rows is below the cut
+on both channels. The box still has a 00 corner. Now $T^+(p\lor\neg p)$
+distinguishes the data from their box. This is why a certificate should
+identify its threshold as well as the rows that witness it.
+
+{\small\src{RecognitionThresholdPatterns}{Lean proof of the general criterion}.
+The figure uses illustrative rational inputs; it is not a fitted dataset.}
+
+\newpage
+\secx{4 \quad The order-theoretic overlap and its limits}
+The following comparison is a paper argument, not an additional Lean
+theorem attributed to the DR-0197 snapshot. It is important for assessing
+what Proposition 1 contributes.
+
+\subx{Egli--Milner equivalence}
+For nonempty subsets $X,Y$ of a poset, write $X\preceq_{\rm EM}Y$ if
+each $x\in X$ lies below some $y\in Y$ and each $y\in Y$ lies above
+some $x\in X$. Equivalence in both directions identifies sets with the
+same order-convex closure [7, Eq.~(4.4) and the discussion following it].
+In our finite cube let $I=[\ell,u]$. Since $S\subseteq I$,
+\[
+ S\preceq_{\rm EM}I \iff \ell\in S,\qquad
+ I\preceq_{\rm EM}S \iff u\in S .
+\]
+Indeed the only possible witness below $\ell$ is $\ell$ itself; once
+present it works below every member of $I$. Use $u$ dually. Equivalently,
+$\uparrow S\cap\downarrow S=I$ exactly when both bit vectors are realized.
+Each bit vector of $I$ is realized somewhere in the box: independently
+choose a lower or upper coordinate with the desired bit.
+
+Thus the abstract two-extrema condition is not a new order principle.
+The specific bridge is that this small syntax already expresses a separating
+test for either missing endpoint, using only one sign and a finite collection
+of literals. The implementation has to produce evidence for that test or
+two original rows, not merely decide an order relation.
+
+\subx{Limits and changes of quantifier}
+\textbf{Restricted questions.} For the crossing pair at $1/2$, testing only
+the four signs of the single atom gives identical universal answers on the
+pair and its box: none of the four is forced. Their disagreement requires
+a compound formula. Necessity in Proposition 1 concerns the entire specified
+language, not an arbitrary list of queries.
+
+\textbf{Infinitely many atoms.} Let truth bits have arbitrary finite support
+over countably many atoms, with falsity bits fixed at zero. Compare with the
+full truth cube at $\tau=1/2$ using values zero and one. Every finite set of
+coordinates realizes both patterns, so every finite formula has the same
+certification on the set and the box. No single member realizes the infinite
+all-ones truth vector. Exchanging the quantifiers over vocabularies and
+witnesses would make the proposed global necessity false.
+
+\textbf{Varying the cut.} A related distinction in DR-0189 concerns a
+fixed scalar observable $g$ on nonempty $C$. Agreement of all universal
+tests $g\geq\tau$ with $l\geq\tau$ simply says $l=\inf g(C)$. But for a
+given upper bound $b$, agreement of all tests $g<\tau$ with $b<\tau$
+requires $b$ to be attained: put $\tau=b$. On $(0,1/2)$ the infimum works
+for every lower cut and the supremum fails the strict upper cut at $1/2$.
+
+These observations separate formula-level exactness from equality of state
+sets, and fixed-support certification from uniform reconstruction.
+
+\newpage
+\secx{5 \quad From observations to answers}
+\subx{What a state reveals}
+For hidden states $s$, an observation $o(s)$ and property $P$, the existence
+of a decoder $D$ satisfying $D(o(s))\leftrightarrow P(s)$ is equivalent to
+\[
+         o(s)=o(t)\quad\Longrightarrow\quad (P(s)\leftrightarrow P(t)).
+\]
+Necessity is substitution. For sufficiency let $D(y)$ assert the existence
+of a state with observation $y$ and property $P$. This mathematical decoder
+need not be computable. Functional dependence, topological knowability and
+statistical verifiability are distinct notions [8,9]. In particular this
+factorization does not supply an error bound or a terminating procedure.
+
+In the project's optional generative model a channel has intensity $\alpha$
+and a vector $\Theta$, with effective value $\alpha\Phi(\Theta)$. A state
+has two such channels. Call a channel \emph{quasivant} when $\alpha=0$ but
+its structure is not neutral. At zero intensity, choosing both structures
+non-neutral versus both neutral gives identical observed $(0,0)$ but opposite
+answers to whether both channels are quasivant. DR-0027 proves this for every
+admitted frame. It does not show that a different probe must also fail.
+Even repeated readings preserve the ambiguity only under suitable hypotheses,
+for example deterministic dynamics preserving observational equality.
+
+\subx{Finite evidence, contact and time}
+For fixed finite formulas, min, max and swap are continuous. Converging
+sign-appropriate box endpoints eventually certify a strict margin. At equality,
+contact matters: at threshold $1/2$, the interval $[1/2,3/4]$ already
+certifies $T^+p$, whereas $[1/2-\epsilon,1/2+\epsilon]$ never does for
+$0<\epsilon\leq1/2$. Convergence alone supplies no uniform stopping time.
+
+In DR-0149, contact means equality of the observed lower intensity endpoint
+with the requested threshold. Its link to scalar recognition assumes a state
+fitting every observation and a positive threshold equal to the true maximum
+intensity. Suppose the Boolean contact predicate has a positive period
+$P\leq B$. Checking indices $0,\ldots,B-1$ suffices: any later hit has
+an earlier representative modulo $P$. Without a supplied bound, $N$ initial
+misses fit both permanent absence and a periodic first hit at $N$ of period
+$N+1$. DR-0150--0152 transfer checked loops through a proved mark-preserving
+relation, not through a guessed cycle. DR-0153--0186 address stream encodings,
+admission checks, checkpoints, work and retention policies; they do not
+deduce the observation contract from samples. A counted live list node is
+not a measurement of physical memory.
+
+\newpage
+\secx{5.1 \quad What would a second measurement add?}
+For an observation $y$, write $C_y=\{s:o(s)=y\}$. If this set contains
+opposite answers to $P$, every deterministic function of $y$ gives the
+same output for both states. A new reading is useful only if it separates
+possibilities that matter. Recording more copies of $y$ cannot do so.
+
+\subx{A scalar experiment with a specified intervention}
+In the one-dimensional canonical frame each channel has $\alpha,\theta
+\in[0,1]$ and effective value
+\[
+ e(\alpha,\theta)=\alpha(1-2|\theta-1/2|).
+\]
+The two channels together give $(e_+,e_-)$. In the project terminology
+a state is quasivant if \emph{both} intensities are zero and \emph{both}
+structures differ from $1/2$. This is a defined latent property, not the
+four-valued status $N$.
+
+With independent access to the original state perform two experiments on
+both channels. Set $\theta$ to $1/2$ while preserving $\alpha$: the
+response is $\alpha$. Separately set the intensity to 1 and the structure
+to the original $\theta/2$: the response is $1-2|\theta/2-1/2|=\theta$.
+Thus the two pairs recover all four scalar inputs.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+State (same on both sides) & Passive & Intensity probe & Structure probe\\\midrule
+$\alpha=0,\theta=0$ & $(0,0)$ & $(0,0)$ & $(0,0)$\\
+$\alpha=0,\theta=1/2$ & $(0,0)$ & $(0,0)$ & $(1/2,1/2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The structure probe separates the two states in the table. Running it on
+the already neutralized state would instead give the same pair in both
+rows. Availability of a reset or equivalent access is a hypothesis, not
+a consequence of the calculation. Recovering exact real numbers is also
+stronger than reading a finite number of bits.
+
+\subx{When does time help?}
+Let $D$ be a deterministic state update. If $o(s)=o(t)$ always implies
+$o(Ds)=o(Dt)$, induction preserves equal readings forever. Without this
+assumption a two-bit example suffices: read the first bit, exchange the
+bits, read again. The second bit is now exposed. This example does not
+postulate dynamics for the scalar frame.
+
+{\small\src{Recognition}{Observation theorem} and
+\src{RecognitionProbes}{active probes}:\\
+\nm{activeProbeSignature_injective}, \nm{sequential_neutralization_erases_structure}.}
+
+\newpage
+\secx{5.2 \quad From noisy readings to a justified verdict}
+Assume repeated observations of one fixed scalar state
+$x=(\alpha_+,\alpha_-,\theta_+,\theta_-)$.
+A record $r_j=(\epsilon_j,y_j)$ with a rational, nonnegative error bound
+admits every state satisfying $|x_i-y_{j,i}|\le\epsilon_j$ in every coordinate.
+The error is a hard bound, not a probability. For a finite history $H$, put
+\[
+ C_H=[0,1]^4\cap\bigcap_{j\in H}\prod_{i=1}^4
+ [y_{j,i}-\epsilon_j,y_{j,i}+\epsilon_j].
+\]
+For the property $P$ of quasivance, seek one witness in $C_H\cap P$ and
+another in $C_H\setminus P$, identifying $P$ with its set of states.
+
+\begin{center}
+\begin{tabular}{@{}cclp{.44\linewidth}@{}}
+\toprule
+For $P$ & Against $P$ & Verdict & What the data establish\\\midrule
+Yes & No & Affirmed & At least one state fits; every fit has $P$.\\
+No & Yes & Refuted & At least one state fits; no fit has $P$.\\
+Yes & Yes & Undetermined & Both accounts remain possible.\\
+No & No & Invalid & No state fits all records.\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subx{Why finitely many candidates suffice}
+For each resulting closed interval try both endpoints and the marker
+$0$ for an intensity or $1/2$ for a structure. Filter by membership.
+If an interval contains a non-marker then at least one endpoint is a
+non-marker; the marker itself, when present, represents equality. Thus
+every feasible state has a rational representative preserving the four
+marker tests. The reference search considers $3^4=81$ candidate entries,
+possibly duplicated or rejected. This is not a discretization theorem for
+arbitrary predicates or coupled measurement errors.
+
+\subx{What an extra row can change}
+Suppose the two intensities are fixed at zero, $\theta_-=0$ and
+$\theta_+\in[0.4,0.6]$. The choices $0.4$ and $0.5$ give opposite answers.
+Narrowing to $[0.4,0.45]$ affirms $P$; narrowing instead to $\{0.5\}$
+refutes it. These are illustrations of box reasoning, not a claim that
+each box comes from one probe. An additional disjoint bound makes the data
+invalid, not a stronger refutation. An undetermined verdict concerns
+\emph{different states}, unlike the value $B$ at one state.
+
+{\small\src{RecognitionHistoryWitnesses}{Finite witness search}:
+\nm{classifyHistory_complete}, \nm{exportHistoryWitness_realizes}.
+DR-0082 connects feasible histories to knowledge on a fiber.}
+
+\newpage
+\secx{5.3 \quad What infinitely many observations can prove}
+An infinite record can settle a question that no finite prefix settles.
+This is a statement about the information in the observations, not the
+speed at which a processor inspects them.
+
+\plot{3}{limits}{The first eight closed intervals in two constructed
+sequences. Red indicates the target. A: the upper endpoint tends to zero.
+B: the lower endpoint tends to $1/2$ from below.}
+
+\textbf{A. Exact zero.} The intersection of $[0,1/k]$ for $k=1,2,\ldots$
+is $\{0\}$, but every finite prefix permits a positive value.
+In the feasible independent model of Section 5.2, a finite prefix forces
+zero precisely when some upper bound has reached zero or below. The
+minimum of finitely many positive numbers cannot be zero. In contrast, to
+exclude the neutral marker it suffices that one interval excludes it.
+
+\textbf{B. A positive threshold.} The intervals $[1/2-1/(2k),3/4]$
+force support at least $1/2$ in the limit. Every finite prefix still admits
+a smaller value. A single observation with lower endpoint $1/2$ changes
+the conclusion. An observation exactly at the boundary can therefore be
+decisive. A strict margin is sufficient under convergence, not necessary.
+
+\subx{Three statements with different quantifiers}
+For a fixed latent scalar state, exact thresholded probes at all cuts
+$1/(k+1)$, $k\ge0$, distinguish an intensity of zero from every positive
+intensity. Any fixed finite list of positive cuts can miss a smaller positive
+value. To detect neutral structure the project also uses the cut $1/2$
+and cuts $1/2+1/(2(k+1))$ from above. The whole signature distinguishes
+quasivance; this is not a uniform finite decision method.
+
+Feasibility behaves differently. For independent closed intervals in the
+unit cube, if no state fits the entire stream, some finite prefix already
+fails by compactness. A coordinate gap has witnesses in at most two rows.
+This does not imply finite affirmation on a feasible stream, as A illustrates.
+
+{\small\textbf{Checks.} DR-0036--0040, 0086--0095, 0134 and 0187.
+\src{RecognitionFiniteStopping}{Finite stopping} and
+\src{RecognitionFormulaBox}{formula bounds}.}
+
+\newpage
+\secx{5.4 \quad From a stopping theorem to a program}
+Suppose one fixed state fits the stream and its maximum intensity equals
+a positive target $\tau$. With $y_{\pm,j}$ denoting the intensity readings,
+let $g_j=\max(y_{+,j}-\epsilon_j,y_{-,j}-\epsilon_j)$.
+Every $g_j\le\tau$. Under the independent scalar contract the lower
+intensity test at this boundary becomes decisive at a finite prefix
+exactly when some $g_j=\tau$. A strict difference from the target is a
+different regime: sufficiently fine error bounds can eventually resolve
+a separated finite list of targets under the specified delivery assumptions.
+
+\subx{A concrete reason to ask for a period bound}
+Imagine the contact bits $0,0,0,1$ repeating. Three reads cannot
+distinguish this stream from permanent silence. With a certified upper
+bound of four on the period of the bits, the fourth read settles it.
+A scan stopping at its first hit $k$ uses $k+1$ tests; exhaustion under
+bound $B$ uses $B$. The sample values themselves need not repeat.
+An unchecked period inferred from the same four readings is not a certificate.
+
+For a deterministic generator, a verified return to an earlier state gives
+a repeating tail after a possibly nonrepeating prefix. Both parts matter.
+A related finite machine can suffice if its transition relation preserves
+the correspondence and its marks agree with the contact test. Then checking
+the finite prefix and one loop is justified without assuming that the
+original machine has a finite state space.
+
+\subx{What is proved about implementation}
+A bounded search checks prefix lengths $a,\ldots,a+b-1$. Zero fuel checks
+nothing. An unsuccessful window is not a refutation. A resumable cursor
+must distinguish an untested prefix from one already checked. The proofs
+compare optimized and reference executions under the same input contract.
+A cursor imported from outside that execution must be validated.
+
+DR-0153--0186 separate generating a sample, inspecting its encoding,
+checking a supplied prefix and restoring a checkpoint. A stateful
+generator can advance from its previous state instead of replaying from
+the start. Identical answers need not imply identical work. Even equal
+allocation counts can mask different live-list peaks if a caller retains
+the input. The last result models the export phase only, not heap behavior
+of a compiled program. These are refinements of particular Lean programs,
+not performance measurements or a guarantee about a third-party device.
+
+{\small\textbf{Source.} [1, Part I], DR-0074--0081, 0123--0152;
+\src{RecognitionSymbolicLasso}{symbolic loop transfer}.}
+
+\newpage
+\secx{6 \quad Certificates from imported data}
+\subx{Alternatives: use a union}
+For a nonempty table of $R$ rows of $n$ rational pairs, check widths and
+ranges; take minima and maxima per channel. Each bound encloses every row,
+and every enclosing box must contain these extrema coordinatewise, so the
+box is least. Neither corner need occur in the table. Prepare the coordinates
+low at the lower corner and those high at the upper corner. Scan for the
+first row satisfying each respective list. Failure gives the corresponding
+formula in Section 3, with lower failure preferred. A rejected input is not
+a separating formula.
+
+Let $K$ be the sum of the two list lengths, $0\le K\le4n$. The full-scan
+pattern checker charges $4n+RK$ channel tests. For the rational import
+routine the combined count, including width checks, scalar reads, rational
+comparisons and logical output, is
+\[
+                      R+6nR+12n+2RK+W .
+\]
+Here $W=3$ for two indices and tag, or $2+$ the formula node count for a
+separator with sign and tag. This tariff is for valid nonempty inputs;
+rational bit lengths and traversal overhead are not charged.
+
+For interval rows the alternatives form a union of boxes. Testing each
+row's two endpoints suffices by monotonicity. A lower match on either
+endpoint yields a match on that row's lower endpoint by sandwiching;
+dually for upper matches. This explains why a flattened endpoint index
+can be translated back to an original row. DR-0192--0193 additionally check
+the byte representation, including exact length and the original cell offsets.
+
+\subx{Repeated measurements: use an intersection}
+Fix $d=2n$ channels of a single state, with hard closed bounds and no
+additional coupling. For coordinate $c$ retain $L_c=\max_i l_{ic}$ and
+$U_c=\min_j u_{jc}$, with the earliest ties. If all $L_c\le U_c$, the output
+product is exactly the common domain. Otherwise the first failing coordinate
+and its two source rows suffice: a single valid row cannot give $L_c>U_c$.
+This is the elementary box intersection property, not a new Helly theorem
+(cf. [10]). For instance, once the domain is constrained by $x+y\leq1$,
+the bounds $x\geq0.6$ and $y\geq0.6$ are inconsistent together although
+neither coordinate interval is inverted.
+
+For the two-plane file with three header bytes $(R,n,q)$ and hundredths
+codes, the lower and upper addresses are $3+di+c$ and $3+d(R+j)+c$.
+Require $q\le100$, exact length $3+2dR$ and valid bounds. The joint check
+does not use $q$ to decide feasibility. The two readers must be selected
+explicitly: format alone does not determine the meaning of a row.
+
+\newpage
+\secx{6.1 \quad Auditing a disagreement down to the byte}
+Read each row as a hard constraint on one state. Display one channel in
+hundredths; hold the other channel at $[0,100]$. Here a zero lower
+endpoint is an actual bound, not a missing byte.
+
+\plot{4}{intervals}{A: the largest lower endpoint and smallest upper
+endpoint give the common interval. B: the lower endpoint in row 1 exceeds
+the upper endpoint in row 0. Both input rows are individually legal.}
+
+\subx{Tracing case B through the joint reader}
+Take two rows, one atom, cut 50. The byte layout is shown in decimal.
+All indices are zero based. Each pair is in (for, against) order.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+Offset &0&1&2&3&4&5&6&7&8&9&10\\\midrule
+Value &2&1&50&10&0&\textbf{60}&0&\textbf{35}&100&80&100\\
+\bottomrule
+\end{tabular}
+\end{center}
+Bytes 0--2 are the header. Read the lower plane at offsets 3--6, the
+upper plane at 7--10. The truth lower bound comes from offset 5 and the
+truth upper bound from offset 7. No real number is both at least $0.60$
+and at most $0.35$. The cited rows suffice to recheck the contradiction.
+If the rows represented alternatives, their union would instead be
+nonempty. Changing the header cut alone cannot repair an empty intersection.
+
+\subx{A check on the arithmetic}
+For valid nonempty batch input the joint reader charges
+$3+(8R-1)d+W$, $d=2n$. With $R=2,d=2$, case B costs
+$3+15\cdot2+9=42$ units. Case A costs $3+15\cdot2+5=38$.
+The difference is the output format: nine logical words for a conflict
+versus $1+2d$ for a box. The input is already in memory. The count is
+not bytes read from disk, nor a lower bound for all implementations.
+
+An inverted interval \emph{within} a row is rejected as malformed.
+A valid empty family of joint constraints instead leaves the full domain;
+a zero-row table of alternatives supplies no possible valuation.
+
+{\small\src{RecognitionJointCheck}{Joint reader}: \nm{framed_run},
+\nm{pair_alone}. The worked bytes are an illustrative instance of the contract.}
+
+\newpage
+\secx{7 \quad Summary equivalence is not history identity}
+\subx{Continuing the computation}
+A packet contains $d$ lower bytes then $d$ upper bytes. Reject malformed
+attempts without advancing the accepted-row count. An accepted packet
+updates each extremum only on strict improvement after initialization.
+Inductively this agrees with rebuilding on accepted packets, including ties.
+A previously reported contradiction remains a contradiction under append,
+even if the selected pair changes. A batch file with one-byte dimensions
+requires $R,n<256$; the abstract packet-history argument has no such cap.
+
+Under DR-0195's logical tariff the first accepted update costs $1+7d+W$
+and each later accepted update $1+9d+W$, where reporting a feasible box
+costs $W=1+2d$ words and conflict costs $W=9$. Checking an untrusted
+snapshot against $R$ independently retained valid packets costs, on success,
+\[
+ R(1+6d)+2d\max(R-1,0)+2B+1
+\]
+for canonical wire length $B$. This includes replay, encoding and comparison.
+A successful restore gives the same subsequent model results as uninterrupted
+execution. It is not a sublinear archive check or a crash-consistency proof.
+Database provenance [11,12] and distributed recovery [13] address broader
+models; these local proofs track particular occurrences, not causal histories.
+
+\subx{A collision even with compatible observations}
+At width one, let the first packet be $(40,0,60,100)$ and the second
+either $(30,0,80,100)$ or $(35,0,80,100)$. Both histories are feasible.
+The tight bounds and their source indices come from the first packet.
+Lengths, states and serialized snapshots agree but the second packets differ.
+The observation criterion of Section 5 rules out general history decoding.
+An injective serializer of \emph{states} need not be injective on histories.
+
+\subx{Comparing with an independent original}
+DR-0197 compares ordered packet arrays, preserving row boundaries. It
+accepts exactly equal histories; otherwise all preceding rows match and,
+in a paired row, all bytes before the returned offset match. Let
+$P=\sum(|r|+2)$ over completed matching rows. Equality or a missing/extra
+whole row costs $P+1$. A differing byte or row-end at zero-based offset
+$j$ costs $P+j+2$. A paired probe is one unit. End differs from byte zero.
+For two matching four-byte rows then a first-byte change, the cost is 14.
+The CLI reads all files before comparison. Two identically corrupted copies
+can pass: byte equality is not authentication, validity or proof of custody.
+
+\newpage
+\secx{7.1 \quad Two histories, one saved state}
+Here is the feasible collision of DR-0197 in full. Each row is a packet,
+not the header-based batch file in Section 6.1. Its four fields are lower
+support, lower opposition, upper support and upper opposition in hundredths.
+
+\plot{5}{history}{Either second packet is weaker than the first.
+The intersection and its extremizing rows stay the same. The missing
+information concerns the path to the result, not the result itself.}
+
+\subx{What can be certified after a restart?}
+In both histories row 0 supplies the strongest bounds on support. Ties on
+opposition also retain row 0. Even the accepted row counts match. The
+saved bytes cannot decide whether the earlier support lower bound in row 1
+was 30 or 35. This proves a negative result about every decoder of those
+bytes, not just a failed attempt to design one.
+
+Now append $(65,0,80,100)$ to either history. The new lower bound 65
+from row 2 exceeds the upper bound 60 from row 0. Both runs select
+the same relevant source rows. Matching future answers is entirely
+consistent with failing to reconstruct an irrelevant past bound.
+
+\subx{What changes when an independent archive is available?}
+Compare A against B. One full matching packet contributes $4+2=6$.
+The next row and its first byte contribute 2, so the comparison stops
+at cost 8. This is different from the example with two matching rows in
+Section 7. A missing row and an extra empty row must also remain
+distinguishable. Concatenation alone would erase that distinction.
+
+\subx{Three separate contracts}
+\begin{tabular}{@{}p{.24\linewidth}p{.31\linewidth}p{.38\linewidth}@{}}
+\toprule
+Check & Requires & Does not establish\\\midrule
+Well-formedness & Bytes and format & A match with the original data\\[3pt]
+Restart validation & Snapshot and replayable packets & Unique recovery from the snapshot\\[3pt]
+Archive equality & Two ordered, framed archives & That the reference was trustworthy\\\bottomrule
+\end{tabular}
+
+{\small\src{RecognitionArchiveHistory}{History checker} and
+\src{RecognitionJointSnapshot}{snapshot validation}. The additional append
+illustrates the update rule. No cryptographic authenticity claim is made.}
+
+\newpage
+\secx{8 \quad Verification record and limits}
+\subx{The proof boundary}
+The finite-domain development uses a repaired extensional closure calculus.
+Do not convert an arbitrary replay closure into a ground certificate. In the
+reviewer-supplied DR-0187 example, a negative truth test on a folded
+conjunction projects to $T^-(a\land b)$ on the ground branch, but the other
+reading includes $T^-a$ and $T^-b$ separately. With $T^+a$ also present,
+the latter closes, while $a=(1,0), b=(0,0)$ satisfies the ground reading.
+This does not refute completeness of the repaired quantified calculus.
+
+For an infinite domain, let an existential truth coordinate range over
+$[0,1)$ at threshold 1. Its supremum passes while every individual bit fails.
+The Lean development proves this counterexample and conditional projection
+under recursive extrema assumptions. Free quantification with dual domains
+[14] has a different contract. No unrestricted infinite completeness or
+general cognition claim is made.
+
+\subx{Where the claims are checked}
+{\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.67\linewidth}@{}}
+\toprule
+Claim & Lean declaration(s), abbreviated namespace\\\midrule
+Observation loss & \nm{recognizable_iff_fiber_constant},\newline \nm{every_frame_silent_ambiguity}\\
+Endpoint characterization & \nm{ThresholdPatterns.exact_iff_patterns}\\
+Constructed answer & \nm{PatternChecker.run_valid}, \nm{run_exact_iff}, \nm{run_cost}\\
+Least box and import & \nm{TableHull.least}, \nm{TableImport.execute_spec}, \nm{total_ok}\\
+Repeated measures & \nm{JointMeasurements.run_spec}, \nm{JointAppend.current_eq}, \nm{live_clash}\\
+Restart & \nm{JointSnapshot.restore_iff}, \nm{restore_resume}, \nm{resume_evidence}\\
+History comparison & \nm{ArchiveHistory.feasible_collision}, \nm{no_decoder}, \nm{history_spec}, \nm{accepted_iff}\\
+\bottomrule
+\end{tabular}\par}
+The public source snapshot \nm{0fc2734159f0e3219fc9e3179788e9a2ab45ea1c}
+used Lean 4.32.1. The recorded run covers 218 library modules and 60
+top-level checks (62 successful commands including version and build).
+Both archived runs were checked against 285 inputs and 62 log hashes each.
+The examples on the next page were also run separately. The inventory reports native decisions separately. The named central
+threshold and archive audit reports use only subsets of \nm{propext},
+\nm{Classical.choice} and \nm{Quot.sound}. A library check is not peer review.
+
+\textbf{Availability.} The \href{https://github.com/lamtung0487-droid/nullivance-logic/tree/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c/Nullivance/Nullivance}{library},
+\href{https://github.com/lamtung0487-droid/nullivance-logic/tree/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c/Nullivance}{audit entry points} and
+\href{https://github.com/lamtung0487-droid/nullivance-logic/tree/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c/docs/decisions}{research records} are public.
+The source ZIP on page 1 is pinned to the checked code, not to the moving
+default branch. The v2 companion supplies the audit logs and the unchanged
+Appendix A script, not the revised text of v3. Dependencies are pinned, not
+vendored. This is distinct from the older Zenodo archive.
+
+\newpage
+\secx{8.1 \quad How to inspect the evidence}
+The research record has three levels: a mathematical statement, a formal
+declaration with its hypotheses, and, for some statements, a program
+tested on concrete inputs. These are not interchangeable. Here is a
+reading route through the checked revision.
+
+\subx{A small audit for the examples}
+After building the Lake project, run the following check with
+\nm{lake env lean Examples.lean}. Save the block below as that file first.
+It checks the inputs and costs of Figures 4 and 5. The fields
+of the conflict record specify atom, side, two row indices, two offsets
+and the respective endpoint values.
+{\small\begin{verbatim}
+import Nullivance
+open Nullivance.Recognition.JointMeasurements
+#guard run #[2,1,50,10,0,40,0,70,100,80,100] ==
+  (.feasible [(40,70),(0,100)],38)
+#guard run #[2,1,50,10,0,60,0,35,100,80,100] ==
+  (.conflict (Clash.mk 0 0 1 0 5 7 60 35),42)
+open Nullivance.Recognition.ArchiveHistory
+example : compareRows [#[40,0,60,100],#[30,0,80,100]]
+    [#[40,0,60,100],#[35,0,80,100]] =
+  (some (1,.byte (ByteGap.mk 0 (some 30) (some 35))),8) := by decide
+\end{verbatim}}
+
+\subx{A guide to the earlier collection}
+The three public reports in [1] are complementary. Part I gives the
+recognition programme and its cost models through the period-bound result.
+Part II develops the propositional argument. Part III describes finite
+grounding, failed replay conjectures and the repaired calculus. The
+present article retains the fixed-cut result of versions 1 and 2 and
+explains how those foundations constrain its use. It is a synthesis,
+not a reproduction of every proof.
+
+\subx{Reading a verification receipt}
+A receipt binds a run to inputs and command logs. A dependency report
+identifies the axioms used by the named declaration. Neither certifies
+the wording of a paper. In particular, the two native-aware audits
+\nm{AxiomBoundaryValidation} and \nm{LibraryTrustValidation} are explicitly
+distinguished from ordinary checks. The historical editorial check for
+DR0149-r3 expects that collection's citation metadata. It is distinct
+from the current Lean gate. Reproduce each against its own version.
+
+{\small\textbf{Version record.} v1 presented the extension; v2 added public
+source links; v3 expands the foundations, examples, figures and research
+index. The checked Lean revision is unchanged.}
+
+\newpage
+\secx{9 \quad What is, and is not, being claimed}
+\subx{Method of comparison}
+The original review used six topical alphaXiv searches and selected
+primary sources, including [7, Eq.~(4.4)]. We compared mathematical
+hypotheses and conclusions, not only titles. This targeted comparison
+does not establish priority or constitute independent replication.
+
+\subx{Prior work against the main claims}
+\textbf{Semantics.} FOUR, swap negation and information meet are inherited
+[2,3]. The term argument behind threshold projection is elementary [4].
+The two-dimensional calculi of [5,6] have richer operations or families of
+consequence relations. They preclude broad priority claims for reasoning on
+the square. Their results cannot simply be imported into our smaller syntax
+as a theorem about lossless boxes. The free quantifiers of [14] likewise
+answer a different question. Kato [15] gives another machine-checked use
+of FOUR in Lean 4, for graph-based conflict resolution. Greco et al.\
+[16] prove cut elimination and conservativity for a bilattice display
+calculus with conflation. These are stronger proof-theoretic guarantees
+in that calculus; we do not claim them for our replay relation.
+
+\textbf{Information.} No priority is claimed for determination by observations
+or verification from finite data [8,9]. The two-endpoint result is a
+specialization of established order structure, with a syntax-specific
+separation proof. For repeated bounds the two-row certificate follows from
+coordinate extrema. Existing provenance frameworks handle substantially
+richer queries [11,12]; asynchronous snapshots address distributed systems
+[13]. The local procedure does not subsume them.
+
+\textbf{What remains to evaluate.} The checkable contribution is the chain
+from a quantified statement over all formulas of a fixed vocabulary to
+returned input occurrences or a signed separator, together with a distinct
+verified intersection and restart contract. We did not establish that this
+combination is historically first. In particular we make no priority claim
+for the finite enumeration below, nor for comparing byte strings. A useful
+next test would decide endpoint-pattern realization on a correlated domain
+given by explicit constraints, without assuming an enumerated table.
+
+\subx{Conclusion}
+The unit of comparison is the question being preserved. Two threshold
+patterns can suffice for an entire family of signed queries, while the
+same box can fail at a different cut. An intersection with source rows
+can suffice for the next update while concealing a past observation.
+A certificate should therefore name its input model, its question and
+the evidence a reader can check.
+
+\subx{Authorship and tool use}
+Trinh Tung Lam directed the project and selected its research questions.
+OpenAI assistance through Codex was substantial in the underlying proof
+development. For this extension and revision, AI performed the literature retrieval,
+comparison, finite enumeration, manuscript drafting and figure preparation. The search used
+alphaXiv and primary sources. Lean checked specified formal declarations,
+not this prose, the literature assessment or the independent Python program.
+This preprint does not imply peer review or institutional endorsement.
+
+\newpage
+\secx{Appendix A \quad An independent finite check}
+For two atoms encode a threshold state by four bits. Each Boolean function
+is represented by the mask of states on which it is true. Closing the four
+coordinate projections under intersection and union enumerates exactly the
+truth functions of the literal min/max language. Each is expressible, and
+swap permits access to both channels. The falsity functions range over
+the same family. Thus all four signs are tested by checking universal one
+and universal zero for every mask. This procedure does not implement
+the endpoint criterion as its oracle.
+
+{\small\begin{verbatim}
+# Exhaustive independent check on two atoms; Python 3, no dependencies.
+V = range(16)
+def mask(xs):
+    return sum(1 << x for x in xs)
+F = {mask(x for x in V if x >> i & 1) for i in range(4)}
+while True:
+    G = F | {a & b for a in F for b in F} | {a | b for a in F for b in F}
+    if G == F: break
+    F = G
+def signature(s):
+    return tuple((s & f == s, s & f == 0) for f in sorted(F))
+seen = {}
+exact = 0
+for s in range(1, 1 << 16):
+    lo, hi = 15, 0
+    for x in V:
+        if s >> x & 1:
+            lo &= x
+            hi |= x
+    if (lo, hi) not in seen:
+        box = mask(x for x in V if x & lo == lo and x | hi == hi)
+        seen[lo, hi] = signature(box)
+    same = signature(s) == seen[lo, hi]
+    assert same == bool(s >> lo & s >> hi & 1)
+    exact += same
+print(len(F), len(seen), exact, 65535 - exact)
+\end{verbatim}}
+\textbf{Result (Python 3, assertions enabled):} \nm{166 81 17040 48495}.
+We obtain 166 nonconstant monotone functions. The 65,535 nonempty
+sets have 81 distinct hulls. Exactly 17,040 sets agree with their own hull and 48,495 do not. No
+mismatch was found with the two-pattern prediction. The denominators count
+sets, not experimental samples, and give no estimate of real-world frequency.
+
+An independent count checks the success total. For a hull with $k>0$
+varying bits, both extrema are mandatory and any subset of its $2^k-2$
+other vectors may be present. With 16 singleton hulls this yields
+\[
+     16+\sum_{k=1}^4 \binom{4}{k}2^{4-k}\,2^{2^k-2}=17{,}040.
+\]
+This finite calculation neither proves the general theorem nor exercises
+the Lean file parsers. For the latter, the DR-0197 run separately reports
+ten real-file comparisons, including an empty extra row and different row
+boundaries with the same concatenated bytes.
+
+\newpage
+\secx{References and version record}
+{\small
+\newcommand{\refx}[2]{\par\noindent\hangindent=2.1em\hangafter=1\makebox[2.1em][l]{\textbf{[#1]}}#2\par}
+\refx{1}{T. T. Lam. \emph{Nullivance Logic: Foundations, Quantified Reasoning, and Certified Recognition}. Research collection DR0149-r3, 2026. \href{https://doi.org/10.5281/zenodo.24058589}{doi:10.5281/zenodo.24058589}.}
+\refx{2}{N. D. Belnap, Jr. A useful four-valued logic. \emph{Modern Uses of Multiple-Valued Logic}, 1977, pp. 5--37. \href{https://doi.org/10.1007/978-94-010-1161-7_2}{doi:10.1007/978-94-010-1161-7\_2}.}
+\refx{3}{U. Rivieccio. An algebraic study of bilattice-based logics. \ar{1010.2552}.}
+\refx{4}{M. Couceiro and J.-L. Marichal. Polynomial functions over bounded distributive lattices. \ar{0901.4888}.}
+\refx{5}{M. B\'ilkov\'a, S. Frittella and D. Kozhemiachenko. Constraint tableaux for two-dimensional fuzzy logics. \ar{2105.07217}.}
+\refx{6}{S. Frittella and D. Kozhemiachenko. Filter-induced entailment relations in paraconsistent G\"odel logics. \ar{2405.18262}.}
+\refx{7}{A. Balan, A. Kurz and J. Velebil. Positive fragments of coalgebraic logics. \emph{Logical Methods in Computer Science} 11(3:18), 2015. \href{https://lmcs.episciences.org/1594/pdf\#page=20}{Published text, p.~20}, \ar{1402.5922}.}
+\refx{8}{A. Baltag and J. van Benthem. Knowability as continuity: a topological account of informational dependence. \ar{2401.06962}.}
+\refx{9}{K. Genin and K. T. Kelly. The topology of statistical verifiability. TARK 2017, pp. 236--250. \ar{1707.09378}.}
+\refx{10}{I. B\'ar\'any, F. Fodor, A. Mart\'inez-P\'erez, L. Montejano, D. Oliveros and A. P\'or. A fractional Helly theorem for boxes. \ar{1410.0467}.}
+\refx{11}{J. Cheney, A. Ahmed and U. A. Acar. Provenance as dependency analysis. \ar{0708.2173}.}
+\refx{12}{Y. Amsterdamer, D. Deutch and V. Tannen. Provenance for aggregate queries. \ar{1101.1110}.}
+\refx{13}{P. Carbone, G. F\'ora, S. Ewen, S. Haridi and K. Tzoumas. Lightweight asynchronous snapshots for distributed dataflows. \ar{1506.08603}.}
+\refx{14}{L. B\v{e}hounek, M. Da\v{n}kov\'a and A. Dvo\v{r}\'ak. Free quantification in four-valued and fuzzy bilattice-valued logics. \ar{2306.13079}.}
+\refx{15}{Y. Kato. A four-valued graph model for conflict resolution: core framework and a machine-checked formalization in Lean 4. \ar{2609.11174}.}
+\refx{16}{G. Greco, F. Liang, A. Palmigiano and U. Rivieccio. Bilattice logic properly displayed. \ar{1709.02167}.}
+}
+\subx{Reproduction identifiers}
+Public project: \url{https://github.com/lamtung0487-droid/nullivance-logic}\\
+Original verification: 7 December 2026. Receipt SHA-256:\\
+{\footnotesize\ttfamily e72ea0f8ff3baf6d8e54d217afaa184e5cfcef42c5e65119f1ca03d23157981f}\\
+Use Python 3.11+, Git and elan. From the extracted DR-0197 root run:
+\begin{verbatim}
+python -B scripts/Test-LeanResearchGate.py
+python -B scripts/Verify-LeanResearch.py --jobs 5
+python -B scripts/Test-ArchiveHistory.py
+\end{verbatim}
+
+\newpage
+\secx{Appendix B \quad Reproduce the formal checks}
+\subx{1 \quad Select the correct artifact}
+Download the \href{https://github.com/lamtung0487-droid/nullivance-logic/archive/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c.zip}{DR-0197 source ZIP}
+or use the following commands. The directory named \nm{Nullivance}
+contains the Lake project; the Python gate is invoked one level above it.
+Keep the checked-in manifest and toolchain unchanged.
+{\small\begin{verbatim}
+git clone https://github.com/lamtung0487-droid/nullivance-logic
+cd nullivance-logic
+git checkout --detach 0fc2734159f0e3219fc9e3179788e9a2ab45ea1c
+cd Nullivance
+lake exe cache get
+lake build
+lake env lean ResearchValidation.lean
+lake env lean RecognitionValidation.lean
+lake env lean ThresholdPatternValidation.lean
+lake env lean ArchiveHistoryValidation.lean
+cd ..
+\end{verbatim}}
+The cache fetch is optional; it requires network access. The focused commands
+are a quick route to the main claims, not the complete suite. For the full
+run use the three commands on the references page. A successful gate writes a fresh
+receipt under \nm{output/lean-research/}. Only the source inputs should be
+expected to hash identically across environments. Timestamps, build messages
+and log digests can differ.
+
+\subx{2 \quad Inspect the witnesses}
+The \href{https://github.com/lamtung0487-droid/nullivance-logic/blob/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c/Nullivance/ThresholdPatternValidation.lean}{threshold audit}
+exercises both witness and separator behavior. The
+\href{https://github.com/lamtung0487-droid/nullivance-logic/blob/0fc2734159f0e3219fc9e3179788e9a2ab45ea1c/Nullivance/ArchiveHistoryValidation.lean}{history audit}
+distinguishes absent rows and bytes. On two four-byte matching packets
+followed by a change from 60 to 50 in the next packet's first byte,
+the file test should report row 2, offset 0 and comparison cost 14.
+For the independent Boolean check, run \nm{python check_patterns.py}
+in the \href{https://github.com/lamtung0487-droid/nullivance-logic/tree/5d5b735b8ad399bb55355f356af332278e081cbf/publications/DR0197-v2}{publication folder};
+the expected output is \nm{166 81 17040 48495}.
+
+\subx{3 \quad Cite the correct version}
+Cite the \href{https://www.alphaxiv.org/abs/2612.nullivance-logic-threshold-certificates}{alphaXiv preprint}
+and the checked source commit for this extension. Cite the
+\href{https://zenodo.org/records/24058589}{public Zenodo record} for the
+earlier foundations. A rerun establishes the stated checks for a checkout;
+it does not by itself establish physical validity or research priority.
+
+\newpage
+\secx{Appendix C.1 \quad Logic and observability}
+Read 0001--0006 for the core; 0007--0026 for quantifiers and search. The recognition problem starts at 0027. Records 0036--0040 distinguish inconsistency from finite resolution.
+
+{\small Each line links to the corresponding design record. Numbers denote records, not theorems.}
+
+{\fontsize{9.6}{11.2}\selectfont\setlength{\parskip}{0pt}
+\noindent\pathref{docs/decisions/DR-0001-propositional-language.md}{\makebox[37pt][l]{\sffamily\bfseries 0001}Propositional language}\par
+\noindent\pathref{docs/decisions/DR-0002-two-channel-semantics.md}{\makebox[37pt][l]{\sffamily\bfseries 0002}Two channel semantics}\par
+\noindent\pathref{docs/decisions/DR-0003-threshold-signs-consequence.md}{\makebox[37pt][l]{\sffamily\bfseries 0003}Threshold signs consequence}\par
+\noindent\pathref{docs/decisions/DR-0004-lean-encoding.md}{\makebox[37pt][l]{\sffamily\bfseries 0004}Lean encoding}\par
+\noindent\pathref{docs/decisions/DR-0005-tableau-canonical.md}{\makebox[37pt][l]{\sffamily\bfseries 0005}Tableau canonical}\par
+\noindent\pathref{docs/decisions/DR-0006-generative-tier.md}{\makebox[37pt][l]{\sffamily\bfseries 0006}Generative tier}\par
+\noindent\pathref{docs/decisions/DR-0007-finite-domain-quantified-npl.md}{\makebox[37pt][l]{\sffamily\bfseries 0007}Finite domain quantified NPL}\par
+\noindent\pathref{docs/decisions/DR-0008-finite-domain-quantified-tableau.md}{\makebox[37pt][l]{\sffamily\bfseries 0008}Finite domain quantified tableau}\par
+\noindent\pathref{docs/decisions/DR-0009-finite-domain-equality-closure-repair.md}{\makebox[37pt][l]{\sffamily\bfseries 0009}Finite domain equality closure repair}\par
+\noindent\pathref{docs/decisions/DR-0010-finite-grounding-bridge.md}{\makebox[37pt][l]{\sffamily\bfseries 0010}Finite grounding bridge}\par
+\noindent\pathref{docs/decisions/DR-0011-extensional-closure-kernel.md}{\makebox[37pt][l]{\sffamily\bfseries 0011}Extensional closure kernel}\par
+\noindent\pathref{docs/decisions/DR-0012-constrained-grounding-completeness.md}{\makebox[37pt][l]{\sffamily\bfseries 0012}Constrained grounding completeness}\par
+\noindent\pathref{docs/decisions/DR-0013-core-tableau-and-replay-trace.md}{\makebox[37pt][l]{\sffamily\bfseries 0013}Core tableau and replay trace}\par
+\noindent\pathref{docs/decisions/DR-0014-fixed-signature-layer.md}{\makebox[37pt][l]{\sffamily\bfseries 0014}Fixed signature layer}\par
+\noindent\pathref{docs/decisions/DR-0015-definition-status-semantics.md}{\makebox[37pt][l]{\sffamily\bfseries 0015}Definition status semantics}\par
+\noindent\pathref{docs/decisions/DR-0016-continuous-encoding-equivalence.md}{\makebox[37pt][l]{\sffamily\bfseries 0016}Continuous encoding equivalence}\par
+\noindent\pathref{docs/decisions/DR-0017-operational-reference-search.md}{\makebox[37pt][l]{\sffamily\bfseries 0017}Operational reference search}\par
+\noindent\pathref{docs/decisions/DR-0018-progress-scheduler-independence.md}{\makebox[37pt][l]{\sffamily\bfseries 0018}Progress scheduler independence}\par
+\noindent\pathref{docs/decisions/DR-0019-replay-certificate-refutation.md}{\makebox[37pt][l]{\sffamily\bfseries 0019}Replay certificate refutation}\par
+\noindent\pathref{docs/decisions/DR-0020-membership-replay-certificate.md}{\makebox[37pt][l]{\sffamily\bfseries 0020}Membership replay certificate}\par
+\noindent\pathref{docs/decisions/DR-0021-arbitrary-domain-quantified-foundation.md}{\makebox[37pt][l]{\sffamily\bfseries 0021}Arbitrary domain quantified foundation}\par
+\noindent\pathref{docs/decisions/DR-0022-collision-and-finite-domain-certificates.md}{\makebox[37pt][l]{\sffamily\bfseries 0022}Collision and finite domain certificates}\par
+\noindent\pathref{docs/decisions/DR-0023-open-equality-capacity.md}{\makebox[37pt][l]{\sffamily\bfseries 0023}Open equality capacity}\par
+\noindent\pathref{docs/decisions/DR-0024-executable-free-assignment-encoding.md}{\makebox[37pt][l]{\sffamily\bfseries 0024}Executable free assignment encoding}\par
+\noindent\pathref{docs/decisions/DR-0025-compact-open-orbit-initialization.md}{\makebox[37pt][l]{\sffamily\bfseries 0025}Compact open orbit initialization}\par
+\noindent\pathref{docs/decisions/DR-0026-exact-finite-open-equality.md}{\makebox[37pt][l]{\sffamily\bfseries 0026}Exact finite open equality}\par
+\noindent\pathref{docs/decisions/DR-0027-recognition-observability-boundary.md}{\makebox[37pt][l]{\sffamily\bfseries 0027}Recognition observability boundary}\par
+\noindent\pathref{docs/decisions/DR-0028-scalar-active-probes.md}{\makebox[37pt][l]{\sffamily\bfseries 0028}Scalar active probes}\par
+\noindent\pathref{docs/decisions/DR-0029-bounded-noise-recognition.md}{\makebox[37pt][l]{\sffamily\bfseries 0029}Bounded noise recognition}\par
+\noindent\pathref{docs/decisions/DR-0030-sound-abstaining-probe-classifier.md}{\makebox[37pt][l]{\sffamily\bfseries 0030}Sound abstaining probe classifier}\par
+\noindent\pathref{docs/decisions/DR-0031-exact-feasibility-and-classifier-completeness.md}{\makebox[37pt][l]{\sffamily\bfseries 0031}Exact feasibility and classifier completeness}\par
+\noindent\pathref{docs/decisions/DR-0032-executable-rational-recognition-witnesses.md}{\makebox[37pt][l]{\sffamily\bfseries 0032}Executable rational recognition witnesses}\par
+\noindent\pathref{docs/decisions/DR-0033-exact-same-state-observation-histories.md}{\makebox[37pt][l]{\sffamily\bfseries 0033}Exact same state observation histories}\par
+\noindent\pathref{docs/decisions/DR-0034-complete-affirmation-for-observation-histories.md}{\makebox[37pt][l]{\sffamily\bfseries 0034}Complete affirmation for observation histories}\par
+\noindent\pathref{docs/decisions/DR-0035-complete-history-classification-and-witnesses.md}{\makebox[37pt][l]{\sffamily\bfseries 0035}Complete history classification and witnesses}\par
+\noindent\pathref{docs/decisions/DR-0036-infinite-history-finite-prefix-obstruction.md}{\makebox[37pt][l]{\sffamily\bfseries 0036}Infinite history finite prefix obstruction}\par
+\noindent\pathref{docs/decisions/DR-0037-compactness-and-two-observation-conflicts.md}{\makebox[37pt][l]{\sffamily\bfseries 0037}Compactness and two observation conflicts}\par
+\noindent\pathref{docs/decisions/DR-0038-executable-small-conflict-certificates.md}{\makebox[37pt][l]{\sffamily\bfseries 0038}Executable small conflict certificates}\par
+\noindent\pathref{docs/decisions/DR-0039-sourced-linear-history-summaries.md}{\makebox[37pt][l]{\sffamily\bfseries 0039}Sourced linear history summaries}\par
+\noindent\pathref{docs/decisions/DR-0040-finite-recognition-stopping-criteria.md}{\makebox[37pt][l]{\sffamily\bfseries 0040}Finite recognition stopping criteria}\par
+\noindent\pathref{docs/decisions/DR-0041-verdict-persistence.md}{\makebox[37pt][l]{\sffamily\bfseries 0041}Verdict persistence}\par
+\noindent\pathref{docs/decisions/DR-0042-bounded-certificate-search.md}{\makebox[37pt][l]{\sffamily\bfseries 0042}Bounded certificate search}\par
+\noindent\pathref{docs/decisions/DR-0043-earliest-certificate-and-test-count.md}{\makebox[37pt][l]{\sffamily\bfseries 0043}Earliest certificate and test count}\par
+\noindent\pathref{docs/decisions/DR-0044-incremental-resumable-certificate-search.md}{\makebox[37pt][l]{\sffamily\bfseries 0044}Incremental resumable certificate search}\par
+\noindent\pathref{docs/decisions/DR-0045-exact-finite-refutation-and-small-certificates.md}{\makebox[37pt][l]{\sffamily\bfseries 0045}Exact finite refutation and small certificates}\par
+\noindent\pathref{docs/decisions/DR-0046-endpoint-classifier-and-comparison-budget.md}{\makebox[37pt][l]{\sffamily\bfseries 0046}Endpoint classifier and comparison budget}\par
+\noindent\pathref{docs/decisions/DR-0047-indexed-refutation-certificates.md}{\makebox[37pt][l]{\sffamily\bfseries 0047}Indexed refutation certificates}\par
+\noindent\pathref{docs/decisions/DR-0048-cursor-refutation-export.md}{\makebox[37pt][l]{\sffamily\bfseries 0048}Cursor refutation export}\par
+\noindent\pathref{docs/decisions/DR-0049-export-comparison-budget.md}{\makebox[37pt][l]{\sffamily\bfseries 0049}Export comparison budget}\par
+}
+\newpage
+\secx{Appendix C.2 \quad Witnesses and trusted state}
+The first group checks which original records support an answer. From 0072 the question shifts to safe continuation; 0082 returns to knowledge and the information content of threshold probes.
+
+{\small Each line links to the corresponding design record. Numbers denote records, not theorems.}
+
+{\fontsize{9.6}{11.2}\selectfont\setlength{\parskip}{0pt}
+\noindent\pathref{docs/decisions/DR-0050-authenticated-index-deduplication.md}{\makebox[37pt][l]{\sffamily\bfseries 0050}Authenticated index deduplication}\par
+\noindent\pathref{docs/decisions/DR-0051-positive-margin-stopping.md}{\makebox[37pt][l]{\sffamily\bfseries 0051}Positive margin stopping}\par
+\noindent\pathref{docs/decisions/DR-0052-reciprocal-error-budget.md}{\makebox[37pt][l]{\sffamily\bfseries 0052}Reciprocal error budget}\par
+\noindent\pathref{docs/decisions/DR-0053-affirmation-stopping-budget.md}{\makebox[37pt][l]{\sffamily\bfseries 0053}Affirmation stopping budget}\par
+\noindent\pathref{docs/decisions/DR-0054-sourced-affirmation.md}{\makebox[37pt][l]{\sffamily\bfseries 0054}Sourced affirmation}\par
+\noindent\pathref{docs/decisions/DR-0055-cursor-affirmation.md}{\makebox[37pt][l]{\sffamily\bfseries 0055}Cursor affirmation}\par
+\noindent\pathref{docs/decisions/DR-0056-affirmative-export-cost.md}{\makebox[37pt][l]{\sffamily\bfseries 0056}Affirmative export cost}\par
+\noindent\pathref{docs/decisions/DR-0057-cached-affirmative-guard.md}{\makebox[37pt][l]{\sffamily\bfseries 0057}Cached affirmative guard}\par
+\noindent\pathref{docs/decisions/DR-0058-indexed-affirmative-export.md}{\makebox[37pt][l]{\sffamily\bfseries 0058}Indexed affirmative export}\par
+\noindent\pathref{docs/decisions/DR-0059-authenticated-box-interface.md}{\makebox[37pt][l]{\sffamily\bfseries 0059}Authenticated box interface}\par
+\noindent\pathref{docs/decisions/DR-0060-checked-cursor-continuation.md}{\makebox[37pt][l]{\sffamily\bfseries 0060}Checked cursor continuation}\par
+\noindent\pathref{docs/decisions/DR-0061-checked-affirmative-certificates.md}{\makebox[37pt][l]{\sffamily\bfseries 0061}Checked affirmative certificates}\par
+\noindent\pathref{docs/decisions/DR-0062-checked-refutation-certificates.md}{\makebox[37pt][l]{\sffamily\bfseries 0062}Checked refutation certificates}\par
+\noindent\pathref{docs/decisions/DR-0063-joint-certificate-outcomes.md}{\makebox[37pt][l]{\sffamily\bfseries 0063}Joint certificate outcomes}\par
+\noindent\pathref{docs/decisions/DR-0064-validation-search-cost.md}{\makebox[37pt][l]{\sffamily\bfseries 0064}Validation search cost}\par
+\noindent\pathref{docs/decisions/DR-0065-counted-joint-pipeline.md}{\makebox[37pt][l]{\sffamily\bfseries 0065}Counted joint pipeline}\par
+\noindent\pathref{docs/decisions/DR-0066-shared-export-consistency.md}{\makebox[37pt][l]{\sffamily\bfseries 0066}Shared export consistency}\par
+\noindent\pathref{docs/decisions/DR-0067-cursor-field-comparison-budget.md}{\makebox[37pt][l]{\sffamily\bfseries 0067}Cursor field comparison budget}\par
+\noindent\pathref{docs/decisions/DR-0068-field-counted-joint-pipeline.md}{\makebox[37pt][l]{\sffamily\bfseries 0068}Field counted joint pipeline}\par
+\noindent\pathref{docs/decisions/DR-0069-short-circuit-source-equality.md}{\makebox[37pt][l]{\sffamily\bfseries 0069}Short circuit source equality}\par
+\noindent\pathref{docs/decisions/DR-0070-short-circuit-joint-refinement.md}{\makebox[37pt][l]{\sffamily\bfseries 0070}Short circuit joint refinement}\par
+\noindent\pathref{docs/decisions/DR-0071-accepted-path-no-short-savings.md}{\makebox[37pt][l]{\sffamily\bfseries 0071}Accepted path no short savings}\par
+\noindent\pathref{docs/decisions/DR-0072-finite-digest-authentication-limit.md}{\makebox[37pt][l]{\sffamily\bfseries 0072}Finite digest authentication limit}\par
+\noindent\pathref{docs/decisions/DR-0073-feasible-history-digest-limit.md}{\makebox[37pt][l]{\sffamily\bfseries 0073}Feasible history digest limit}\par
+\noindent\pathref{docs/decisions/DR-0074-proof-carrying-in-process-resume.md}{\makebox[37pt][l]{\sffamily\bfseries 0074}Proof carrying in process resume}\par
+\noindent\pathref{docs/decisions/DR-0075-checked-trusted-import-boundary.md}{\makebox[37pt][l]{\sffamily\bfseries 0075}Checked trusted import boundary}\par
+\noindent\pathref{docs/decisions/DR-0076-trusted-session-lifecycle.md}{\makebox[37pt][l]{\sffamily\bfseries 0076}Trusted session lifecycle}\par
+\noindent\pathref{docs/decisions/DR-0077-imported-trusted-session.md}{\makebox[37pt][l]{\sffamily\bfseries 0077}Imported trusted session}\par
+\noindent\pathref{docs/decisions/DR-0078-active-checkpoint-boundary.md}{\makebox[37pt][l]{\sffamily\bfseries 0078}Active checkpoint boundary}\par
+\noindent\pathref{docs/decisions/DR-0079-canonical-checkpoint-byte-codec.md}{\makebox[37pt][l]{\sffamily\bfseries 0079}Canonical checkpoint byte codec}\par
+\noindent\pathref{docs/decisions/DR-0080-versioned-checkpoint-envelope.md}{\makebox[37pt][l]{\sffamily\bfseries 0080}Versioned checkpoint envelope}\par
+\noindent\pathref{docs/decisions/DR-0081-checkpoint-first-stage-cost.md}{\makebox[37pt][l]{\sffamily\bfseries 0081}Checkpoint first stage cost}\par
+\noindent\pathref{docs/decisions/DR-0082-history-knowledge-bridge.md}{\makebox[37pt][l]{\sffamily\bfseries 0082}History knowledge bridge}\par
+\noindent\pathref{docs/decisions/DR-0083-evidence-knowledge-boundary.md}{\makebox[37pt][l]{\sffamily\bfseries 0083}Evidence knowledge boundary}\par
+\noindent\pathref{docs/decisions/DR-0084-init-only-four-evidence-limit.md}{\makebox[37pt][l]{\sffamily\bfseries 0084}Init only four evidence limit}\par
+\noindent\pathref{docs/decisions/DR-0085-partial-active-probe-limit.md}{\makebox[37pt][l]{\sffamily\bfseries 0085}Partial active probe limit}\par
+\noindent\pathref{docs/decisions/DR-0086-finite-positive-threshold-limit.md}{\makebox[37pt][l]{\sffamily\bfseries 0086}Finite positive threshold limit}\par
+\noindent\pathref{docs/decisions/DR-0087-infinite-threshold-zero-recognition.md}{\makebox[37pt][l]{\sffamily\bfseries 0087}Infinite threshold zero recognition}\par
+\noindent\pathref{docs/decisions/DR-0088-countable-threshold-quasivance.md}{\makebox[37pt][l]{\sffamily\bfseries 0088}Countable threshold quasivance}\par
+\noindent\pathref{docs/decisions/DR-0089-finite-threshold-margin-recognition.md}{\makebox[37pt][l]{\sffamily\bfseries 0089}Finite threshold margin recognition}\par
+\noindent\pathref{docs/decisions/DR-0090-one-sided-finite-intensity-certificates.md}{\makebox[37pt][l]{\sffamily\bfseries 0090}One sided finite intensity certificates}\par
+\noindent\pathref{docs/decisions/DR-0091-finite-structure-nonneutral-witnesses.md}{\makebox[37pt][l]{\sffamily\bfseries 0091}Finite structure nonneutral witnesses}\par
+\noindent\pathref{docs/decisions/DR-0092-no-finite-countable-prefix-affirmation.md}{\makebox[37pt][l]{\sffamily\bfseries 0092}No finite countable prefix affirmation}\par
+\noindent\pathref{docs/decisions/DR-0093-neutral-boundary-finite-prefix-limit.md}{\makebox[37pt][l]{\sffamily\bfseries 0093}Neutral boundary finite prefix limit}\par
+\noindent\pathref{docs/decisions/DR-0094-zero-intensity-finite-prefix-fibers.md}{\makebox[37pt][l]{\sffamily\bfseries 0094}Zero intensity finite prefix fibers}\par
+\noindent\pathref{docs/decisions/DR-0095-exact-finite-prefix-refutation.md}{\makebox[37pt][l]{\sffamily\bfseries 0095}Exact finite prefix refutation}\par
+\noindent\pathref{docs/decisions/DR-0096-half-threshold-zero-prefix.md}{\makebox[37pt][l]{\sffamily\bfseries 0096}Half threshold zero prefix}\par
+\noindent\pathref{docs/decisions/DR-0097-exact-full-finite-prefix-refutation.md}{\makebox[37pt][l]{\sffamily\bfseries 0097}Exact full finite prefix refutation}\par
+\noindent\pathref{docs/decisions/DR-0098-finite-prefix-intensity-compression.md}{\makebox[37pt][l]{\sffamily\bfseries 0098}Finite prefix intensity compression}\par
+}
+\newpage
+\secx{Appendix C.3 \quad Threshold streams and stopping}
+A cached endpoint must agree with the observations from which it was derived. The later records ask when a finite prefix settles a boundary question and what a generator certificate adds.
+
+{\small Each line links to the corresponding design record. Numbers denote records, not theorems.}
+
+{\fontsize{9.6}{11.2}\selectfont\setlength{\parskip}{0pt}
+\noindent\pathref{docs/decisions/DR-0099-single-threshold-prefix-refutation.md}{\makebox[37pt][l]{\sffamily\bfseries 0099}Single threshold prefix refutation}\par
+\noindent\pathref{docs/decisions/DR-0100-supplied-prefix-list-cost.md}{\makebox[37pt][l]{\sffamily\bfseries 0100}Supplied prefix list cost}\par
+\noindent\pathref{docs/decisions/DR-0101-incremental-threshold-endpoint.md}{\makebox[37pt][l]{\sffamily\bfseries 0101}Incremental threshold endpoint}\par
+\noindent\pathref{docs/decisions/DR-0102-threshold-cache-validation.md}{\makebox[37pt][l]{\sffamily\bfseries 0102}Threshold cache validation}\par
+\noindent\pathref{docs/decisions/DR-0103-proof-carrying-threshold-import.md}{\makebox[37pt][l]{\sffamily\bfseries 0103}Proof carrying threshold import}\par
+\noindent\pathref{docs/decisions/DR-0104-checked-online-trace-cost.md}{\makebox[37pt][l]{\sffamily\bfseries 0104}Checked online trace cost}\par
+\noindent\pathref{docs/decisions/DR-0105-threshold-first-hit-stopping.md}{\makebox[37pt][l]{\sffamily\bfseries 0105}Threshold first hit stopping}\par
+\noindent\pathref{docs/decisions/DR-0106-checked-stop-resume-pipeline.md}{\makebox[37pt][l]{\sffamily\bfseries 0106}Checked stop resume pipeline}\par
+\noindent\pathref{docs/decisions/DR-0107-retained-consumption-chunk-cost.md}{\makebox[37pt][l]{\sffamily\bfseries 0107}Retained consumption chunk cost}\par
+\noindent\pathref{docs/decisions/DR-0108-checked-import-chunk-composition.md}{\makebox[37pt][l]{\sffamily\bfseries 0108}Checked import chunk composition}\par
+\noindent\pathref{docs/decisions/DR-0109-stopping-checkpoint-validation.md}{\makebox[37pt][l]{\sffamily\bfseries 0109}Stopping checkpoint validation}\par
+\noindent\pathref{docs/decisions/DR-0110-certified-checkpoint-continuation.md}{\makebox[37pt][l]{\sffamily\bfseries 0110}Certified checkpoint continuation}\par
+\noindent\pathref{docs/decisions/DR-0111-finite-session-cost-ledger.md}{\makebox[37pt][l]{\sffamily\bfseries 0111}Finite session cost ledger}\par
+\noindent\pathref{docs/decisions/DR-0112-ordered-delivery-eventual-refutation.md}{\makebox[37pt][l]{\sffamily\bfseries 0112}Ordered delivery eventual refutation}\par
+\noindent\pathref{docs/decisions/DR-0113-rational-margin-delivery-budget.md}{\makebox[37pt][l]{\sffamily\bfseries 0113}Rational margin delivery budget}\par
+\noindent\pathref{docs/decisions/DR-0114-error-history-threshold-certificates.md}{\makebox[37pt][l]{\sffamily\bfseries 0114}Error history threshold certificates}\par
+\noindent\pathref{docs/decisions/DR-0115-partial-threshold-certificate-search.md}{\makebox[37pt][l]{\sffamily\bfseries 0115}Partial threshold certificate search}\par
+\noindent\pathref{docs/decisions/DR-0116-lazy-threshold-refinement-replay.md}{\makebox[37pt][l]{\sffamily\bfseries 0116}Lazy threshold refinement replay}\par
+\noindent\pathref{docs/decisions/DR-0117-shared-summary-threshold-comparisons.md}{\makebox[37pt][l]{\sffamily\bfseries 0117}Shared summary threshold comparisons}\par
+\noindent\pathref{docs/decisions/DR-0118-length-carrying-summary-sessions.md}{\makebox[37pt][l]{\sffamily\bfseries 0118}Length carrying summary sessions}\par
+\noindent\pathref{docs/decisions/DR-0119-selective-threshold-certificate-refresh.md}{\makebox[37pt][l]{\sffamily\bfseries 0119}Selective threshold certificate refresh}\par
+\noindent\pathref{docs/decisions/DR-0120-selective-cache-lifecycle-sessions.md}{\makebox[37pt][l]{\sffamily\bfseries 0120}Selective cache lifecycle sessions}\par
+\noindent\pathref{docs/decisions/DR-0121-selective-cache-checked-import.md}{\makebox[37pt][l]{\sffamily\bfseries 0121}Selective cache checked import}\par
+\noindent\pathref{docs/decisions/DR-0122-selective-progress-and-stabilization.md}{\makebox[37pt][l]{\sffamily\bfseries 0122}Selective progress and stabilization}\par
+\noindent\pathref{docs/decisions/DR-0123-error-resolution-deadlines.md}{\makebox[37pt][l]{\sffamily\bfseries 0123}Error resolution deadlines}\par
+\noindent\pathref{docs/decisions/DR-0124-adaptive-resolution-without-prior-margin.md}{\makebox[37pt][l]{\sffamily\bfseries 0124}Adaptive resolution without prior margin}\par
+\noindent\pathref{docs/decisions/DR-0125-incremental-resolution-search.md}{\makebox[37pt][l]{\sffamily\bfseries 0125}Incremental resolution search}\par
+\noindent\pathref{docs/decisions/DR-0126-resolution-budget-composition.md}{\makebox[37pt][l]{\sffamily\bfseries 0126}Resolution budget composition}\par
+\noindent\pathref{docs/decisions/DR-0127-whole-run-replay.md}{\makebox[37pt][l]{\sffamily\bfseries 0127}Whole run replay}\par
+\noindent\pathref{docs/decisions/DR-0128-read-on-demand-replay.md}{\makebox[37pt][l]{\sffamily\bfseries 0128}Read on demand replay}\par
+\noindent\pathref{docs/decisions/DR-0129-incomplete-replay-cost.md}{\makebox[37pt][l]{\sffamily\bfseries 0129}Incomplete replay cost}\par
+\noindent\pathref{docs/decisions/DR-0130-resume-replay-after-shortage.md}{\makebox[37pt][l]{\sffamily\bfseries 0130}Resume replay after shortage}\par
+\noindent\pathref{docs/decisions/DR-0131-typed-phase-import.md}{\makebox[37pt][l]{\sffamily\bfseries 0131}Typed phase import}\par
+\noindent\pathref{docs/decisions/DR-0132-resumable-initial-prefix.md}{\makebox[37pt][l]{\sffamily\bfseries 0132}Resumable initial prefix}\par
+\noindent\pathref{docs/decisions/DR-0133-compact-prefix-summary.md}{\makebox[37pt][l]{\sffamily\bfseries 0133}Compact prefix summary}\par
+\noindent\pathref{docs/decisions/DR-0134-exact-intensity-boundary-contact.md}{\makebox[37pt][l]{\sffamily\bfseries 0134}Exact intensity boundary contact}\par
+\noindent\pathref{docs/decisions/DR-0135-mixed-threshold-eventual-stopping.md}{\makebox[37pt][l]{\sffamily\bfseries 0135}Mixed threshold eventual stopping}\par
+\noindent\pathref{docs/decisions/DR-0136-finite-query-limit-for-eventual-contact.md}{\makebox[37pt][l]{\sffamily\bfseries 0136}Finite query limit for eventual contact}\par
+\noindent\pathref{docs/decisions/DR-0137-finite-generator-boundary-cutoff.md}{\makebox[37pt][l]{\sffamily\bfseries 0137}Finite generator boundary cutoff}\par
+\noindent\pathref{docs/decisions/DR-0138-checked-finite-generator-equivalence.md}{\makebox[37pt][l]{\sffamily\bfseries 0138}Checked finite generator equivalence}\par
+\noindent\pathref{docs/decisions/DR-0139-finite-relation-generator-certificates.md}{\makebox[37pt][l]{\sffamily\bfseries 0139}Finite relation generator certificates}\par
+\noindent\pathref{docs/decisions/DR-0140-symbolic-generator-relations.md}{\makebox[37pt][l]{\sffamily\bfseries 0140}Symbolic generator relations}\par
+\noindent\pathref{docs/decisions/DR-0141-executable-affine-residue-checker.md}{\makebox[37pt][l]{\sffamily\bfseries 0141}Executable affine residue checker}\par
+\noindent\pathref{docs/decisions/DR-0142-reachable-residue-trace-decision.md}{\makebox[37pt][l]{\sffamily\bfseries 0142}Reachable residue trace decision}\par
+\noindent\pathref{docs/decisions/DR-0143-stride-sensitive-cycle-cutoff.md}{\makebox[37pt][l]{\sffamily\bfseries 0143}Stride sensitive cycle cutoff}\par
+\noindent\pathref{docs/decisions/DR-0144-verified-cycle-setup-work.md}{\makebox[37pt][l]{\sffamily\bfseries 0144}Verified cycle setup work}\par
+\noindent\pathref{docs/decisions/DR-0145-logarithmic-euclidean-step-bound.md}{\makebox[37pt][l]{\sffamily\bfseries 0145}Logarithmic euclidean step bound}\par
+\noindent\pathref{docs/decisions/DR-0146-guarded-cycle-preparation.md}{\makebox[37pt][l]{\sffamily\bfseries 0146}Guarded cycle preparation}\par
+\noindent\pathref{docs/decisions/DR-0147-periodic-contact-and-prefix-limit.md}{\makebox[37pt][l]{\sffamily\bfseries 0147}Periodic contact and prefix limit}\par
+\noindent\pathref{docs/decisions/DR-0148-periodic-adaptive-query-limit.md}{\makebox[37pt][l]{\sffamily\bfseries 0148}Periodic adaptive query limit}\par
+\noindent\pathref{docs/decisions/DR-0149-observation-decision-with-period-bound.md}{\makebox[37pt][l]{\sffamily\bfseries 0149}Observation decision with period bound}\par
+}
+\newpage
+\secx{Appendix C.4 \quad Generators and archives}
+The first group checks finite loops and stream implementations. Records 0187--0197 return to propositional formulas, compatible sets and the loss of information in stored histories.
+
+{\small Each line links to the corresponding design record. Numbers denote records, not theorems.}
+
+{\fontsize{9.6}{11.2}\selectfont\setlength{\parskip}{0pt}
+\noindent\pathref{docs/decisions/DR-0150-checked-orbit-lasso.md}{\makebox[37pt][l]{\sffamily\bfseries 0150}Checked orbit lasso}\par
+\noindent\pathref{docs/decisions/DR-0151-bounded-orbit-lasso-discovery.md}{\makebox[37pt][l]{\sffamily\bfseries 0151}Bounded orbit lasso discovery}\par
+\noindent\pathref{docs/decisions/DR-0152-symbolic-lasso-contact-pipeline.md}{\makebox[37pt][l]{\sffamily\bfseries 0152}Symbolic lasso contact pipeline}\par
+\noindent\pathref{docs/decisions/DR-0153-stateful-observation-encoding.md}{\makebox[37pt][l]{\sffamily\bfseries 0153}Stateful observation encoding}\par
+\noindent\pathref{docs/decisions/DR-0154-replay-versus-streaming-work.md}{\makebox[37pt][l]{\sffamily\bfseries 0154}Replay versus streaming work}\par
+\noindent\pathref{docs/decisions/DR-0155-canonical-contact-payload.md}{\makebox[37pt][l]{\sffamily\bfseries 0155}Canonical contact payload}\par
+\noindent\pathref{docs/decisions/DR-0156-contact-fraction-reduction.md}{\makebox[37pt][l]{\sffamily\bfseries 0156}Contact fraction reduction}\par
+\noindent\pathref{docs/decisions/DR-0157-streaming-allowance-digits.md}{\makebox[37pt][l]{\sffamily\bfseries 0157}Streaming allowance digits}\par
+\noindent\pathref{docs/decisions/DR-0158-shared-marked-coordinate-digits.md}{\makebox[37pt][l]{\sffamily\bfseries 0158}Shared marked coordinate digits}\par
+\noindent\pathref{docs/decisions/DR-0159-low-digit-contact-test.md}{\makebox[37pt][l]{\sffamily\bfseries 0159}Low digit contact test}\par
+\noindent\pathref{docs/decisions/DR-0160-fused-early-digit-search.md}{\makebox[37pt][l]{\sffamily\bfseries 0160}Fused early digit search}\par
+\noindent\pathref{docs/decisions/DR-0161-checked-import-of-digit-rows.md}{\makebox[37pt][l]{\sffamily\bfseries 0161}Checked import of digit rows}\par
+\noindent\pathref{docs/decisions/DR-0162-cost-of-imported-digit-validation.md}{\makebox[37pt][l]{\sffamily\bfseries 0162}Cost of imported digit validation}\par
+\noindent\pathref{docs/decisions/DR-0163-incremental-reference-validation.md}{\makebox[37pt][l]{\sffamily\bfseries 0163}Incremental reference validation}\par
+\noindent\pathref{docs/decisions/DR-0164-reference-comparison-contract.md}{\makebox[37pt][l]{\sffamily\bfseries 0164}Reference comparison contract}\par
+\noindent\pathref{docs/decisions/DR-0165-fused-reference-validation.md}{\makebox[37pt][l]{\sffamily\bfseries 0165}Fused reference validation}\par
+\noindent\pathref{docs/decisions/DR-0166-chunked-reference-validation.md}{\makebox[37pt][l]{\sffamily\bfseries 0166}Chunked reference validation}\par
+\noindent\pathref{docs/decisions/DR-0167-chunk-additive-validation-cost.md}{\makebox[37pt][l]{\sffamily\bfseries 0167}Chunk additive validation cost}\par
+\noindent\pathref{docs/decisions/DR-0168-checked-checkpoint-restoration.md}{\makebox[37pt][l]{\sffamily\bfseries 0168}Checked checkpoint restoration}\par
+\noindent\pathref{docs/decisions/DR-0169-linear-row-checkpoint-parser.md}{\makebox[37pt][l]{\sffamily\bfseries 0169}Linear row checkpoint parser}\par
+\noindent\pathref{docs/decisions/DR-0170-counted-row-checkpoint-restoration.md}{\makebox[37pt][l]{\sffamily\bfseries 0170}Counted row checkpoint restoration}\par
+\noindent\pathref{docs/decisions/DR-0171-bounded-input-admission.md}{\makebox[37pt][l]{\sffamily\bfseries 0171}Bounded input admission}\par
+\noindent\pathref{docs/decisions/DR-0172-bounded-pull-reception.md}{\makebox[37pt][l]{\sffamily\bfseries 0172}Bounded pull reception}\par
+\noindent\pathref{docs/decisions/DR-0173-explicit-source-status.md}{\makebox[37pt][l]{\sffamily\bfseries 0173}Explicit source status}\par
+\noindent\pathref{docs/decisions/DR-0174-bounded-ascii-byte-wire.md}{\makebox[37pt][l]{\sffamily\bfseries 0174}Bounded ASCII byte wire}\par
+\noindent\pathref{docs/decisions/DR-0175-bounded-byte-source-restoration.md}{\makebox[37pt][l]{\sffamily\bfseries 0175}Bounded byte source restoration}\par
+\noindent\pathref{docs/decisions/DR-0176-indexed-bytearray-adapter.md}{\makebox[37pt][l]{\sffamily\bfseries 0176}Indexed ByteArray adapter}\par
+\noindent\pathref{docs/decisions/DR-0177-source-buffer-acquisition-check.md}{\makebox[37pt][l]{\sffamily\bfseries 0177}Source buffer acquisition check}\par
+\noindent\pathref{docs/decisions/DR-0178-guarded-acquisition-restoration.md}{\makebox[37pt][l]{\sffamily\bfseries 0178}Guarded acquisition restoration}\par
+\noindent\pathref{docs/decisions/DR-0179-reused-verified-payload.md}{\makebox[37pt][l]{\sffamily\bfseries 0179}Reused verified payload}\par
+\noindent\pathref{docs/decisions/DR-0180-fused-acquisition-with-status-drain.md}{\makebox[37pt][l]{\sffamily\bfseries 0180}Fused acquisition with status drain}\par
+\noindent\pathref{docs/decisions/DR-0181-tail-recursive-status-drain.md}{\makebox[37pt][l]{\sffamily\bfseries 0181}Tail recursive status drain}\par
+\noindent\pathref{docs/decisions/DR-0182-routed-acquisition-integration.md}{\makebox[37pt][l]{\sffamily\bfseries 0182}Routed acquisition integration}\par
+\noindent\pathref{docs/decisions/DR-0183-accumulator-acquisition-tradeoff.md}{\makebox[37pt][l]{\sffamily\bfseries 0183}Accumulator acquisition tradeoff}\par
+\noindent\pathref{docs/decisions/DR-0184-exact-allocation-trace.md}{\makebox[37pt][l]{\sffamily\bfseries 0184}Exact allocation trace}\par
+\noindent\pathref{docs/decisions/DR-0185-exact-acquisition-work-delta.md}{\makebox[37pt][l]{\sffamily\bfseries 0185}Exact acquisition work delta}\par
+\noindent\pathref{docs/decisions/DR-0186-export-phase-liveness.md}{\makebox[37pt][l]{\sffamily\bfseries 0186}Export phase liveness}\par
+\noindent\pathref{docs/decisions/DR-0187-formula-box-certification.md}{\makebox[37pt][l]{\sffamily\bfseries 0187}Formula box certification}\par
+\noindent\pathref{docs/decisions/DR-0188-current-research-gate.md}{\makebox[37pt][l]{\sffamily\bfseries 0188}Current research gate}\par
+\noindent\pathref{docs/decisions/DR-0189-compatible-set-correlation.md}{\makebox[37pt][l]{\sffamily\bfseries 0189}Compatible set correlation}\par
+\noindent\pathref{docs/decisions/DR-0190-fixed-threshold-patterns.md}{\makebox[37pt][l]{\sffamily\bfseries 0190}Fixed threshold patterns}\par
+\noindent\pathref{docs/decisions/DR-0191-imported-table-least-hull.md}{\makebox[37pt][l]{\sffamily\bfseries 0191}Imported table least hull}\par
+\noindent\pathref{docs/decisions/DR-0192-byte-observations-and-alternative-boxes.md}{\makebox[37pt][l]{\sffamily\bfseries 0192}Byte observations and alternative boxes}\par
+\noindent\pathref{docs/decisions/DR-0193-interval-files-and-certified-verdicts.md}{\makebox[37pt][l]{\sffamily\bfseries 0193}Interval files and certified verdicts}\par
+\noindent\pathref{docs/decisions/DR-0194-joint-measurement-intersection.md}{\makebox[37pt][l]{\sffamily\bfseries 0194}Joint measurement intersection}\par
+\noindent\pathref{docs/decisions/DR-0195-incremental-joint-measurements.md}{\makebox[37pt][l]{\sffamily\bfseries 0195}Incremental joint measurements}\par
+\noindent\pathref{docs/decisions/DR-0196-verified-joint-restart.md}{\makebox[37pt][l]{\sffamily\bfseries 0196}Verified joint restart}\par
+\noindent\pathref{docs/decisions/DR-0197-archive-history-identity.md}{\makebox[37pt][l]{\sffamily\bfseries 0197}Archive history identity}\par
+}
+\end{document}

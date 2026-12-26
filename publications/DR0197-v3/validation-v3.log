@@ -1,0 +1,22 @@
+PrintedExamples 0 259f5bcd3e8f77adb3ec208590b8c46050dffc42c4a6e55c7bc8003d72792b04
+
+Examples 0 e06a08876712d798d9f8d6daf736977e912450cae4ed8ee178dc11540e9360ac
+'Nullivance.Continuous.exact_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Metatheory.derives_iff_consequenceC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Metatheory.compactness_consequenceC_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Metatheory.non_explosion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Metatheory.oplus_not_definable' does not depend on any axioms
+'Nullivance.Metatheory.NDO.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Metatheory.nd_incomplete' depends on axioms: [propext]
+'Nullivance.FiniteFO.qDerivesExtCore_iff_qconsequence4Sig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.checkedFiniteOpenEquality_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.InfiniteFO.formula_projection_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.every_frame_silent_ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.activeProbeSignature_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.classifyHistory_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.stream_zero_clamp_iff_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.ThresholdPatterns.exact_iff_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.JointMeasurements.framed_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.JointSnapshot.restore_resume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.ArchiveHistory.feasible_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nullivance.Recognition.ArchiveHistory.history_spec' depends on axioms: [propext, Quot.sound]
