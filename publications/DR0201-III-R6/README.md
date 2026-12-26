@@ -2,6 +2,8 @@
 
 Trinh Tung Lam · Nullivance Paper III · English preprint, R6 · 26 December 2026
 
+[alphaXiv](https://www.alphaxiv.org/abs/2612.nullivance-threshold-search) · [Zenodo DOI: 10.5281/zenodo.25652938](https://doi.org/10.5281/zenodo.25652938) · [Public download checks](public-sync.log) · [GitHub Actions for the source commit](https://github.com/lamtung0487-droid/nullivance-logic/actions/runs/51928350516)
+
 [Read the paper](Paper-III-R6/III.pdf) · [Download all R6 files](Paper-III-R6.zip) · [Theorem-to-proof index](Paper-III-R6/CLAIM.md) · [Reproduction instructions](Paper-III-R6/README.md)
 
 Can a short certificate exist for every report even when no single procedure can always find one? Section 9 gives a precise answer for correlated states with bounded errors. It separates the existence of two local bits, a terminating search, a common finite menu and what is possible with rational approximations. The measurement is fixed; this is not the state-changing protocol of Paper V.

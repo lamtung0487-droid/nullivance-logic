@@ -1,6 +1,6 @@
 # Nullivance Logic (NPL)
 
-[![DR-0201: R3 (EN/VI) and Paper V](https://zenodo.org/badge/DOI/10.5281/zenodo.25649569.svg)](https://doi.org/10.5281/zenodo.25649569)
+[![Paper III R6, R3 (EN/VI) and Paper V](https://zenodo.org/badge/DOI/10.5281/zenodo.25652938.svg)](https://doi.org/10.5281/zenodo.25652938)
 
 Nullivance is a research programme in mathematical logic with a Lean 4
 formalization. The repository contains a propositional two-channel logic, a
@@ -9,6 +9,8 @@ manuscripts on foundations, threshold certificates and active recognition.
 
 ## Paper III · Threshold search in the α/Θ model · R6
 
+[Paper III on alphaXiv](https://www.alphaxiv.org/abs/2612.nullivance-threshold-search) ·
+[Zenodo archive](https://doi.org/10.5281/zenodo.25652938) ·
 [When Can Short Certificates Be Found? (English PDF)](publications/DR0201-III-R6/Paper-III-R6/III.pdf) ·
 [Lean proofs, verification logs and reproduction guide](publications/DR0201-III-R6/) ·
 [Download the R6 bundle](publications/DR0201-III-R6/Paper-III-R6.zip)
