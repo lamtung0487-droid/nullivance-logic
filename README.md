@@ -10,9 +10,11 @@ manuscripts on foundations, threshold certificates and active recognition.
 ## Foundations R3 and Paper V · DR-0201
 
 [Zenodo archive](https://doi.org/10.5281/zenodo.25647540) ·
-[R3 on alphaXiv](https://www.alphaxiv.org/abs/2612.nullivance-foundations) ·
+[R3 in English on alphaXiv](https://www.alphaxiv.org/abs/2612.nullivance-foundationsv2) ·
 [Paper V on alphaXiv](https://www.alphaxiv.org/abs/2612.nullivance-state-changing-measurements)
 
+[English monograph (PDF)](publications/DR0201-R3-English/Nullivance-Foundations-R3-EN.pdf) ·
+[English source and checks](publications/DR0201-R3-English/README.md) ·
 [Vietnamese monograph (PDF)](publications/DR0201-R3-V-RC1/Nen-tang-Nullivance.pdf) ·
 [Paper V (PDF)](publications/DR0201-R3-V-RC1/V.pdf) ·
 [Lean proofs and verification evidence](publications/DR0201-R3-V-RC1/README.md) ·
